@@ -1,0 +1,115 @@
+{
+  "id": "i-clicked-it",
+  "version": 1,
+  "topic": "after-a-mistake",
+  "locale": "ko",
+  "title": "링크를 눌렀어요",
+  "steps": [
+    {
+      "type": "story",
+      "id": "card",
+      "situation": "문자에 있는 링크를 눌러 카드 번호를 입력했어요. 이제 보니 속임수 같아요. 누구에게나 일어날 수 있는 일이에요. 무엇부터 할까요?",
+      "choices": [
+        {
+          "id": "call-bank-card",
+          "label": "카드에 적힌 번호로 은행에 전화하기",
+          "effect": "진짜 은행과 연결돼요. 무슨 일이 있었는지 말하면 계좌를 살펴보고 카드를 지키도록 도와줘요. 빨리 할수록 좋아요.",
+          "helpful": true
+        },
+        {
+          "id": "call-message-number",
+          "label": "문자에 있는 번호로 전화하기",
+          "effect": "그 번호는 문자를 보낸 사람의 것이에요. 더 많은 것을 달라고 할 수 있어요. 카드에 적힌 번호로 전화하세요.",
+          "helpful": false
+        },
+        {
+          "id": "wait-and-see",
+          "label": "돈이 빠져나가는지 기다려 보기",
+          "effect": "기다리는 동안 누군가 카드를 쓸 수 있어요. 은행에 바로 전화하면 카드를 지키는 데 도움이 돼요.",
+          "helpful": false
+        }
+      ]
+    },
+    {
+      "type": "story",
+      "id": "password",
+      "situation": "같은 화면에서 비밀번호도 물어봐서 입력했어요. 이메일과 쇼핑에도 쓰는 비밀번호예요.",
+      "choices": [
+        {
+          "id": "change-everywhere",
+          "label": "진짜 앱이나 사이트를 직접 열어 비밀번호를 각각 새로 바꾸기",
+          "effect": "이제 예전 비밀번호로는 들어갈 수 없어요. 서로 다른 비밀번호를 쓰면 하나가 새어 나가도 나머지는 안전해요. 2단계 인증을 켜면 더 좋아요.",
+          "helpful": true
+        },
+        {
+          "id": "change-one",
+          "label": "처음 입력한 곳의 비밀번호만 바꾸기",
+          "effect": "그 계정은 더 안전해졌지만, 예전 비밀번호로 다른 계정에 들어갈 수 있어요. 같은 비밀번호를 쓴 곳은 모두 바꾸세요.",
+          "helpful": false
+        },
+        {
+          "id": "use-message-link",
+          "label": "갑자기 온 다른 문자의 재설정 링크 쓰기",
+          "effect": "그 링크도 가짜 화면으로 갈 수 있어요. 앱이나 사이트를 직접 여세요.",
+          "helpful": false
+        }
+      ]
+    },
+    {
+      "type": "story",
+      "id": "tell",
+      "situation": "은행과 비밀번호 문제는 잘 처리하고 있어요. 그래도 아직 마음이 조금 떨려요.",
+      "choices": [
+        {
+          "id": "tell-and-report",
+          "label": "믿는 사람에게 말하고 신고하기",
+          "effect": "곁에 함께해 줄 사람이 생겼어요. 신고하면 다른 사람에게도 도움이 돼요. 도움 버튼에 신고하고 도움받을 곳이 있어요. 어린이는 믿는 어른에게 도와 달라고 하세요.",
+          "helpful": true
+        },
+        {
+          "id": "keep-secret",
+          "label": "아무에게도 말하지 않기",
+          "effect": "혼자 해결해야 하고, 다른 사람들도 조심할 기회를 놓쳐요. 부끄러운 일이 아니에요. 말하면 도움이 돼요.",
+          "helpful": false
+        },
+        {
+          "id": "pay-stranger",
+          "label": "돈을 찾아 준다는 모르는 사람에게 돈 보내기",
+          "effect": "돈을 더 가져가려는 두 번째 속임수일 수 있어요. 은행이나 믿을 수 있는 상담 기관에 물어보세요.",
+          "helpful": false
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "summary",
+      "title": "이제 어떻게 할지 알아요",
+      "takeaway": "빨리 움직이고, 누군가에게 말해요. 누구에게나 일어날 수 있는 일이에요."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Scamwatch: What to do if you've been scammed",
+      "url": "https://www.scamwatch.gov.au/stop-check-protect/what-to-do-if-youve-been-scammed",
+      "readOn": "2026-12-24"
+    },
+    {
+      "title": "Scamwatch: Stop. Check. Protect.",
+      "url": "https://www.scamwatch.gov.au/stop-check-protect",
+      "readOn": "2026-12-24"
+    },
+    {
+      "title": "cyber.gov.au: Recover from email and online account compromise",
+      "url": "https://www.cyber.gov.au/guidance/recover-from-email-and-online-account-compromise",
+      "readOn": "2026-12-24"
+    },
+    {
+      "title": "cyber.gov.au: Recover from a data breach",
+      "url": "https://www.cyber.gov.au/guidance/recover-from-a-data-breach",
+      "readOn": "2026-12-24"
+    }
+  ],
+  "reviewer": null,
+  "reviewedOn": null,
+  "status": "draft"
+}

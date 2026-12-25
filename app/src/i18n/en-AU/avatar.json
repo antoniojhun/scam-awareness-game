@@ -1,0 +1,19 @@
+{
+  "picture": {
+    "plain": "Your character, a friendly tortoise",
+    "lantern": "Your character, a friendly tortoise holding a glowing street lantern"
+  },
+  "screen": {
+    "heading": "Your character",
+    "names": "Pick a name",
+    "items": "Things to wear",
+    "wearing": "Wearing it",
+    "notWearing": "Not wearing it",
+    "toFind": "Still to find",
+    "toFindHint": "Finish a mission to find it. There is no hurry.",
+    "done": "Done"
+  },
+  "item": {
+    "street-lantern": "Street lantern"
+  }
+}

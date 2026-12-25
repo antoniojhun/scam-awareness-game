@@ -1,0 +1,83 @@
+{
+  "leave": "그만하기",
+  "progress": "손님 {total}명 중 {n}번째",
+  "knock": "똑똑똑!",
+  "gone": "이 부분은 지금 보여 드릴 수 없어요.",
+  "end": "이번 미션은 여기까지예요.",
+  "practice": "연습",
+  "practiceNote": "연습용 메시지예요. 진짜가 아니에요.",
+  "from": "보낸 사람",
+  "lookHint": "보낸 사람, 링크, 밑줄 친 글자를 눌러 자세히 살펴보세요.",
+  "channel": {
+    "email": "이메일",
+    "text": "문자 메시지",
+    "call": "전화",
+    "qr": "QR 코드",
+    "social": "소셜 메시지"
+  },
+  "note": "알아낸 것",
+  "breathe": "숨 고르기",
+  "breathed": "숨을 골랐어요",
+  "choose": "어떻게 할까요?",
+  "trust": "믿기",
+  "trustHint": "문을 열어 줘요",
+  "dodge": "피하기",
+  "dodgeHint": "옆으로 비켜요",
+  "check": "먼저 확인하기",
+  "checkHint": "더 알아봐요",
+  "goodIdea": "확인하는 건 좋은 생각이에요",
+  "checkHeading": "어떻게 확인할까요?",
+  "checkIntro": "방법을 골라 결과를 읽어 보세요. 확인하면 단서를 얻지만, 그것만으로는 모를 수도 있어요.",
+  "independent": "메시지가 아니라 내가 직접 찾은 방법이에요.",
+  "fromMessage": "메시지에 있던 방법이라 보낸 사람 마음대로 할 수 있어요.",
+  "doneChecking": "선택으로 돌아가기",
+  "found": "알아낸 것들",
+  "outcome": {
+    "spotted-scam": {
+      "fox": "어림없지, 여우야!",
+      "magpie": "어림없지, 까치야!",
+      "raccoon": "어림없지, 너구리야!"
+    },
+    "trusted-genuine": "어서 들어오세요!",
+    "fooled": {
+      "fox": "여우가 들어왔어요!",
+      "magpie": "까치가 들어왔어요!",
+      "raccoon": "너구리가 들어왔어요!"
+    },
+    "turned-away-genuine": "진짜 손님이었어요."
+  },
+  "under": {
+    "fox": "변장을 벗겨 보니 여우였어요!",
+    "magpie": "변장을 벗겨 보니 까치였어요!",
+    "raccoon": "변장을 벗겨 보니 너구리였어요!"
+  },
+  "real": "변장이 아니에요. 말한 그대로의 손님이었어요.",
+  "visitorSays": "손님",
+  "why": "알아보는 방법",
+  "clues": "살펴볼 단서",
+  "again": "다시 살펴보기",
+  "next": "다음 손님",
+  "carryOn": "계속하기",
+  "stuck": "잘 모르겠나요? 메시지가 시키는 대로 하지 않고 기다려도 괜찮아요.",
+  "costume": {
+    "courier": "택배 기사",
+    "receptionist": "접수 직원",
+    "prize-host": "경품 행사 진행자",
+    "relative": "가족",
+    "librarian": "사서",
+    "banker": "은행 직원",
+    "support-agent": "고객센터 직원"
+  },
+  "animal": {
+    "fox": "여우",
+    "magpie": "까치",
+    "raccoon": "너구리"
+  },
+  "visitorAlt": "{costume} 차림의 손님",
+  "unmaskedAlt": "{costume} 차림을 한 {animal}",
+  "storyHeading": "어떻게 할까요?",
+  "helps": "도움이 돼요.",
+  "helpsLess": "더 안전한 방법이 있어요.",
+  "youChose": "내 선택",
+  "tryAnother": "다른 선택 해 보기"
+}

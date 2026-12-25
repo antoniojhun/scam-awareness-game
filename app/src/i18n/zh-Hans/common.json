@@ -1,0 +1,18 @@
+{
+  "app": {
+    "avatar": "我的角色",
+    "recovered": "读不出你保存的游戏，所以重新开始了。旧的记录还留在这台设备上。",
+    "notSaving": "现在没法在这台设备上保存进度，但你还可以继续玩。",
+    "dismiss": "知道了"
+  },
+  "nickname": {
+    "quick-wombat": "敏捷的袋熊",
+    "calm-koala": "淡定的考拉",
+    "clever-quokka": "聪明的短尾矮袋鼠",
+    "brave-bilby": "勇敢的兔耳袋狸",
+    "sunny-gecko": "阳光的壁虎",
+    "wise-platypus": "睿智的鸭嘴兽",
+    "gentle-emu": "温柔的鸸鹋",
+    "curious-numbat": "好奇的袋食蚁兽"
+  }
+}

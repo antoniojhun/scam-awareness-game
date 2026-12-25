@@ -1,0 +1,124 @@
+/* Shared look: a warm evening street in cut paper. Use these names, not raw colours. */
+:root {
+  --ink: #2b2140;
+  --ink-soft: #57496f;
+  --paper: #fff8ec;
+  --card: #ffffff;
+  --dusk: #3a2c5f;
+  --dusk-deep: #271d45;
+  --lamp: #ffc857;
+  --action: #5a3fa8;
+  --action-ink: #ffffff;
+  --good: #17694f;
+  --good-soft: #dff3ea;
+  --care: #9a3a12;
+  --care-soft: #ffe8da;
+  --line: #cdbfdd;
+  --focus: #0b57d0;
+  --phone-link: #0b57d0;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --radius: 1.25rem;
+  --lift: 0 0.35rem 0 rgb(39 29 69 / 18%);
+  --tap: 3rem;
+  --measure: 40rem;
+
+  font-family: ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, 'Apple SD Gothic Neo',
+    'PingFang SC', sans-serif;
+  font-size: 112.5%;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* Each language gets its own letter shapes. Without this, Chinese can appear in Japanese ones. */
+:root:lang(ko) {
+  font-family: ui-rounded, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+  word-break: keep-all;
+}
+
+:root:lang(zh-Hans) {
+  font-family: ui-rounded, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+button {
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: var(--space-1) var(--space-2);
+  border: 2px solid var(--action);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--action);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--action);
+  color: var(--action-ink);
+  box-shadow: var(--lift);
+}
+
+:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.app-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  max-width: 60rem;
+  margin-inline: auto;
+  padding: var(--space-1) var(--space-2) 0;
+}
+
+.notices p {
+  max-width: var(--measure);
+  margin: var(--space-1) auto;
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  background: var(--care-soft);
+}

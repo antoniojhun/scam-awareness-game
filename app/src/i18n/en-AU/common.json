@@ -1,0 +1,18 @@
+{
+  "app": {
+    "avatar": "My character",
+    "recovered": "We could not read your saved game, so we started a new one. The old one is kept on this device.",
+    "notSaving": "Your progress cannot be saved on this device right now. You can still play.",
+    "dismiss": "OK"
+  },
+  "nickname": {
+    "quick-wombat": "Quick Wombat",
+    "calm-koala": "Calm Koala",
+    "clever-quokka": "Clever Quokka",
+    "brave-bilby": "Brave Bilby",
+    "sunny-gecko": "Sunny Gecko",
+    "wise-platypus": "Wise Platypus",
+    "gentle-emu": "Gentle Emu",
+    "curious-numbat": "Curious Numbat"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "leave": "Stop for now",
+  "progress": "Visitor {n} of {total}",
+  "knock": "Knock, knock!",
+  "gone": "This part of the game cannot be shown.",
+  "end": "That is the end of this mission.",
+  "practice": "Practice",
+  "practiceNote": "Practice message. It is not real.",
+  "from": "From",
+  "lookHint": "Tap the sender, a link or any underlined words to look closer.",
+  "channel": {
+    "email": "Email",
+    "text": "Text message",
+    "call": "Phone call",
+    "qr": "QR code",
+    "social": "Social message"
+  },
+  "note": "You noticed",
+  "breathe": "Take a breath",
+  "breathed": "You took a breath",
+  "choose": "What will you do?",
+  "trust": "Trust it",
+  "trustHint": "Let them in",
+  "dodge": "Dodge it",
+  "dodgeHint": "Step out of the way",
+  "check": "Check first",
+  "checkHint": "Find out more",
+  "goodIdea": "Good idea to check",
+  "checkHeading": "How will you check?",
+  "checkIntro": "Try a way, then read what comes back. A check gives you clues. It may not settle it.",
+  "independent": "You found this way yourself, not from the message.",
+  "fromMessage": "This way came from the message, so the sender controls it.",
+  "doneChecking": "Back to my choice",
+  "found": "What you found",
+  "outcome": {
+    "spotted-scam": {
+      "fox": "Nice try, fox!",
+      "magpie": "Nice try, magpie!",
+      "raccoon": "Nice try, raccoon!"
+    },
+    "trusted-genuine": "Come on in!",
+    "fooled": {
+      "fox": "The fox got in!",
+      "magpie": "The magpie got in!",
+      "raccoon": "The raccoon got in!"
+    },
+    "turned-away-genuine": "That was a real visitor."
+  },
+  "under": {
+    "fox": "Under the costume: a fox!",
+    "magpie": "Under the costume: a magpie!",
+    "raccoon": "Under the costume: a raccoon!"
+  },
+  "real": "No disguise. This visitor was who they said.",
+  "visitorSays": "The visitor",
+  "why": "How to tell",
+  "clues": "Clues to look for",
+  "again": "Look again",
+  "next": "Next visitor",
+  "carryOn": "Carry on",
+  "stuck": "Not sure? It is fine to wait and not do what the message asks.",
+  "costume": {
+    "courier": "a parcel courier",
+    "receptionist": "a receptionist",
+    "prize-host": "a prize show host",
+    "relative": "a family member",
+    "librarian": "a librarian",
+    "banker": "a bank worker",
+    "support-agent": "a help desk worker"
+  },
+  "animal": {
+    "fox": "A fox",
+    "magpie": "A magpie",
+    "raccoon": "A raccoon"
+  },
+  "visitorAlt": "A visitor dressed as {costume}",
+  "unmaskedAlt": "{animal} dressed as {costume}",
+  "storyHeading": "What would you do?",
+  "helps": "That helps.",
+  "helpsLess": "There is a safer step.",
+  "youChose": "You chose",
+  "tryAnother": "Try another choice"
+}

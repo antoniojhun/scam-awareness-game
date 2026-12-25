@@ -1,0 +1,75 @@
+import type { SummaryStepProps } from '../contracts/game';
+import { useNamespaceText } from '../i18n';
+import StepHeading from './StepHeading';
+import Visitor from './mission/Visitor';
+import './screens.css';
+
+interface ResultProps extends SummaryStepProps {
+  readonly onSeeAvatar: () => void;
+  readonly onPlayNext?: () => void;
+}
+
+export default function Result({
+  step,
+  messages,
+  reward,
+  onAction,
+  onSeeAvatar,
+  onPlayNext,
+}: ResultProps) {
+  const t = useNamespaceText('result');
+  const avatar = useNamespaceText('avatar');
+  const mission = useNamespaceText('mission');
+  const tricksters = messages.filter((message) => message.trickster !== undefined);
+
+  return (
+    <section className="result">
+      <StepHeading>{step.title}</StepHeading>
+      {tricksters.length > 0 && (
+        <>
+          <h2>{t('lineUp')}</h2>
+          <ul className="line-up">
+            {tricksters.map((message) => (
+              <li key={message.id}>
+                <Visitor costume={message.costume} unmasked={message.trickster} mood="puzzled" />
+                <span aria-hidden="true">
+                  {mission('unmaskedAlt')
+                    .replace('{animal}', mission(`animal.${message.trickster}`))
+                    .replace('{costume}', mission(`costume.${message.costume}`))}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <div className="panel takeaway">
+        <h2>{t('remember')}</h2>
+        <p>{step.takeaway}</p>
+      </div>
+      {reward && (
+        <div className="panel reward">
+          <span className="reward-star" aria-hidden="true">
+            ★
+          </span>
+          <p>
+            {t(reward.kind === 'avatar' ? 'reward' : 'achievement')}
+            <strong>{avatar(`item.${reward.id}`)}</strong>
+          </p>
+        </div>
+      )}
+      <div className="actions">
+        {onPlayNext && (
+          <button type="button" className="primary" onClick={onPlayNext}>
+            {t('next')}
+          </button>
+        )}
+        <button type="button" className={onPlayNext ? '' : 'primary'} onClick={onSeeAvatar}>
+          {t('avatar')}
+        </button>
+        <button type="button" onClick={() => onAction({ type: 'continue' })}>
+          {t('done')}
+        </button>
+      </div>
+    </section>
+  );
+}

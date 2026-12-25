@@ -1,0 +1,115 @@
+{
+  "id": "i-clicked-it",
+  "version": 1,
+  "topic": "after-a-mistake",
+  "locale": "en-AU",
+  "title": "I clicked it",
+  "steps": [
+    {
+      "type": "story",
+      "id": "card",
+      "situation": "You tapped a link in a message and typed in your card number. Now you think the message was a trick. It can happen to anyone. What will you do first?",
+      "choices": [
+        {
+          "id": "call-bank-card",
+          "label": "Call your bank on the number on your card",
+          "effect": "You reach your real bank. You tell them what happened. They can check your account and help protect your card. Acting soon helps.",
+          "helpful": true
+        },
+        {
+          "id": "call-message-number",
+          "label": "Call the number in the message",
+          "effect": "That number belongs to whoever sent the message. They may ask for even more. Use the number on your card instead.",
+          "helpful": false
+        },
+        {
+          "id": "wait-and-see",
+          "label": "Wait and see if money goes missing",
+          "effect": "Waiting gives someone more time to use your card. A quick call to your bank can help protect it.",
+          "helpful": false
+        }
+      ]
+    },
+    {
+      "type": "story",
+      "id": "password",
+      "situation": "The same page asked for your password, and you typed it. You use that password for your email and for shopping too.",
+      "choices": [
+        {
+          "id": "change-everywhere",
+          "label": "Open each real app or site yourself and give each one a new, different password",
+          "effect": "The old password no longer works on those accounts. A different password for each one means one leak cannot open them all. Turning on an extra sign-in step helps too.",
+          "helpful": true
+        },
+        {
+          "id": "change-one",
+          "label": "Change only the first password",
+          "effect": "That account is safer, but the old password can still open your other accounts. Change it everywhere you used it.",
+          "helpful": false
+        },
+        {
+          "id": "use-message-link",
+          "label": "Use a reset link sent in another surprise message",
+          "effect": "That link could lead to another trick page. Open the app or site yourself instead.",
+          "helpful": false
+        }
+      ]
+    },
+    {
+      "type": "story",
+      "id": "tell",
+      "situation": "Your bank and passwords are being looked after. You still feel a bit shaky.",
+      "choices": [
+        {
+          "id": "tell-and-report",
+          "label": "Tell someone you trust, then report what happened",
+          "effect": "You have someone beside you. A report can help warn others. The Help button lists places to report and get support. A child can ask a trusted adult to help.",
+          "helpful": true
+        },
+        {
+          "id": "keep-secret",
+          "label": "Keep it to yourself",
+          "effect": "You would have to sort it out alone, and others may not get a warning. There is no shame in this. Telling someone can help.",
+          "helpful": false
+        },
+        {
+          "id": "pay-stranger",
+          "label": "Pay a stranger who says they can get your money back",
+          "effect": "This can be a second trick that takes more money. Ask your bank or a trusted support service instead.",
+          "helpful": false
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "summary",
+      "title": "You know what to do",
+      "takeaway": "Act soon. Tell someone. It can happen to anyone."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Scamwatch: What to do if you've been scammed",
+      "url": "https://www.scamwatch.gov.au/stop-check-protect/what-to-do-if-youve-been-scammed",
+      "readOn": "2026-12-24"
+    },
+    {
+      "title": "Scamwatch: Stop. Check. Protect.",
+      "url": "https://www.scamwatch.gov.au/stop-check-protect",
+      "readOn": "2026-12-24"
+    },
+    {
+      "title": "cyber.gov.au: Recover from email and online account compromise",
+      "url": "https://www.cyber.gov.au/guidance/recover-from-email-and-online-account-compromise",
+      "readOn": "2026-12-24"
+    },
+    {
+      "title": "cyber.gov.au: Recover from a data breach",
+      "url": "https://www.cyber.gov.au/guidance/recover-from-a-data-breach",
+      "readOn": "2026-12-24"
+    }
+  ],
+  "reviewer": null,
+  "reviewedOn": null,
+  "status": "draft"
+}

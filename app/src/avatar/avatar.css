@@ -1,0 +1,173 @@
+.avatar {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.avatar-screen {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: var(--space-2);
+  overflow-wrap: break-word;
+}
+
+.avatar-screen h1 {
+  margin: 0 0 var(--space-2);
+  /* Still grows with larger text, without splitting words on a narrow phone. */
+  font-size: min(2rem, max(1.25rem, 12vw));
+  text-align: center;
+}
+
+/* Focused only so screen readers announce the new screen; it is not a control. */
+.avatar-screen h1:focus {
+  outline: none;
+}
+
+.avatar-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatar-name {
+  position: relative;
+  margin: var(--space-1) 0 var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--lift);
+  font-weight: 700;
+  text-align: center;
+}
+
+.avatar-screen fieldset {
+  min-width: 0;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  border: 0;
+}
+
+.avatar-screen legend {
+  margin-bottom: var(--space-1);
+  padding: 0;
+  font-weight: 700;
+}
+
+.avatar-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.avatar-names {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: var(--space-1);
+}
+
+.avatar-choice,
+.avatar-unfound {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap);
+  padding: var(--space-1);
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.avatar-choice {
+  cursor: pointer;
+}
+
+/* The tick or dot carries the state; the border only backs it up. */
+.avatar-choice:has(input:checked) {
+  border-color: var(--action);
+  box-shadow: var(--lift);
+}
+
+.avatar-choice:has(input:focus-visible) {
+  outline: 4px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.avatar-choice input {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--action);
+}
+
+.avatar-choice > span,
+.avatar-unfound > span {
+  min-width: 0;
+}
+
+.avatar-items strong,
+.avatar-note {
+  display: block;
+}
+
+.avatar-note {
+  color: var(--ink-soft);
+}
+
+.avatar-unfound {
+  border-style: dashed;
+  background: transparent;
+}
+
+.avatar-item-picture {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.avatar-unfound .avatar-item-picture {
+  opacity: 0.55;
+}
+
+.avatar-done {
+  display: block;
+  width: 100%;
+}
+
+/* On a narrow screen, spacing stays small so large words get the room. */
+@media (max-width: 22em) {
+  .avatar-screen {
+    padding-inline: 8px;
+  }
+
+  .avatar-screen .avatar-choice {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .avatar-choice input {
+    width: 24px;
+    height: 24px;
+  }
+
+  .avatar-items .avatar-item-picture {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .avatar-lantern {
+    animation: avatar-sway 3.5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes avatar-sway {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
