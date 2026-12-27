@@ -1,0 +1,19 @@
+{
+  "picture": {
+    "plain": "내 캐릭터인 다정한 거북이",
+    "lantern": "빛나는 거리 등불을 든 다정한 거북이, 내 캐릭터"
+  },
+  "screen": {
+    "heading": "내 캐릭터",
+    "names": "이름 고르기",
+    "items": "꾸미기",
+    "wearing": "사용 중",
+    "notWearing": "사용 안 함",
+    "toFind": "아직 못 찾았어요",
+    "toFindHint": "미션을 마치면 찾을 수 있어요. 천천히 해도 돼요.",
+    "done": "완료"
+  },
+  "item": {
+    "street-lantern": "거리 등불"
+  }
+}

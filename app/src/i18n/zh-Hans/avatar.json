@@ -1,0 +1,19 @@
+{
+  "picture": {
+    "plain": "你的角色：一只友善的乌龟",
+    "lantern": "你的角色：一只友善的乌龟，提着发光的街灯"
+  },
+  "screen": {
+    "heading": "你的角色",
+    "names": "选个名字",
+    "items": "装扮",
+    "wearing": "使用中",
+    "notWearing": "未使用",
+    "toFind": "还没找到",
+    "toFindHint": "完成一个任务就能找到，不用着急。",
+    "done": "完成"
+  },
+  "item": {
+    "street-lantern": "街灯"
+  }
+}

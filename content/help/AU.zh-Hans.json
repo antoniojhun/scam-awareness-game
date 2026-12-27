@@ -1,0 +1,54 @@
+[
+  {
+    "id": "au-tis",
+    "country": "AU",
+    "name": "口笔译服务处 (TIS National)",
+    "purpose": "如果说英语有困难，可以先打这个电话，说“Mandarin”。口译员可以帮你和其他机构通话。电话24小时有人接听，但只能在对方机构的办公时间内接通。",
+    "phone": "131 450",
+    "url": "https://www.tisnational.gov.au/en/Non-English-speakers/Help-using-TIS-National",
+    "checkedOn": "2026-12-25"
+  },
+  {
+    "id": "au-cyber-hotline",
+    "country": "AU",
+    "name": "Australian Cyber Security Hotline",
+    "purpose": "遇到网络诈骗、账号被盗或其他网络问题时提供帮助。每天24小时开通。",
+    "phone": "1300 292 371",
+    "url": "https://www.cyber.gov.au/contact-us",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "au-reportcyber",
+    "country": "AU",
+    "name": "ReportCyber",
+    "purpose": "向警方举报网络犯罪，例如丢了钱、信息被盗或账号被人占用。",
+    "url": "https://www.cyber.gov.au/submit-a-report",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "au-scamwatch",
+    "country": "AU",
+    "name": "Scamwatch",
+    "purpose": "举报诈骗，没有损失也可以举报。2026年12月24日至2027年1月4日期间在线表格关闭，页面上会说明可以改做什么。",
+    "url": "https://www.scamwatch.gov.au/report-a-scam",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "au-idcare",
+    "country": "AU",
+    "name": "IDCARE",
+    "purpose": "被骗之后，或者个人信息可能落入他人手中时，提供免费帮助。周一至周五，早上7点至晚上7点（澳大利亚东部标准时间）。",
+    "phone": "1800 595 160",
+    "url": "https://www.idcare.org/contact",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "au-kids-helpline",
+    "country": "AU",
+    "name": "Kids Helpline",
+    "purpose": "为5至25岁的儿童和青少年提供免费、保密的心理辅导。随时可以打，什么事都可以聊。",
+    "phone": "1800 55 1800",
+    "url": "https://www.kidshelpline.com.au/get-help/phone-counselling/",
+    "checkedOn": "2026-12-24"
+  }
+]

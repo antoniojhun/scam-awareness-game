@@ -1,0 +1,18 @@
+{
+  "app": {
+    "avatar": "내 캐릭터",
+    "recovered": "저장된 게임을 읽을 수 없어서 새로 시작했어요. 예전 기록은 이 기기에 남아 있어요.",
+    "notSaving": "지금은 이 기기에 진행 상황을 저장할 수 없어요. 게임은 계속할 수 있어요.",
+    "dismiss": "확인"
+  },
+  "nickname": {
+    "quick-wombat": "재빠른 웜뱃",
+    "calm-koala": "차분한 코알라",
+    "clever-quokka": "똑똑한 쿼카",
+    "brave-bilby": "용감한 빌비",
+    "sunny-gecko": "해맑은 도마뱀",
+    "wise-platypus": "지혜로운 오리너구리",
+    "gentle-emu": "다정한 에뮤",
+    "curious-numbat": "호기심 많은 주머니개미핥기"
+  }
+}

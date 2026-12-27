@@ -1,0 +1,83 @@
+{
+  "leave": "先不玩了",
+  "progress": "第 {n} 位访客，共 {total} 位",
+  "knock": "咚咚咚！",
+  "gone": "游戏的这一部分无法显示。",
+  "end": "这个任务到此结束。",
+  "practice": "练习",
+  "practiceNote": "这是练习信息，不是真的。",
+  "from": "发件人",
+  "lookHint": "点一点发件人、链接或带下划线的文字，仔细看看。",
+  "channel": {
+    "email": "电子邮件",
+    "text": "短信",
+    "call": "电话",
+    "qr": "二维码",
+    "social": "社交消息"
+  },
+  "note": "你注意到",
+  "breathe": "深呼吸",
+  "breathed": "你深呼吸了一下",
+  "choose": "你会怎么做？",
+  "trust": "相信",
+  "trustHint": "请他们进来",
+  "dodge": "躲开",
+  "dodgeHint": "闪到一边",
+  "check": "先核实",
+  "checkHint": "多了解一点",
+  "goodIdea": "先核实是个好主意",
+  "checkHeading": "你要怎么核实？",
+  "checkIntro": "选一个方法，再看看结果。核实能给你线索，但不一定能马上确定。",
+  "independent": "这个方法是你自己找到的，不是信息里给的。",
+  "fromMessage": "这个方法是信息里给的，由发信息的人控制。",
+  "doneChecking": "回去做选择",
+  "found": "你查到的",
+  "outcome": {
+    "spotted-scam": {
+      "fox": "想骗我？没门，狐狸！",
+      "magpie": "想骗我？没门，喜鹊！",
+      "raccoon": "想骗我？没门，浣熊！"
+    },
+    "trusted-genuine": "快请进！",
+    "fooled": {
+      "fox": "狐狸溜进来了！",
+      "magpie": "喜鹊溜进来了！",
+      "raccoon": "浣熊溜进来了！"
+    },
+    "turned-away-genuine": "那是一位真正的访客。"
+  },
+  "under": {
+    "fox": "伪装下面是一只狐狸！",
+    "magpie": "伪装下面是一只喜鹊！",
+    "raccoon": "伪装下面是一只浣熊！"
+  },
+  "real": "没有伪装，这位访客说的是真的。",
+  "visitorSays": "访客",
+  "why": "怎么看出来",
+  "clues": "可以留意的线索",
+  "again": "再看一看",
+  "next": "下一位访客",
+  "carryOn": "继续",
+  "stuck": "拿不准？先等一等，不照信息说的做，也没关系。",
+  "costume": {
+    "courier": "快递员",
+    "receptionist": "前台接待员",
+    "prize-host": "抽奖主持人",
+    "relative": "家人",
+    "librarian": "图书管理员",
+    "banker": "银行职员",
+    "support-agent": "客服人员"
+  },
+  "animal": {
+    "fox": "狐狸",
+    "magpie": "喜鹊",
+    "raccoon": "浣熊"
+  },
+  "visitorAlt": "打扮成{costume}的访客",
+  "unmaskedAlt": "打扮成{costume}的{animal}",
+  "storyHeading": "你会怎么做？",
+  "helps": "这样做有帮助。",
+  "helpsLess": "还有更安全的做法。",
+  "youChose": "你选择了",
+  "tryAnother": "试试别的选择"
+}

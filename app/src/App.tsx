@@ -1,0 +1,156 @@
+import { useLayoutEffect, useState } from 'react';
+import { AvatarScreen } from './avatar/AvatarScreen';
+import { brand } from './config/brand';
+import {
+  deviceLocale,
+  getHelpContacts,
+  getMission,
+  languages,
+  missionOrder,
+  rewards,
+  type MissionId,
+} from './content';
+import type { Locale } from './contracts/content';
+import type { MissionAction, MissionSession, ProgressStore, StoreResult } from './contracts/game';
+import type { Profile } from './contracts/progress';
+import { missionEngine } from './engine/mission';
+import { changeLanguage, useText } from './i18n';
+import { localDate, newProfile } from './player';
+import Help from './screens/Help';
+import HelpButton from './screens/HelpButton';
+import Welcome from './screens/Welcome';
+import MissionScreen from './screens/mission/MissionScreen';
+
+type View =
+  | { name: 'welcome' }
+  | { name: 'avatar' }
+  | { name: 'mission'; missionId: MissionId; session: MissionSession };
+
+interface AppProps {
+  readonly store: ProgressStore;
+  /** Loaded once, before the first render, so a recovery notice cannot be lost. */
+  readonly initial: StoreResult;
+}
+
+export default function App({ store, initial }: AppProps) {
+  const t = useText();
+  const [{ record, notices }, setSaved] = useState(initial);
+  const [dismissed, setDismissed] = useState<readonly string[]>([]);
+  const [view, setView] = useState<View>({ name: 'welcome' });
+  const [helpOpen, setHelpOpen] = useState(false);
+
+  const profile = record.profiles.find((item) => item.id === record.activeProfileId) ?? null;
+  // Until the first play there is no profile to keep the choice in.
+  const [guestLocale, setGuestLocale] = useState(() => deviceLocale(navigator.languages));
+  const locale = profile?.locale ?? guestLocale;
+  useLayoutEffect(() => void changeLanguage(locale), [locale]);
+
+  const progressOf = (id: MissionId) =>
+    profile?.missions.find((item) => item.missionId === id) ?? null;
+  const partWay = missionOrder.find((id) => progressOf(id)?.resumeStepId);
+
+  const keep = (result: StoreResult) =>
+    setSaved((before) => ({
+      record: result.record,
+      notices: [...new Set([...before.notices, ...result.notices])],
+    }));
+
+  const saveProfile = (next: Profile) => {
+    if (next === profile) return;
+    keep(
+      record.profiles.some((item) => item.id === next.id)
+        ? store.save({
+            ...record,
+            profiles: record.profiles.map((item) => (item.id === next.id ? next : item)),
+          })
+        : store.addProfile(record, next),
+    );
+  };
+
+  const play = (missionId: MissionId) => {
+    const player = profile ?? newProfile(localDate(), locale);
+    const mission = getMission(missionId, player.locale);
+    const session = missionEngine.start(mission, progressOf(missionId));
+    saveProfile(missionEngine.recordProgress(player, mission, session, localDate()));
+    setView({ name: 'mission', missionId, session });
+  };
+
+  const chooseLanguage = (next: Locale) => {
+    setGuestLocale(next);
+    if (profile) saveProfile({ ...profile, locale: next });
+  };
+
+  const showWelcome = () => setView({ name: 'welcome' });
+
+  let screen;
+  if (helpOpen) {
+    screen = <Help contacts={getHelpContacts(locale)} onClose={() => setHelpOpen(false)} />;
+  } else if (view.name === 'avatar' && profile) {
+    screen = (
+      <AvatarScreen profile={profile} rewards={rewards} onChange={saveProfile} onDone={showWelcome} />
+    );
+  } else if (view.name === 'mission' && profile) {
+    const { missionId, session } = view;
+    const mission = getMission(missionId, profile.locale);
+    const nextId = missionOrder[missionOrder.indexOf(missionId) + 1];
+    const act = (action: MissionAction) => {
+      const next = missionEngine.act(mission, session, action);
+      if (next === session) return;
+      saveProfile(missionEngine.recordProgress(profile, mission, next, localDate()));
+      if (next.phase === 'finished') showWelcome();
+      else setView({ name: 'mission', missionId, session: next });
+    };
+    screen = (
+      <MissionScreen
+        key={missionId}
+        mission={mission}
+        session={session}
+        reward={rewards.find((item) => item.id === mission.rewardId) ?? null}
+        onAction={act}
+        onLeave={showWelcome}
+        onSeeAvatar={() => setView({ name: 'avatar' })}
+        onPlayNext={nextId ? () => play(nextId) : undefined}
+      />
+    );
+  } else {
+    const unfinished = missionOrder.find((id) => progressOf(id)?.state !== 'completed');
+    screen = (
+      <Welcome
+        productName={brand.productName}
+        languages={languages}
+        locale={locale}
+        onLanguage={chooseLanguage}
+        canResume={partWay !== undefined}
+        onPlay={() => play(partWay ?? unfinished ?? missionOrder[0])}
+      />
+    );
+  }
+
+  const shown = notices.filter((notice) => !dismissed.includes(notice));
+
+  return (
+    <>
+      {!helpOpen && (
+        <header className="app-bar">
+          {view.name === 'welcome' && profile && (
+            <button type="button" onClick={() => setView({ name: 'avatar' })}>
+              {t('app.avatar')}
+            </button>
+          )}
+          <HelpButton onOpen={() => setHelpOpen(true)} />
+        </header>
+      )}
+      <div role="status" className="notices">
+        {shown.map((notice) => (
+          <p key={notice}>
+            {t(notice === 'not-saving' ? 'app.notSaving' : 'app.recovered')}{' '}
+            <button type="button" onClick={() => setDismissed([...dismissed, notice])}>
+              {t('app.dismiss')}
+            </button>
+          </p>
+        ))}
+      </div>
+      {screen}
+    </>
+  );
+}

@@ -1,0 +1,493 @@
+{
+  "id": "spot-the-scam",
+  "version": 2,
+  "topic": "text",
+  "locale": "en-AU",
+  "title": "Spot the scam",
+  "steps": [
+    {
+      "type": "message",
+      "id": "parcel",
+      "message": {
+        "id": "parcel-fee-text",
+        "channel": "text",
+        "truth": "scam",
+        "costume": "courier",
+        "trickster": "fox",
+        "sender": "0491 570 157",
+        "sentAt": "Today 4:59 pm",
+        "body": "Puddlejump Parcels: Your parcel is being held at our depot because the address is incomplete. Please update your address and pay the $1.99 redelivery fee: puddlejump-redelivery.example/au",
+        "linkText": "puddlejump-redelivery.example/au",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who sent it",
+            "note": "A mobile number you have not saved. A number alone cannot tell you who is using it."
+          },
+          {
+            "kind": "link",
+            "label": "Where the link goes",
+            "note": "This link goes to puddlejump-redelivery.example. The parcel company's own address is puddlejump.example, as printed on its delivery cards."
+          },
+          {
+            "kind": "request",
+            "label": "What it asks for",
+            "quote": "pay the $1.99 redelivery fee",
+            "note": "It wants your address and a small card payment. To pay, you would have to type in your card details."
+          }
+        ],
+        "clues": [
+          "The link does not go to the parcel company's own address.",
+          "It asks for a card payment through that link. The fee is small, but your card details are worth much more."
+        ],
+        "explanation": "The link goes to a different address from the parcel company's own, and the small fee is a way to get your card details.",
+        "difficulty": "easy",
+        "reactions": {
+          "safe": "The fox throws off the courier cap and does a little dance. \"Gotcha! That one is sneaky.\"",
+          "scam": "The fox trips over an empty box. \"Oh, fiddlesticks! No snacks for me today.\"",
+          "check-first": "\"Of course. Look in your own parcel app. I will wait here.\""
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "dentist",
+      "message": {
+        "id": "dentist-reminder",
+        "channel": "text",
+        "truth": "genuine",
+        "costume": "receptionist",
+        "sender": "MopokeHill",
+        "sentAt": "Today 9:02 am",
+        "body": "Hi, this is a reminder of your check-up at Mopoke Hill Dental on Tuesday at 10:00 am. Reply YES to confirm, or call (02) 5550 1234 to change your time.",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who sent it",
+            "note": "A short version of the dentist's name. A name alone cannot settle it, so compare the message with something you already have."
+          },
+          {
+            "kind": "request",
+            "label": "What it asks for",
+            "quote": "Reply YES to confirm",
+            "note": "It asks for a one-word reply. Many kinds of message ask for that, so match the appointment first."
+          },
+          {
+            "kind": "known-fact",
+            "label": "Your fridge calendar",
+            "note": "Your calendar says: dentist, Tuesday, 10 am. You wrote it there when you booked."
+          }
+        ],
+        "clues": [],
+        "explanation": "The day and time match what you wrote on your own calendar, and if you are unsure you can ring the dentist on a number you already have.",
+        "difficulty": "easy",
+        "reactions": {
+          "safe": "The visitor smiles and waves. \"Lovely. Bring your toothy grin on Tuesday!\"",
+          "scam": "The visitor looks puzzled and leaves a note: \"It was only me!\"",
+          "check-first": "\"Of course. Look at your own calendar. I will wait here.\""
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "points",
+      "message": {
+        "id": "points-expiring-email",
+        "channel": "email",
+        "truth": "scam",
+        "costume": "prize-host",
+        "trickster": "magpie",
+        "sender": "Golden Numbat Rewards",
+        "address": "rewards@golden-numbat-points.example",
+        "subject": "Your 4,820 points expire tonight",
+        "sentAt": "Today 6:14 pm",
+        "body": "Hi there,\n\nYou have 4,820 reward points waiting. They expire at midnight tonight and cannot be put back.\n\nConfirm your card details to keep your points and choose a gift card.\n\nRedeem my points\n\nThank you for being a valued member.\nGolden Numbat Rewards",
+        "linkText": "Redeem my points",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who sent it",
+            "note": "The name says Golden Numbat Rewards. The address next to it ends in golden-numbat-points.example. The one on your rewards card is golden-numbat.example."
+          },
+          {
+            "kind": "pressure",
+            "label": "The timing",
+            "quote": "expire at midnight tonight",
+            "note": "It gives you only a few hours. A rush is a reason to pause and check."
+          },
+          {
+            "kind": "request",
+            "label": "What it asks for",
+            "quote": "Confirm your card details",
+            "note": "It wants your card details before you can use points you already have."
+          },
+          {
+            "kind": "link",
+            "label": "Where the link goes",
+            "note": "The button only says Redeem my points. It goes to golden-numbat-points.example, not golden-numbat.example."
+          },
+          {
+            "kind": "known-fact",
+            "label": "Your own rewards app",
+            "note": "You open the app yourself. It shows 340 points, and none of them expire this month."
+          }
+        ],
+        "clues": [
+          "The email address and the button do not match the club's own address.",
+          "Your own app shows different points, and none are about to expire.",
+          "It asks for your card details.",
+          "It tries to hurry you."
+        ],
+        "explanation": "Your own rewards app shows different points that are not about to expire, and the button goes to a different address.",
+        "difficulty": "easy",
+        "pauseReaction": "You take a slow breath. The host stops tapping a big gold watch, shuffles about and grabs at a hat that keeps slipping.",
+        "reactions": {
+          "safe": "The magpie pops out of the shiny jacket and hops in a circle. \"Gotcha! That one is sneaky.\"",
+          "scam": "The magpie drops a wingful of pretend gift cards. \"Squawk! There go my shiny things.\"",
+          "check-first": "\"Oh? All right. Open your own rewards app. I will wait here.\""
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "new-phone",
+      "message": {
+        "id": "hi-mum-new-phone",
+        "channel": "text",
+        "truth": "scam",
+        "costume": "relative",
+        "trickster": "fox",
+        "sender": "0491 570 158",
+        "sentAt": "Today 1:39 pm",
+        "body": "Hi Mum, I dropped my phone in the sink and it's completely dead. This is my temporary number for now\n\nAre you busy? I have a bill due today but I can't log in to my online banking on this phone\n\nCan you pay it for me? It's $1,450. I'll pay you back tomorrow x",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who sent it",
+            "note": "A number that is not in your contacts. The message explains why, but anyone could write that."
+          },
+          {
+            "kind": "request",
+            "label": "What it asks for",
+            "quote": "Can you pay it for me?",
+            "note": "It asks you to send a lot of money for someone else."
+          }
+        ],
+        "clues": [
+          "It came from a number you do not know.",
+          "It asks for money.",
+          "When you call the old saved number, your child says they did not send it."
+        ],
+        "explanation": "Calling the number you already had reaches your child, who did not send this message.",
+        "difficulty": "medium",
+        "checks": [
+          {
+            "id": "reply-new-number",
+            "label": "Call the new number it came from",
+            "independent": false,
+            "result": "A squeaky voice says: \"Yes, it is truly me, your very real child! Quick, the money!\" This number belongs to whoever sent the message, so it cannot settle things."
+          },
+          {
+            "id": "call-saved-number",
+            "label": "Call the old number you saved",
+            "independent": true,
+            "result": "Your child answers on their usual phone. They say they did not send that message."
+          }
+        ],
+        "reactions": {
+          "safe": "The fox wriggles out of the big jumper and does a happy hop. \"Gotcha! That one is sneaky.\"",
+          "scam": "The fox trips on a long sleeve. \"Bother! And I practised that voice all day.\"",
+          "check-first": "\"Check? Oh. All right. How will you do it?\""
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "library",
+      "message": {
+        "id": "library-due-date",
+        "channel": "email",
+        "truth": "genuine",
+        "costume": "librarian",
+        "sender": "Quokka Corner Library",
+        "address": "desk@quokka-corner-library.example",
+        "subject": "Reminder: 1 item due on Friday",
+        "sentAt": "Today 8:30 am",
+        "body": "Hello,\n\nThis is a reminder that 1 item is due back on Friday.\n\nA Field Guide to Puddles\n\nPlease return it to the front desk, or renew it from your library account.\n\nView my account\n\nQuokka Corner Library",
+        "linkText": "View my account",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who sent it",
+            "note": "The name says Quokka Corner Library. The address next to it ends in quokka-corner-library.example. A name can be copied, so compare the message with something you already have."
+          },
+          {
+            "kind": "pressure",
+            "label": "The timing",
+            "quote": "due back on Friday",
+            "note": "It gives a real day to return the book. You still have time to check."
+          },
+          {
+            "kind": "request",
+            "label": "What it asks for",
+            "quote": "return it to the front desk, or renew it",
+            "note": "It asks you to bring the book back or borrow it for longer."
+          },
+          {
+            "kind": "link",
+            "label": "Where the link goes",
+            "note": "The button goes to quokka-corner-library.example. That is the address printed on your library card. You can also type it in yourself."
+          },
+          {
+            "kind": "known-fact",
+            "label": "The date slip in your book",
+            "note": "The slip inside A Field Guide to Puddles says it is due on Friday."
+          }
+        ],
+        "clues": [],
+        "explanation": "The book and the day match the date slip in your own copy, and you can also ask at the library desk.",
+        "difficulty": "medium",
+        "pauseReaction": "You take a slow breath. The visitor waits quietly and tidies a pile of books. \"Friday is still Friday. Have a look first.\"",
+        "reactions": {
+          "safe": "The visitor smiles and stamps a card. \"See you at the desk. Happy reading!\"",
+          "scam": "The visitor looks puzzled and leaves a note: \"It was only me!\"",
+          "check-first": "\"Of course. Look at the slip in your book. I will wait here.\""
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "bank-link",
+      "message": {
+        "id": "bank-alert-link",
+        "channel": "text",
+        "truth": "scam",
+        "costume": "banker",
+        "trickster": "raccoon",
+        "sender": "Unverified",
+        "sentAt": "Today 12:20 pm",
+        "body": "Lanternfish Bank: A payment of $480.00 to new payee J WOMBAT has been set up on your account. If this was NOT you, cancel it here: lanternfish-cancel-payment.example",
+        "linkText": "lanternfish-cancel-payment.example",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who sent it",
+            "note": "The phone shows Unverified. In Australia, that means the sender used a business name that is not on the official list. Some real businesses are not on it yet, so it is a reason to check. Texts from a plain phone number do not get this label."
+          },
+          {
+            "kind": "link",
+            "label": "Where the link goes",
+            "note": "This link goes to lanternfish-cancel-payment.example. The address printed on your bank card is lanternfish-bank.example."
+          },
+          {
+            "kind": "request",
+            "label": "What it asks for",
+            "quote": "If this was NOT you, cancel it",
+            "note": "It wants you to use its own link to deal with a payment."
+          }
+        ],
+        "clues": [
+          "The link is not the bank's own address.",
+          "Your own bank app shows no such payment.",
+          "The phone marked the sender as Unverified."
+        ],
+        "explanation": "The link is not the bank's own address and your bank app shows no such payment, so a bank's name in a message proves nothing.",
+        "difficulty": "hard",
+        "checks": [
+          {
+            "id": "use-message-link",
+            "label": "Use the link in the message",
+            "independent": false,
+            "result": "A silly official voice booms: \"Welcome to Very Real Bank Business. Password, please!\" This link belongs to whoever sent the message, so it cannot settle things."
+          },
+          {
+            "id": "open-own-app",
+            "label": "Open the bank app you already have",
+            "independent": true,
+            "result": "Your app shows no $480 payment and no new payee. That does not match the message."
+          },
+          {
+            "id": "call-card-number",
+            "label": "Call the number on your bank card",
+            "independent": true,
+            "result": "The person at your bank finds no record of this message or a $480 payment."
+          }
+        ],
+        "reactions": {
+          "safe": "The raccoon tosses the neat tie in the air and wiggles with joy. \"Gotcha! That one is sneaky.\"",
+          "scam": "The raccoon sits down on a very flat briefcase. \"Bother! And I ironed my tie.\"",
+          "check-first": "\"Check? Oh. All right. How will you do it?\""
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "bank-app",
+      "message": {
+        "id": "bank-alert-app",
+        "channel": "text",
+        "truth": "genuine",
+        "costume": "banker",
+        "sender": "Lanternfish",
+        "sentAt": "Today 3:07 pm",
+        "body": "Lanternfish Bank: We noticed an unusual card payment of $62.40 today. Please open your bank app to tell us if it was you. We will never text you a link to log in.",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who sent it",
+            "note": "The top of the message says Lanternfish. A name alone cannot settle it."
+          },
+          {
+            "kind": "request",
+            "label": "What it asks for",
+            "quote": "open your bank app",
+            "note": "It asks you to look in your own app. Anyone could write that, so see if your app shows the same thing."
+          }
+        ],
+        "clues": [],
+        "explanation": "Your own bank app shows the same $62.40 payment, and that separate check is what confirms it.",
+        "difficulty": "hard",
+        "checks": [
+          {
+            "id": "reply-to-message",
+            "label": "Reply to this message",
+            "independent": false,
+            "result": "An automatic note says replies here are not read. This way of checking cannot settle things."
+          },
+          {
+            "id": "open-own-app",
+            "label": "Open the bank app you already have",
+            "independent": true,
+            "result": "Your app asks about the same $62.40 card payment. It matches. You can answer there."
+          },
+          {
+            "id": "call-card-number",
+            "label": "Call the number on your bank card",
+            "independent": true,
+            "result": "The person at your bank can see the same $62.40 payment on your account. It matches."
+          }
+        ],
+        "reactions": {
+          "safe": "The visitor tips their hat. \"Thank you. Your app has the rest.\"",
+          "scam": "The visitor looks puzzled and leaves a note: \"It was only me!\"",
+          "check-first": "\"Check? Oh. All right. How will you do it?\""
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "sign-in-code",
+      "message": {
+        "id": "security-team-code",
+        "channel": "text",
+        "truth": "scam",
+        "costume": "support-agent",
+        "trickster": "fox",
+        "sender": "0491 570 159",
+        "sentAt": "Today 7:46 pm",
+        "body": "Kettlesong Mail Support: We detected a sign-in to your account from a new device. To block it, please reply with the 6-digit code we just sent you.",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who sent it",
+            "note": "A mobile number you have not saved. It says it is a support team, and it contacted you first."
+          },
+          {
+            "kind": "request",
+            "label": "What it asks for",
+            "quote": "reply with the 6-digit code we just sent you",
+            "note": "It wants a sign-in code that is meant only for you."
+          }
+        ],
+        "clues": [
+          "They contacted you first.",
+          "They want a sign-in code meant only for you."
+        ],
+        "explanation": "Never pass on a sign-in code, whoever asks: end the chat and contact the service yourself.",
+        "difficulty": "medium",
+        "reactions": {
+          "safe": "The fox pulls off the headset and does a twirl. \"Gotcha! That one is sneaky.\"",
+          "scam": "The fox gets tangled in the headset cord. \"Oh, crumbs! No code for me.\"",
+          "check-first": "\"Check? All right. Open your Kettlesong app yourself. I will wait here.\""
+        }
+      }
+    },
+    {
+      "type": "summary",
+      "id": "summary",
+      "title": "You met all the visitors",
+      "takeaway": "Stop. Look. Check another way."
+    }
+  ],
+  "rewardId": "street-lantern",
+  "sources": [
+    {
+      "title": "Scamwatch: Stop. Check. Protect.",
+      "url": "https://www.scamwatch.gov.au/stop-check-protect",
+      "readOn": "2026-12-24"
+    },
+    {
+      "title": "Scamwatch: Methods scammers use",
+      "url": "https://www.scamwatch.gov.au/stop-check-protect/help-to-spot-and-avoid-scams/methods-scammers-use",
+      "readOn": "2026-12-24"
+    },
+    {
+      "title": "Scamwatch: Text or SMS scams",
+      "url": "https://www.scamwatch.gov.au/types-of-scams/text-or-sms-scams",
+      "readOn": "2026-12-24"
+    },
+    {
+      "title": "Scamwatch: Phishing scams",
+      "url": "https://www.scamwatch.gov.au/types-of-scams/phishing-scams",
+      "readOn": "2026-12-24"
+    },
+    {
+      "title": "Scamwatch: Unexpected money scams",
+      "url": "https://www.scamwatch.gov.au/types-of-scams/unexpected-money-scams",
+      "readOn": "2026-12-24"
+    },
+    {
+      "title": "Scamwatch: ACCC warning of suspicious messages as “Hi Mum” scams spike",
+      "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts/accc-warning-of-suspicious-messages-as-%E2%80%9Chi-mum%E2%80%9D-scams-spike",
+      "readOn": "2026-12-24"
+    },
+    {
+      "title": "Australia Post: Scam alerts (dated screenshots)",
+      "url": "https://auspost.com.au/about-us/about-our-site/online-security-scams-fraud/scam-alerts",
+      "readOn": "2026-12-24"
+    },
+    {
+      "title": "Bendigo Bank: Scam archive (text message screenshots)",
+      "url": "https://www.bendigobank.com.au/security/scams/alerts/archive/",
+      "readOn": "2026-12-24"
+    },
+    {
+      "title": "Qantas: Cyber safety and latest scams (points scams)",
+      "url": "https://www.qantas.com/en-au/help/cyber-safety-scams",
+      "readOn": "2026-12-24"
+    },
+    {
+      "title": "ACMA: Watch out for loyalty points scams",
+      "url": "https://www.acma.gov.au/articles/2024-05/watch-out-loyalty-points-scams",
+      "readOn": "2026-12-24"
+    },
+    {
+      "title": "ACMA: SMS Sender ID Register goes live",
+      "url": "https://www.acma.gov.au/articles/2026-06/sms-sender-id-register-goes-live-help-protect-australians-scams",
+      "readOn": "2026-12-24"
+    },
+    {
+      "title": "ACMA: Re-emergence of the Hi Mum scam",
+      "url": "https://www.acma.gov.au/articles/2024-01/scam-alert-re-emergence-hi-mum-scam",
+      "readOn": "2026-12-24"
+    },
+    {
+      "title": "CyberTips Bermuda: OTP scam (typical wording)",
+      "url": "https://cybertips.bm/otp-scam",
+      "readOn": "2026-12-24"
+    }
+  ],
+  "reviewer": null,
+  "reviewedOn": null,
+  "status": "draft"
+}

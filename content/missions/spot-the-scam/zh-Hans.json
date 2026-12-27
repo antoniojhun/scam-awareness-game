@@ -1,0 +1,444 @@
+{
+  "id": "spot-the-scam",
+  "version": 2,
+  "topic": "text",
+  "locale": "zh-Hans",
+  "title": "识破诈骗短信",
+  "steps": [
+    {
+      "type": "message",
+      "id": "parcel",
+      "message": {
+        "id": "parcel-fee-text",
+        "channel": "text",
+        "truth": "scam",
+        "costume": "courier",
+        "trickster": "fox",
+        "sender": "136****5821",
+        "sentAt": "今天 16:59",
+        "body": "【速燕快递】您好，您的快件在运输途中丢失，现可为您办理理赔。请点击链接填写银行卡信息领取赔付款：suyan-lipei.example",
+        "linkText": "suyan-lipei.example",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "谁发来的",
+            "note": "一个你没有存过的手机号。光看号码，看不出是谁在用。部分号码由我们隐去。"
+          },
+          {
+            "kind": "link",
+            "label": "链接通向哪里",
+            "note": "这个链接通向 suyan-lipei.example。快递单上印的官方网址是 suyan.example。"
+          },
+          {
+            "kind": "request",
+            "label": "它要你做什么",
+            "quote": "填写银行卡信息",
+            "note": "它说要赔钱给你，却要你先交出银行卡信息。"
+          }
+        ],
+        "clues": [
+          "链接不是快递公司自己的网址。",
+          "它让你在链接里填写银行卡信息。真要理赔，可以在你下单的购物应用里查。"
+        ],
+        "explanation": "链接和快递公司自己的网址不一样，“理赔”只是用来骗取银行卡信息的借口。",
+        "difficulty": "easy",
+        "reactions": {
+          "safe": "狐狸甩掉快递帽，跳起了舞。“上当啦！这条是有点狡猾。”",
+          "scam": "狐狸被空纸箱绊了一跤。“哎呀！今天没零食吃了。”",
+          "check-first": "“当然可以。去你自己的购物应用里查一查，我在这儿等。”"
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "dentist",
+      "message": {
+        "id": "dentist-reminder",
+        "channel": "text",
+        "truth": "genuine",
+        "costume": "receptionist",
+        "sender": "106****2231",
+        "sentAt": "今天 9:02",
+        "body": "【晴川桥口腔】您好，提醒您已预约周二上午10:00的牙齿检查。确认就诊请回复1，如需改期请致电诊所。",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "谁发来的",
+            "note": "很多公司和诊所用106开头的号码群发短信。光看号码还不能确定，要和你已经知道的事情对一对。部分号码由我们隐去。"
+          },
+          {
+            "kind": "request",
+            "label": "它要你做什么",
+            "quote": "确认就诊请回复1",
+            "note": "它只要你简单回复一下。很多短信都会这样要求，所以先对一对预约。"
+          },
+          {
+            "kind": "known-fact",
+            "label": "冰箱上的日历",
+            "note": "日历上写着：周二上午10点，看牙。这是你预约时自己写的。"
+          }
+        ],
+        "clues": [],
+        "explanation": "日期和时间跟你自己写在日历上的一样。还不放心的话，可以拨打你原来就有的诊所电话。",
+        "difficulty": "easy",
+        "reactions": {
+          "safe": "访客笑着挥挥手。“周二见，记得带上灿烂的笑容！”",
+          "scam": "访客一脸疑惑，留下一张纸条：“真的是我呀！”",
+          "check-first": "“当然可以。看看你自己的日历，我在这儿等。”"
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "points",
+      "message": {
+        "id": "points-expiring-email",
+        "channel": "text",
+        "truth": "scam",
+        "costume": "prize-host",
+        "trickster": "raccoon",
+        "sender": "106****2947",
+        "sentAt": "今天 18:14",
+        "body": "【橙果会员】尊敬的会员，您的48200积分将于今晚24点清零，逾期作废。请尽快验证银行卡兑换礼品：chengguo-jifen.example",
+        "linkText": "chengguo-jifen.example",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "谁发来的",
+            "note": "106开头的号码，很多公司都在用，骗子也可能用。光看号码不能确定。部分号码由我们隐去。"
+          },
+          {
+            "kind": "pressure",
+            "label": "关于时间",
+            "quote": "将于今晚24点清零",
+            "note": "它只给你几个小时。越是催你，越要停下来核实。"
+          },
+          {
+            "kind": "request",
+            "label": "它要你做什么",
+            "quote": "验证银行卡",
+            "note": "积分本来就是你的，它却要你先验证银行卡。"
+          },
+          {
+            "kind": "link",
+            "label": "链接通向哪里",
+            "note": "这个链接通向 chengguo-jifen.example。会员卡上印的网址是 chengguo.example。"
+          },
+          {
+            "kind": "known-fact",
+            "label": "你自己的会员应用",
+            "note": "你自己打开应用，里面显示有3400积分，这个月没有积分到期。"
+          }
+        ],
+        "clues": [
+          "链接和会员卡上的网址不一样。",
+          "你自己的应用里积分数不一样，也没有快到期的积分。",
+          "它要你的银行卡信息。",
+          "它在催你。"
+        ],
+        "explanation": "你自己的会员应用里积分数不一样，也没有快到期的积分，而且链接通向另一个网址。",
+        "difficulty": "easy",
+        "pauseReaction": "你慢慢地吸了一口气。主持人不再敲那块大金表，手忙脚乱地扶住老往下滑的帽子。",
+        "reactions": {
+          "safe": "浣熊从亮闪闪的外套里钻出来，蹦蹦跳跳。“上当啦！这条是有点狡猾。”",
+          "scam": "浣熊怀里的假礼品卡撒了一地。“哎呀，我的宝贝！”",
+          "check-first": "“哦？好吧。打开你自己的会员应用看看，我在这儿等。”"
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "new-phone",
+      "message": {
+        "id": "hi-mum-new-phone",
+        "channel": "text",
+        "truth": "scam",
+        "costume": "relative",
+        "trickster": "fox",
+        "sender": "139****7316",
+        "sentAt": "今天 13:39",
+        "body": "妈，我手机进水坏了，这是同学的手机，你先别打电话，我在上课\n\n学校请了名校教授来办培训班，名额快满了，我很想报名\n\n培训费12800元，今天要交。你先转到李主任的账户，我把卡号发你",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "谁发来的",
+            "note": "这个号码不在你的通讯录里。短信解释了原因，但这种话谁都能写。部分号码由我们隐去。"
+          },
+          {
+            "kind": "request",
+            "label": "它要你做什么",
+            "quote": "你先转到李主任的账户",
+            "note": "它要你把一大笔钱转给一个你不认识的人。"
+          }
+        ],
+        "clues": [
+          "来自一个陌生号码。",
+          "要你转账。",
+          "你拨打原来存的号码，孩子说没有发过这条短信。"
+        ],
+        "explanation": "你拨打原来存的号码，找到了孩子本人，孩子没有发过这条短信。",
+        "difficulty": "medium",
+        "checks": [
+          {
+            "id": "reply-new-number",
+            "label": "拨打发来短信的新号码",
+            "independent": false,
+            "result": "一个尖尖的声音说：“对呀，真的是我，你的亲孩子！快，快转钱！”这个号码是发短信的人的，所以没法用来核实。"
+          },
+          {
+            "id": "call-saved-number",
+            "label": "拨打原来存的号码",
+            "independent": true,
+            "result": "孩子用平时的手机接了电话，说没有发过那条短信。"
+          }
+        ],
+        "reactions": {
+          "safe": "狐狸从大毛衣里钻出来，开心地蹦了一下。“上当啦！这条是有点狡猾。”",
+          "scam": "狐狸踩到长袖子，摔了一跤。“真是的！我练了一整天的声音呢。”",
+          "check-first": "“核实？哦，好吧。你打算怎么核实？”"
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "library",
+      "message": {
+        "id": "library-due-date",
+        "channel": "text",
+        "truth": "genuine",
+        "costume": "librarian",
+        "sender": "106****4408",
+        "sentAt": "今天 8:30",
+        "body": "【青石桥图书馆】读者您好，您借阅的《水坑观察笔记》将于本周五到期，请到馆归还或办理续借。查看我的借阅：qingshiqiao-library.example",
+        "linkText": "qingshiqiao-library.example",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "谁发来的",
+            "note": "很多单位用106开头的号码群发短信。名字也可以抄来用，所以要和你手上已有的东西对一对。部分号码由我们隐去。"
+          },
+          {
+            "kind": "pressure",
+            "label": "关于时间",
+            "quote": "将于本周五到期",
+            "note": "它说了还书的日子。你还有时间去核实。"
+          },
+          {
+            "kind": "request",
+            "label": "它要你做什么",
+            "quote": "到馆归还或办理续借",
+            "note": "它请你把书还回去，或者再借一段时间。"
+          },
+          {
+            "kind": "link",
+            "label": "链接通向哪里",
+            "note": "链接通向 qingshiqiao-library.example，和借书证上印的网址一样。你也可以自己输入网址。"
+          },
+          {
+            "kind": "known-fact",
+            "label": "夹在书里的借书单",
+            "note": "《水坑观察笔记》里夹着的借书单写着：周五到期。"
+          }
+        ],
+        "clues": [],
+        "explanation": "书名和日期跟你手上的借书单一样，你也可以去图书馆服务台问一问。",
+        "difficulty": "medium",
+        "pauseReaction": "你慢慢地吸了一口气。访客安静地等着，顺手把一摞书摆整齐。“周五还是周五，你先看看吧。”",
+        "reactions": {
+          "safe": "访客笑着盖了个章。“图书馆见，祝你读得开心！”",
+          "scam": "访客一脸疑惑，留下一张纸条：“真的是我呀！”",
+          "check-first": "“当然可以。看看书里的借书单，我在这儿等。”"
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "bank-link",
+      "message": {
+        "id": "bank-alert-link",
+        "channel": "text",
+        "truth": "scam",
+        "costume": "banker",
+        "trickster": "raccoon",
+        "sender": "177****6083",
+        "sentAt": "今天 12:20",
+        "body": "【晴川银行】您尾号3467的储蓄卡正在向新收款人转账4800元。如非本人操作，请立即点击取消：qingchuan-quxiao.example",
+        "linkText": "qingchuan-quxiao.example",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "谁发来的",
+            "note": "短信开头写着银行的名字，可它来自一个普通手机号。开头的名字谁都能写。部分号码由我们隐去。"
+          },
+          {
+            "kind": "link",
+            "label": "链接通向哪里",
+            "note": "这个链接通向 qingchuan-quxiao.example。银行卡上印的网址是 qingchuan-bank.example。"
+          },
+          {
+            "kind": "request",
+            "label": "它要你做什么",
+            "quote": "如非本人操作，请立即点击取消",
+            "note": "它要你用短信里的链接来处理转账。"
+          }
+        ],
+        "clues": [
+          "链接不是银行自己的网址。",
+          "你自己的银行应用里没有这笔转账。",
+          "它来自一个普通手机号。"
+        ],
+        "explanation": "链接不是银行自己的网址，你的银行应用里也没有这笔转账。短信里写着银行的名字，并不能证明什么。",
+        "difficulty": "hard",
+        "checks": [
+          {
+            "id": "use-message-link",
+            "label": "点短信里的链接",
+            "independent": false,
+            "result": "一个滑稽的官腔响起来：“欢迎来到非常真的银行，请报上密码！”这个链接是发短信的人的，所以没法用来核实。"
+          },
+          {
+            "id": "open-own-app",
+            "label": "打开你原来就有的银行应用",
+            "independent": true,
+            "result": "应用里没有4800元的转账，也没有新收款人，和短信对不上。"
+          },
+          {
+            "id": "call-card-number",
+            "label": "拨打银行卡上的电话",
+            "independent": true,
+            "result": "银行工作人员查不到这条短信，也查不到4800元的转账。"
+          }
+        ],
+        "reactions": {
+          "safe": "浣熊把领带抛向空中，开心地扭来扭去。“上当啦！这条是有点狡猾。”",
+          "scam": "浣熊一屁股坐在压扁的公文包上。“真是的！我还特意熨了领带。”",
+          "check-first": "“核实？哦，好吧。你打算怎么核实？”"
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "bank-app",
+      "message": {
+        "id": "bank-alert-app",
+        "channel": "text",
+        "truth": "genuine",
+        "costume": "banker",
+        "sender": "955**",
+        "sentAt": "今天 15:07",
+        "body": "【晴川银行】您尾号3467的储蓄卡今天有一笔62.40元的消费，与平时不同。请打开手机银行确认是否本人操作。我行不会发送登录链接。",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "谁发来的",
+            "note": "95开头的短号码，很多银行都在用。号码可以伪装，所以光看号码不能确定。部分号码由我们隐去。"
+          },
+          {
+            "kind": "request",
+            "label": "它要你做什么",
+            "quote": "打开手机银行确认",
+            "note": "它请你看自己的应用。这种话谁都能写，所以要看看应用里是不是也这样说。"
+          }
+        ],
+        "clues": [],
+        "explanation": "你自己的银行应用里也有这笔62.40元的消费，正是这次单独核实让你确定它是真的。",
+        "difficulty": "hard",
+        "checks": [
+          {
+            "id": "reply-to-message",
+            "label": "回复这条短信",
+            "independent": false,
+            "result": "自动回复说，这里的短信没有人看。用这个方法没法核实。"
+          },
+          {
+            "id": "open-own-app",
+            "label": "打开你原来就有的银行应用",
+            "independent": true,
+            "result": "应用也在问你同一笔62.40元的消费，对得上。你可以在应用里回答。"
+          },
+          {
+            "id": "call-card-number",
+            "label": "拨打银行卡上的电话",
+            "independent": true,
+            "result": "银行工作人员也看到了同一笔62.40元的消费，对得上。"
+          }
+        ],
+        "reactions": {
+          "safe": "访客抬了抬帽子。“谢谢，其他的应用里都有。”",
+          "scam": "访客一脸疑惑，留下一张纸条：“真的是我呀！”",
+          "check-first": "“核实？哦，好吧。你打算怎么核实？”"
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "sign-in-code",
+      "message": {
+        "id": "security-team-code",
+        "channel": "text",
+        "truth": "scam",
+        "costume": "support-agent",
+        "trickster": "fox",
+        "sender": "158****9152",
+        "sentAt": "今天 19:46",
+        "body": "【青柚邮箱客服】检测到您的账号在新设备上登录。如需阻止，请将刚刚收到的6位验证码回复给我们。",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "谁发来的",
+            "note": "一个你没有存过的手机号。它自称客服，而且是它先找上你的。部分号码由我们隐去。"
+          },
+          {
+            "kind": "request",
+            "label": "它要你做什么",
+            "quote": "将刚刚收到的6位验证码回复给我们",
+            "note": "它要的是只有你自己才能知道的验证码。"
+          }
+        ],
+        "clues": [
+          "是对方先找上你的。",
+          "它要只有你自己才能知道的验证码。"
+        ],
+        "explanation": "不管谁来要，都不要把验证码告诉别人：结束对话，自己去联系那家服务。",
+        "difficulty": "medium",
+        "reactions": {
+          "safe": "狐狸摘下耳机，转了一个圈。“上当啦！这条是有点狡猾。”",
+          "scam": "狐狸被耳机线缠住了。“哎哟！没拿到验证码。”",
+          "check-first": "“核实？好吧。自己打开青柚邮箱应用看看，我在这儿等。”"
+        }
+      }
+    },
+    {
+      "type": "summary",
+      "id": "summary",
+      "title": "所有访客都见过了",
+      "takeaway": "停一停，看一看，换个方法核实。"
+    }
+  ],
+  "rewardId": "street-lantern",
+  "sources": [
+    {
+      "title": "深圳商报：警方揭露近期三大钓鱼套路（快递丢失理赔）",
+      "url": "https://www.stcn.com/article/detail/3490317.html",
+      "readOn": "2026-12-25"
+    },
+    {
+      "title": "深圳市公安局：“积分马上过期？速来兑换”这类短信可能是诈骗",
+      "url": "https://ga.sz.gov.cn/gkmlpt/content/11/11994/post_11994623.html",
+      "readOn": "2026-12-25"
+    },
+    {
+      "title": "中国长安网：冒充孩子报培训班的诈骗（真实案例）",
+      "url": "https://www.chinapeace.gov.cn/chinapeace/c100048/2020-10/21/content_12406159.shtml",
+      "readOn": "2026-12-25"
+    },
+    {
+      "title": "中国工商银行：辨别诈骗短信",
+      "url": "https://www.icbc.com.cn/ICBC/%E9%87%91%E8%9E%8D%E7%9F%A5%E8%AF%86%E4%B8%8E%E6%94%B6%E8%B4%B9%E6%94%BF%E7%AD%96/%E6%B6%88%E8%B4%B9%E8%80%85%E9%87%91%E8%9E%8D%E7%9F%A5%E8%AF%86/%E8%BE%A8%E5%88%AB%E8%AF%88%E9%AA%97%E7%9F%AD%E4%BF%A1.htm",
+      "readOn": "2026-12-25"
+    }
+  ],
+  "reviewer": null,
+  "reviewedOn": null,
+  "status": "draft"
+}

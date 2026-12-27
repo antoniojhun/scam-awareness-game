@@ -1,0 +1,54 @@
+[
+  {
+    "id": "au-tis",
+    "country": "AU",
+    "name": "통번역 서비스 (TIS National)",
+    "purpose": "영어로 말하기 어려우면 먼저 여기로 전화해 \"Korean\"이라고 말하세요. 통역사가 다른 기관과의 통화를 도와줄 수 있어요. 전화는 24시간 받지만, 연결은 그 기관의 운영 시간에만 돼요.",
+    "phone": "131 450",
+    "url": "https://www.tisnational.gov.au/en/Non-English-speakers/Help-using-TIS-National",
+    "checkedOn": "2026-12-25"
+  },
+  {
+    "id": "au-cyber-hotline",
+    "country": "AU",
+    "name": "Australian Cyber Security Hotline",
+    "purpose": "온라인 사기, 계정 해킹 등 사이버 문제가 생겼을 때 도와줘요. 매일 24시간 운영해요.",
+    "phone": "1300 292 371",
+    "url": "https://www.cyber.gov.au/contact-us",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "au-reportcyber",
+    "country": "AU",
+    "name": "ReportCyber",
+    "purpose": "돈을 잃었거나 정보나 계정을 도둑맞은 일 등 온라인 범죄를 경찰에 신고하는 곳이에요.",
+    "url": "https://www.cyber.gov.au/submit-a-report",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "au-scamwatch",
+    "country": "AU",
+    "name": "Scamwatch",
+    "purpose": "잃은 돈이 없어도 사기를 신고할 수 있어요. 2026년 12월 24일부터 2027년 1월 4일까지는 온라인 신고서가 닫혀 있고, 대신 할 일이 안내되어 있어요.",
+    "url": "https://www.scamwatch.gov.au/report-a-scam",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "au-idcare",
+    "country": "AU",
+    "name": "IDCARE",
+    "purpose": "사기를 당했거나 개인정보가 새어 나갔을 때 무료로 도와줘요. 월요일~금요일 오전 7시~오후 7시(호주 동부 표준시).",
+    "phone": "1800 595 160",
+    "url": "https://www.idcare.org/contact",
+    "checkedOn": "2026-12-24"
+  },
+  {
+    "id": "au-kids-helpline",
+    "country": "AU",
+    "name": "Kids Helpline",
+    "purpose": "5~25세 어린이와 청소년을 위한 무료 비밀 상담이에요. 언제든, 어떤 이야기든 괜찮아요.",
+    "phone": "1800 55 1800",
+    "url": "https://www.kidshelpline.com.au/get-help/phone-counselling/",
+    "checkedOn": "2026-12-24"
+  }
+]

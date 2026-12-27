@@ -1,0 +1,115 @@
+{
+  "id": "i-clicked-it",
+  "version": 1,
+  "topic": "after-a-mistake",
+  "locale": "zh-Hans",
+  "title": "我点了链接",
+  "steps": [
+    {
+      "type": "story",
+      "id": "card",
+      "situation": "你点了短信里的链接，还填了银行卡号。现在你觉得那可能是个骗局。这种事谁都可能遇到。你会先做什么？",
+      "choices": [
+        {
+          "id": "call-bank-card",
+          "label": "拨打银行卡上的电话",
+          "effect": "你联系上了真正的银行，把事情告诉了他们。他们可以检查你的账户，帮你保护银行卡。越早行动越好。",
+          "helpful": true
+        },
+        {
+          "id": "call-message-number",
+          "label": "拨打短信里的电话",
+          "effect": "那个号码是发短信的人的，对方可能会要得更多。请改打银行卡上的电话。",
+          "helpful": false
+        },
+        {
+          "id": "wait-and-see",
+          "label": "先等等，看钱会不会少",
+          "effect": "等得越久，别人就越有时间用你的卡。赶快给银行打个电话，有助于保护它。",
+          "helpful": false
+        }
+      ]
+    },
+    {
+      "type": "story",
+      "id": "password",
+      "situation": "那个页面还要了你的密码，你也填了。你的邮箱和购物账号用的也是这个密码。",
+      "choices": [
+        {
+          "id": "change-everywhere",
+          "label": "自己打开每个真正的应用或网站，分别换上不同的新密码",
+          "effect": "旧密码在这些账号上不能用了。每个账号用不同的密码，就算泄露一个，也打不开其他的。再开启两步验证就更好了。",
+          "helpful": true
+        },
+        {
+          "id": "change-one",
+          "label": "只改第一个密码",
+          "effect": "那个账号更安全了，但旧密码还能打开你的其他账号。用过这个密码的地方都要改。",
+          "helpful": false
+        },
+        {
+          "id": "use-message-link",
+          "label": "用另一条突然发来的短信里的重置链接",
+          "effect": "那个链接可能又通向一个假页面。请自己打开应用或网站。",
+          "helpful": false
+        }
+      ]
+    },
+    {
+      "type": "story",
+      "id": "tell",
+      "situation": "银行和密码的事都在处理了，可你心里还是有点慌。",
+      "choices": [
+        {
+          "id": "tell-and-report",
+          "label": "告诉一个你信任的人，再去举报",
+          "effect": "有人陪着你了。举报还能提醒其他人。“获取真实帮助”按钮里有可以举报和求助的地方。小朋友可以请信任的大人帮忙。",
+          "helpful": true
+        },
+        {
+          "id": "keep-secret",
+          "label": "谁也不告诉",
+          "effect": "你只能一个人处理，别人也可能得不到提醒。这没什么丢人的，说出来会有帮助。",
+          "helpful": false
+        },
+        {
+          "id": "pay-stranger",
+          "label": "付钱给一个说能帮你追回钱的陌生人",
+          "effect": "这可能是第二个骗局，会骗走更多钱。请去问银行或可信的帮助机构。",
+          "helpful": false
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "id": "summary",
+      "title": "你知道该怎么做了",
+      "takeaway": "尽快行动，告诉别人。这种事谁都可能遇到。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Scamwatch: What to do if you've been scammed",
+      "url": "https://www.scamwatch.gov.au/stop-check-protect/what-to-do-if-youve-been-scammed",
+      "readOn": "2026-12-24"
+    },
+    {
+      "title": "Scamwatch: Stop. Check. Protect.",
+      "url": "https://www.scamwatch.gov.au/stop-check-protect",
+      "readOn": "2026-12-24"
+    },
+    {
+      "title": "cyber.gov.au: Recover from email and online account compromise",
+      "url": "https://www.cyber.gov.au/guidance/recover-from-email-and-online-account-compromise",
+      "readOn": "2026-12-24"
+    },
+    {
+      "title": "cyber.gov.au: Recover from a data breach",
+      "url": "https://www.cyber.gov.au/guidance/recover-from-a-data-breach",
+      "readOn": "2026-12-24"
+    }
+  ],
+  "reviewer": null,
+  "reviewedOn": null,
+  "status": "draft"
+}

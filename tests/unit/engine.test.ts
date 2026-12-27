@@ -1,0 +1,124 @@
+import { describe, expect, it } from 'vitest';
+import { missionEngine } from '../../app/src/engine/mission';
+import type { Mission } from '../../app/src/contracts/content';
+import type { MissionSession } from '../../app/src/contracts/game';
+import type { Profile } from '../../app/src/contracts/progress';
+
+const scam = { id: 'scam', channel: 'text', truth: 'scam', costume: 'courier', trickster: 'fox', sender: 'Parcel Desk', sentAt: 'Today', body: 'Pay now.', spots: [{ kind: 'sender', label: 'Sender', note: 'Odd sender.' }, { kind: 'pressure', label: 'Timing', quote: 'Pay now.', note: 'Rushed.' }], clues: ['Unexpected payment.'], explanation: 'Unexpected payment.', difficulty: 'easy', checks: [{ id: 'official', label: 'Check independently', independent: true, result: 'No fee due.' }], pauseReaction: 'It waits.', reactions: { safe: 'Caught you.', scam: 'Good spot.', 'check-first': 'Good check.' } } as const;
+const genuine = { id: 'genuine', channel: 'email', truth: 'genuine', costume: 'receptionist', sender: 'Clinic', address: 'desk@clinic.example', subject: 'Reminder', sentAt: 'Today', body: 'Appointment reminder.', spots: [{ kind: 'known-fact', label: 'Calendar', note: 'Matches your calendar.' }], clues: [], explanation: 'It matches your calendar.', difficulty: 'easy', reactions: { safe: 'Correct.', scam: 'Check first.', 'check-first': 'Good check.' } } as const;
+const mission = { id: 'spot-the-scam', version: 1, topic: 'text', locale: 'en-AU', title: 'Practice', steps: [{ type: 'message', id: 'one', message: scam }, { type: 'message', id: 'two', message: genuine }, { type: 'story', id: 'story', situation: 'A message was opened.', choices: [{ id: 'help', label: 'Tell someone', effect: 'Get help.', helpful: true }, { id: 'hide', label: 'Hide it', effect: 'Wait.', helpful: false }] }, { type: 'summary', id: 'end', title: 'Done', takeaway: 'Stop and check.' }], rewardId: 'badge', sources: [], reviewer: null, reviewedOn: null, status: 'draft' } as unknown as Mission;
+const freeze = <T>(value: T): T => {
+  if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+    Object.freeze(value);
+    Object.values(value).forEach(freeze);
+  }
+  return value;
+};
+const initial = () => missionEngine.start(mission, null);
+const act = (session: MissionSession, action: Parameters<typeof missionEngine.act>[2]) => missionEngine.act(freeze(mission), freeze(session), freeze(action));
+const profile: Profile = { id: '3f0e7f0c-6a53-4d0c-9a53-0e6b0f3a2b11', nicknameId: 'quick-wombat', locale: 'en-AU', path: 'standard', avatar: { wornRewardIds: [] }, createdOn: '2026-12-24', missions: [], rewards: [] };
+freeze(mission);
+freeze(profile);
+const recordProgress = (p: Profile, m: Mission, s: MissionSession, today: string) => missionEngine.recordProgress(freeze(p), freeze(m), freeze(s), today);
+
+describe('mission engine actions', () => {
+  it('starts fresh, resumes a matching saved step, and resets on a version change', () => {
+    expect(initial()).toMatchObject({ stepId: 'one', phase: 'deciding' });
+    expect(missionEngine.start(mission, freeze({ missionId: mission.id, missionVersion: 1, state: 'started', resumeStepId: 'story', completedOn: null })).stepId).toBe('story');
+    expect(missionEngine.start(mission, freeze({ missionId: mission.id, missionVersion: 2, state: 'started', resumeStepId: 'story', completedOn: null })).stepId).toBe('one');
+    expect(missionEngine.start(mission, freeze({ missionId: mission.id, missionVersion: 1, state: 'started', resumeStepId: 'missing', completedOn: null })).stepId).toBe('one');
+  });
+
+  it('covers every action row and returns the same object when an action cannot apply', () => {
+    let s = freeze(initial());
+    expect(act(s, { type: 'inspect', spot: 'sender' })).toMatchObject({ inspected: ['sender'] });
+    s = act(s, { type: 'inspect', spot: 'sender' });
+    expect(act(s, { type: 'inspect', spot: 'link' })).toBe(s);
+    const paused = act(s, { type: 'pause' });
+    expect(paused).toMatchObject({ paused: true, inspected: ['sender', 'pressure'] });
+    expect(act(paused, { type: 'pause' })).toBe(paused);
+    expect(act(paused, { type: 'inspect', spot: 'sender' })).toMatchObject({ inspected: ['sender', 'pressure'] });
+    expect(act(s, { type: 'decide', decision: 'safe' })).toMatchObject({ phase: 'reacting', outcome: { kind: 'fooled' } });
+    expect(act(s, { type: 'decide', decision: 'check-first' })).toMatchObject({ choseToCheck: true, phase: 'checking' });
+    expect(act(s, { type: 'decide', decision: 'scam' })).toMatchObject({ phase: 'reacting', outcome: { kind: 'spotted-scam' } });
+    expect(act(s, { type: 'choose', choiceId: 'help' })).toBe(s);
+    expect(act(s, { type: 'use-check', checkId: 'official' })).toBe(s);
+    const checked = act(act(s, { type: 'decide', decision: 'check-first' }), { type: 'use-check', checkId: 'official' });
+    expect(checked).toMatchObject({ usedCheckIds: ['official'] });
+    expect(act(checked, { type: 'use-check', checkId: 'official' })).toBe(checked);
+    const checking = act(s, { type: 'decide', decision: 'check-first' });
+    expect(act(checking, { type: 'finish-checking' })).toMatchObject({ phase: 'deciding', choseToCheck: true });
+    expect(act(checking, { type: 'decide', decision: 'scam' })).toBe(checking);
+    expect(act(s, { type: 'finish-checking' })).toBe(s);
+    expect(act(s, { type: 'retry' })).toBe(s);
+    expect(act(s, { type: 'continue' })).toBe(s);
+    const retried = act(act(s, { type: 'decide', decision: 'safe' }), { type: 'retry' });
+    expect(retried).toMatchObject({ phase: 'deciding', inspected: ['sender'] });
+    expect('outcome' in retried).toBe(false);
+    const next = act(act(s, { type: 'decide', decision: 'scam' }), { type: 'continue' });
+    expect(next).toMatchObject({ stepId: 'two', phase: 'deciding', inspected: [], usedCheckIds: [], choseToCheck: false, paused: false });
+    expect(act(next, { type: 'decide', decision: 'scam' })).toMatchObject({ phase: 'reacting', outcome: { kind: 'turned-away-genuine' } });
+    expect(act(next, { type: 'decide', decision: 'safe' })).toMatchObject({ phase: 'reacting', outcome: { kind: 'trusted-genuine' } });
+    const story = act(act(next, { type: 'decide', decision: 'safe' }), { type: 'continue' });
+    expect(act(story, { type: 'choose', choiceId: 'help' })).toMatchObject({ phase: 'reacting', outcome: { kind: 'story-choice', choiceId: 'help', helpful: true } });
+    expect(act(story, { type: 'choose', choiceId: 'missing' })).toBe(story);
+    const summary = act(act(story, { type: 'choose', choiceId: 'help' }), { type: 'continue' });
+    expect(summary).toMatchObject({ stepId: 'end', phase: 'summary' });
+    expect(act(summary, { type: 'continue' })).toMatchObject({ phase: 'finished' });
+    expect(act(summary, { type: 'decide', decision: 'safe' })).toBe(summary);
+    expect(act(act(s, { type: 'decide', decision: 'scam' }), { type: 'inspect', spot: 'sender' })).toMatchObject({ inspected: ['sender'] });
+    expect(act(freeze(summary), { type: 'pause' })).toBe(summary);
+    expect(freeze(s)).toEqual({ ...initial(), inspected: ['sender'] });
+  });
+
+  it('handles check-first without checks by staying in deciding', () => {
+    const noChecks = freeze({ ...mission, steps: [mission.steps[1]!, mission.steps[0]!, mission.steps[3]!] } as Mission);
+    const decided = missionEngine.act(noChecks, freeze(missionEngine.start(noChecks, null)), freeze({ type: 'decide', decision: 'check-first' as const }));
+    expect(decided).toMatchObject({ phase: 'deciding', choseToCheck: true });
+    expect(missionEngine.act(noChecks, freeze(decided), freeze({ type: 'decide', decision: 'check-first' as const }))).toBe(decided);
+  });
+});
+
+describe('recordProgress', () => {
+  it('returns the same profile when unchanged, resumes, completes and rewards once, and keeps first dates on replay', () => {
+    const start = initial();
+    const started = recordProgress(profile, mission, start, '2026-12-24');
+    expect(started.missions[0]).toMatchObject({ state: 'started', resumeStepId: 'one' });
+    expect(recordProgress(started, mission, start, '2026-12-24')).toBe(started);
+    const completedSession = { ...start, stepId: 'end', phase: 'summary' } as MissionSession;
+    const completed = recordProgress(started, mission, completedSession, '2026-12-25');
+    expect(completed.missions[0]).toMatchObject({ state: 'completed', resumeStepId: null, completedOn: '2026-12-25' });
+    expect(completed.rewards).toEqual([{ rewardId: 'badge', earnedOn: '2026-12-25' }]);
+    const replay = recordProgress(completed, mission, completedSession, '2026-12-26');
+    expect(replay.missions[0]?.completedOn).toBe('2026-12-25');
+    expect(replay.rewards).toEqual(completed.rewards);
+    const newer = { ...mission, version: 2 } as Mission;
+    const versioned = recordProgress(completed, newer, missionEngine.start(newer, null), '2026-12-27');
+    expect(versioned.missions[0]?.missionVersion).toBe(2);
+    expect(versioned.missions[0]?.completedOn).toBe('2026-12-25');
+  });
+});
+
+describe('after the summary', () => {
+  const saved = (p: Profile) => p.missions[0]!;
+  const summary = { ...missionEngine.start(mission, null), stepId: 'end', phase: 'summary' } as MissionSession;
+
+  it('starts a replay from the first step, not the summary', () => {
+    const completed = recordProgress(profile, mission, summary, '2026-12-24');
+    const after = recordProgress(completed, mission, act(summary, { type: 'continue' }), '2026-12-25');
+    expect(after).toBe(completed);
+    expect(missionEngine.start(mission, saved(after)).stepId).toBe('one');
+  });
+
+  it('does not award the reward again when a replay reaches the summary', () => {
+    const completed = recordProgress(profile, mission, summary, '2026-12-24');
+    const replaying = recordProgress(completed, mission, { ...initial(), stepId: 'two' }, '2026-12-25');
+    expect(saved(replaying)).toMatchObject({ state: 'completed', resumeStepId: 'two' });
+    expect(recordProgress(replaying, mission, summary, '2026-12-26')).toEqual(completed);
+  });
+
+  it('ignores a session from another mission or version', () => {
+    expect(recordProgress(profile, mission, { ...initial(), missionId: 'other' }, '2026-12-24')).toBe(profile);
+    expect(recordProgress(profile, mission, { ...initial(), missionVersion: 9 }, '2026-12-24')).toBe(profile);
+  });
+});

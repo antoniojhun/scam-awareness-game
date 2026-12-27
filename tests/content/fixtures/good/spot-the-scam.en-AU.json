@@ -1,0 +1,131 @@
+{
+  "id": "spot-the-scam",
+  "version": 1,
+  "topic": "email",
+  "locale": "en-AU",
+  "title": "A practice mission",
+  "steps": [
+    {
+      "type": "story",
+      "id": "pause",
+      "situation": "A message arrives.",
+      "choices": [
+        {
+          "id": "check",
+          "label": "Check first",
+          "effect": "You verify it.",
+          "helpful": true
+        },
+        {
+          "id": "ignore",
+          "label": "Wait",
+          "effect": "You take time.",
+          "helpful": false
+        }
+      ]
+    },
+    {
+      "type": "message",
+      "id": "parcel",
+      "message": {
+        "id": "parcel-fee",
+        "channel": "text",
+        "truth": "scam",
+        "costume": "courier",
+        "trickster": "fox",
+        "sender": "0491 570 006",
+        "sentAt": "Today 4:59 pm",
+        "body": "Your parcel is waiting. Pay a $2 fee now. Only 60 seconds left! parcel-fee.example",
+        "linkText": "parcel-fee.example",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who sent it",
+            "note": "A number you do not know."
+          },
+          {
+            "kind": "link",
+            "label": "Where the link goes",
+            "note": "This is not the parcel company's address."
+          },
+          {
+            "kind": "request",
+            "label": "What it asks for",
+            "quote": "Pay a $2 fee now.",
+            "note": "It wants your card details."
+          },
+          {
+            "kind": "pressure",
+            "label": "The timing",
+            "quote": "Only 60 seconds left!",
+            "note": "A rush is a reason to pause and check."
+          }
+        ],
+        "clues": [
+          "The link goes to a different address."
+        ],
+        "explanation": "The link does not belong to the parcel company.",
+        "difficulty": "easy",
+        "checks": [
+          {
+            "id": "their-link",
+            "label": "Use the link in the message",
+            "independent": false,
+            "result": "A silly official voice answers."
+          },
+          {
+            "id": "own-app",
+            "label": "Open the parcel app you already have",
+            "independent": true,
+            "result": "The app shows no fee."
+          }
+        ],
+        "pauseReaction": "The visitor fidgets and the costume slips.",
+        "reactions": {
+          "safe": "Gotcha! That one is sneaky.",
+          "scam": "Nice dodge!",
+          "check-first": "Good idea. How will you check?"
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "dentist",
+      "message": {
+        "id": "dentist-reminder",
+        "channel": "text",
+        "truth": "genuine",
+        "costume": "receptionist",
+        "sender": "Hill Street Dental",
+        "sentAt": "Today 9:02 am",
+        "body": "A reminder of your visit on Tuesday at 10 am.",
+        "spots": [
+          {
+            "kind": "known-fact",
+            "label": "Your fridge calendar",
+            "note": "It shows the same day and time."
+          }
+        ],
+        "clues": [],
+        "explanation": "It matches the visit already on your calendar.",
+        "difficulty": "easy",
+        "reactions": {
+          "safe": "See you Tuesday!",
+          "scam": "It was only me!",
+          "check-first": "Good idea. Look at your calendar."
+        }
+      }
+    },
+    {
+      "type": "summary",
+      "id": "finish",
+      "title": "Finished",
+      "takeaway": "Pause and check."
+    }
+  ],
+  "rewardId": "first-badge",
+  "sources": [],
+  "reviewer": null,
+  "reviewedOn": null,
+  "status": "draft"
+}

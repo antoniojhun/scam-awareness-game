@@ -1,0 +1,63 @@
+import type { HelpContact } from '../contracts/content';
+import { useNamespaceText } from '../i18n';
+import StepHeading from './StepHeading';
+import './screens.css';
+
+interface HelpProps {
+  readonly contacts: readonly HelpContact[];
+  readonly onClose: () => void;
+}
+
+/** Real help. Plain on purpose, so nobody takes it for part of the game. */
+export default function Help({ contacts, onClose }: HelpProps) {
+  const t = useNamespaceText('help');
+  const close = (
+    <button type="button" onClick={onClose}>
+      <span aria-hidden="true">✕ </span>
+      {t('close')}
+    </button>
+  );
+
+  return (
+    <main className="screen help">
+      {close}
+      <StepHeading>{t('heading')}</StepHeading>
+      <p>
+        <strong>{t('intro')}</strong>
+      </p>
+      <p>{t('urgent')}</p>
+      {contacts.length === 0 ? (
+        <p>{t('none')}</p>
+      ) : (
+        <ul className="plain-list">
+          {contacts.map((contact) => (
+            <li key={contact.id} className="contact">
+              <h2>{contact.name}</h2>
+              <p>{contact.purpose}</p>
+              {contact.phone && (
+                <p>
+                  {t('call')}:{' '}
+                  <a className="contact-link phone" href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>
+                    {contact.phone}
+                  </a>
+                </p>
+              )}
+              {contact.url && (
+                <p>
+                  {t('website')}:{' '}
+                  <a className="contact-link" href={contact.url} target="_blank" rel="noreferrer">
+                    {contact.url.replace(/^https:\/\//, '').replace(/\/$/, '')}
+                  </a>
+                </p>
+              )}
+              <p className="checked">
+                {t('checked')} <time dateTime={contact.checkedOn}>{contact.checkedOn}</time>
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+      {close}
+    </main>
+  );
+}

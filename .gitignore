@@ -1,0 +1,16 @@
+node_modules/
+.tokensave/
+.DS_Store
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+.claude/.headroom_wrap_marker.json
+dist/
+playwright-report/
+test-results/
+.ga-play-*/
+game/
+
+# Planning and research notes stay on this computer
+/specs/
