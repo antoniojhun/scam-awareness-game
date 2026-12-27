@@ -29,6 +29,7 @@ const project = (value: ProgressRecord): unknown => ({
       missionVersion: mission.missionVersion,
       state: mission.state,
       resumeStepId: mission.resumeStepId,
+      resumeSpotOns: mission.resumeSpotOns,
       completedOn: mission.completedOn,
     })) : profile.missions,
     rewards: Array.isArray(profile.rewards) ? profile.rewards.map((reward) => ({ rewardId: reward.rewardId, earnedOn: reward.earnedOn })) : profile.rewards,

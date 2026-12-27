@@ -20,3 +20,22 @@ test('the result shows this play-through\'s score, and "show my progress" reveal
   await expect(progress).toContainText(`Messages you got right: ${visitors.length}`);
   await expect(progress).toContainText('Nothing is sent anywhere');
 });
+
+test('the spot-on count survives stopping, reloading, and resuming', async ({ page }) => {
+  await start(page);
+  await playTo(page, 5); // answer the first four correctly, stopping with visitor 5 at the door
+  await button(page, 'Stop for now').click();
+  await page.reload(); // the saved running count must survive a reload (through the real store)
+  await button(page, 'Keep playing').click();
+  await playTo(page, undefined, 5); // finish the rest correctly → all eight correct across the break
+
+  // Without the saved running count this would read "4 of 8"; the whole play-through must count.
+  await expect(
+    page.getByText(`You got ${visitors.length} of ${visitors.length} right this time.`),
+  ).toBeVisible();
+  await button(page, 'See my character').click();
+  await button(page, 'Show my progress').click();
+  await expect(page.locator('.avatar-progress')).toContainText(
+    `Messages you got right: ${visitors.length}`,
+  );
+});

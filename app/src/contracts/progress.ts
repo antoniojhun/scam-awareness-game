@@ -29,6 +29,8 @@ export const missionProgressSchema = z
     missionVersion: z.int().positive(),
     state: z.enum(['new', 'started', 'completed']),
     resumeStepId: idSchema.nullable(),
+    /** The running correct-call count of a play-through in progress, so a break does not lose it. A total, never individual answers; 0 and cleared once banked at the summary. */
+    resumeSpotOns: z.int().nonnegative().default(0),
     completedOn: z.iso.date().nullable(),
   })
   .superRefine((progress, ctx) => {

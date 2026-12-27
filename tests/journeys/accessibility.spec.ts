@@ -30,6 +30,7 @@ async function everyScreen(page: Page, look: () => Promise<void>) {
   await playTo(page, undefined, 5);
   await look();
   await button(page, 'See my character').click();
+  await button(page, 'Show my progress').click();
   await look();
   await button(page, 'Done').click();
   await button(page, 'Play').click();

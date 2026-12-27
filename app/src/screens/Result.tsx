@@ -28,7 +28,7 @@ export default function Result({
   return (
     <section className="result">
       <StepHeading>{step.title}</StepHeading>
-      {messages.length > 0 && (
+      {messages.length > 0 && session.spotOns > 0 && (
         <p className="score">
           {t('score')
             .replace('{hits}', String(session.spotOns))

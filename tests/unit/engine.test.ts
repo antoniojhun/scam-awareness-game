@@ -24,9 +24,9 @@ const recordProgress = (p: Profile, m: Mission, s: MissionSession, today: string
 describe('mission engine actions', () => {
   it('starts fresh, resumes a matching saved step, and resets on a version change', () => {
     expect(initial()).toMatchObject({ stepId: 'one', phase: 'deciding' });
-    expect(missionEngine.start(mission, freeze({ missionId: mission.id, missionVersion: 1, state: 'started', resumeStepId: 'story', completedOn: null })).stepId).toBe('story');
-    expect(missionEngine.start(mission, freeze({ missionId: mission.id, missionVersion: 2, state: 'started', resumeStepId: 'story', completedOn: null })).stepId).toBe('one');
-    expect(missionEngine.start(mission, freeze({ missionId: mission.id, missionVersion: 1, state: 'started', resumeStepId: 'missing', completedOn: null })).stepId).toBe('one');
+    expect(missionEngine.start(mission, freeze({ missionId: mission.id, missionVersion: 1, state: 'started', resumeStepId: 'story', resumeSpotOns: 0, completedOn: null })).stepId).toBe('story');
+    expect(missionEngine.start(mission, freeze({ missionId: mission.id, missionVersion: 2, state: 'started', resumeStepId: 'story', resumeSpotOns: 0, completedOn: null })).stepId).toBe('one');
+    expect(missionEngine.start(mission, freeze({ missionId: mission.id, missionVersion: 1, state: 'started', resumeStepId: 'missing', resumeSpotOns: 0, completedOn: null })).stepId).toBe('one');
   });
 
   it('covers every action row and returns the same object when an action cannot apply', () => {
@@ -103,20 +103,38 @@ describe('spot-ons', () => {
   const run = (session: MissionSession, ...actions: Parameters<typeof missionEngine.act>[2][]) =>
     actions.reduce((current, action) => act(current, action), session);
 
-  it('counts each accepted correct call once and adds the play-through to the lifetime total at the summary', () => {
-    const afterOne = run(initial(), { type: 'decide', decision: 'scam' }, { type: 'continue' });
-    expect(afterOne).toMatchObject({ stepId: 'two', spotOns: 1 });
-    const afterTwo = run(afterOne, { type: 'decide', decision: 'safe' }, { type: 'continue' });
-    expect(afterTwo).toMatchObject({ stepId: 'story', spotOns: 2 });
-    const summary = run(afterTwo, { type: 'choose', choiceId: 'help' }, { type: 'continue' });
-    expect(summary).toMatchObject({ stepId: 'end', phase: 'summary', spotOns: 2 });
+  // Plays the two messages (with the given decisions) and the story to the summary, recording after
+  // every step exactly as App does, so the running count is saved and banked for real.
+  const playThrough = (from: Profile, decisions: ('safe' | 'scam')[], today: string) => {
+    let session = missionEngine.start(mission, from.missions.find((m) => m.missionId === mission.id) ?? null);
+    let current = recordProgress(from, mission, session, today);
+    const step = (action: Parameters<typeof missionEngine.act>[2]) => {
+      const nextSession = act(session, action);
+      if (nextSession !== session) {
+        session = nextSession;
+        current = recordProgress(current, mission, session, today);
+      }
+    };
+    for (const decision of decisions) {
+      step({ type: 'decide', decision });
+      step({ type: 'continue' });
+    }
+    step({ type: 'choose', choiceId: 'help' });
+    step({ type: 'continue' });
+    return { profile: current, session };
+  };
 
-    const done = recordProgress(profile, mission, summary, '2026-12-24');
-    expect(done.spotOns).toBe(2);
-    // Leaving the summary must not add them again.
-    expect(recordProgress(done, mission, act(summary, { type: 'continue' }), '2026-12-25').spotOns).toBe(2);
-    // A fresh winning replay adds its own correct calls.
-    expect(recordProgress(done, mission, summary, '2026-12-26').spotOns).toBe(4);
+  it('counts correct calls, banks them once at the summary, and a replay adds its own', () => {
+    const once = playThrough(profile, ['scam', 'safe'], '2026-12-24'); // both calls correct
+    expect(once.session).toMatchObject({ stepId: 'end', phase: 'summary', spotOns: 2 });
+    expect(once.profile.spotOns).toBe(2);
+    const twice = playThrough(once.profile, ['scam', 'safe'], '2026-12-25'); // replay, both correct
+    expect(twice.profile.spotOns).toBe(4);
+    const mixed = playThrough(twice.profile, ['safe', 'safe'], '2026-12-26'); // first call wrong
+    expect(mixed.profile.spotOns).toBe(5);
+    // Leaving the summary, or recording the same summary again, never banks a play-through twice.
+    expect(recordProgress(once.profile, mission, act(once.session, { type: 'continue' }), '2026-12-27').spotOns).toBe(2);
+    expect(recordProgress(once.profile, mission, once.session, '2026-12-27').spotOns).toBe(2);
   });
 
   it('ignores a mistake, and counts a retried call only once the right answer is kept', () => {
@@ -129,6 +147,18 @@ describe('spot-ons', () => {
       { type: 'continue' },
     );
     expect(keptAfterRetry.spotOns).toBe(1);
+  });
+
+  it('keeps the running count across a break and restores it on resume, banking nothing until the summary', () => {
+    const midPlay = { ...initial(), stepId: 'two', spotOns: 1 } as MissionSession;
+    const stopped = recordProgress(profile, mission, midPlay, '2026-12-24');
+    expect(stopped.missions[0]).toMatchObject({ state: 'started', resumeStepId: 'two', resumeSpotOns: 1 });
+    expect(stopped.spotOns).toBe(0); // nothing banked while still playing
+    // The bug was that resume restarted the count at 0; it must restore the saved count.
+    expect(missionEngine.start(mission, stopped.missions[0]!)).toMatchObject({ stepId: 'two', spotOns: 1 });
+    // A mission version change restarts the running count but leaves the lifetime total alone.
+    const newer = { ...mission, version: 2 } as Mission;
+    expect(missionEngine.start(newer, stopped.missions[0]!)).toMatchObject({ stepId: 'one', spotOns: 0 });
   });
 });
 

@@ -28,7 +28,7 @@ export const missionEngine: MissionEngine = {
       ? saved.resumeStepId
       : null;
     const step = resume ? mission.steps.find((candidate) => candidate.id === resume) : undefined;
-    return makeSession(mission, step ? step.id : mission.steps[0]!.id);
+    return makeSession(mission, step ? step.id : mission.steps[0]!.id, step && saved ? saved.resumeSpotOns : 0);
   },
 
   act(mission, session, action) {
@@ -89,16 +89,17 @@ export const missionEngine: MissionEngine = {
     const atSummary = session.phase === 'summary' || session.phase === 'finished';
     let next: MissionProgress;
     if (atSummary) {
-      next = { missionId: mission.id, missionVersion: mission.version, state: 'completed', resumeStepId: null, completedOn: previous?.completedOn ?? today };
+      next = { missionId: mission.id, missionVersion: mission.version, state: 'completed', resumeStepId: null, resumeSpotOns: 0, completedOn: previous?.completedOn ?? today };
     } else if (previous?.state === 'completed') {
-      next = { ...previous, missionVersion: mission.version, resumeStepId: session.stepId };
+      next = { ...previous, missionVersion: mission.version, resumeStepId: session.stepId, resumeSpotOns: session.spotOns };
     } else {
-      next = { missionId: mission.id, missionVersion: mission.version, state: 'started', resumeStepId: session.stepId, completedOn: null };
+      next = { missionId: mission.id, missionVersion: mission.version, state: 'started', resumeStepId: session.stepId, resumeSpotOns: session.spotOns, completedOn: null };
     }
-    const same = previous && previous.missionId === next.missionId && previous.missionVersion === next.missionVersion && previous.state === next.state && previous.resumeStepId === next.resumeStepId && previous.completedOn === next.completedOn;
+    const same = previous && previous.missionId === next.missionId && previous.missionVersion === next.missionVersion && previous.state === next.state && previous.resumeStepId === next.resumeStepId && previous.resumeSpotOns === next.resumeSpotOns && previous.completedOn === next.completedOn;
     const rewardExists = !atSummary || !mission.rewardId || profile.rewards.some((reward) => reward.rewardId === mission.rewardId);
-    // The play-through's correct calls join the lifetime total once, when the summary is first reached.
-    const spotOns = session.phase === 'summary' ? profile.spotOns + session.spotOns : profile.spotOns;
+    // Bank the play-through's correct calls into the lifetime total exactly once: on reaching the summary from an
+    // in-progress play-through (previous still has a resumeStepId). Clearing resumeStepId at the summary blocks a second add.
+    const spotOns = atSummary && previous?.resumeStepId != null ? profile.spotOns + session.spotOns : profile.spotOns;
     if (same && rewardExists && spotOns === profile.spotOns) return profile;
     const missions = previous ? profile.missions.map((entry) => entry === previous ? next : entry) : [...profile.missions, next];
     const rewards = !atSummary || !mission.rewardId || rewardExists ? profile.rewards : [...profile.rewards, { rewardId: mission.rewardId, earnedOn: today }];
