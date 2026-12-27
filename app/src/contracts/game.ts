@@ -27,6 +27,8 @@ interface SessionBase {
   /** The player chose Check first at least once on this step. */
   readonly choseToCheck: boolean;
   readonly paused: boolean;
+  /** Correct message calls accepted so far this play-through; joins the lifetime total at the summary. */
+  readonly spotOns: number;
 }
 
 /**

@@ -57,6 +57,8 @@ export const profileSchema = z
     createdOn: z.iso.date(),
     missions: z.array(missionProgressSchema),
     rewards: z.array(earnedRewardSchema),
+    /** A device-only tally of correct message calls. Defaults so saves from before it loads unchanged. */
+    spotOns: z.int().nonnegative().default(0),
   })
   .superRefine((profile, ctx) => {
     const earned = profile.rewards.map((reward) => reward.rewardId);

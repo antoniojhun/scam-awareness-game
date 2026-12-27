@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { RewardItem } from '../contracts/content';
 import { nicknameIdSchema, type Profile } from '../contracts/progress';
 import { useNamespaceText, useText } from '../i18n';
@@ -21,6 +21,8 @@ export function AvatarScreen({ profile, rewards, onChange, onDone }: AvatarScree
   const worn = profile.avatar.wornRewardIds;
   const earned = new Set(profile.rewards.map((reward) => reward.rewardId));
   const items = rewards.filter((reward) => reward.kind === 'avatar');
+  const [showProgress, setShowProgress] = useState(false);
+  const missionsFinished = profile.missions.filter((entry) => entry.state === 'completed').length;
 
   useEffect(() => reveal(heading.current), []);
 
@@ -98,6 +100,26 @@ export function AvatarScreen({ profile, rewards, onChange, onDone }: AvatarScree
           ))}
         </div>
       </fieldset>
+
+      <button
+        type="button"
+        className="avatar-progress-toggle"
+        aria-expanded={showProgress}
+        onClick={() => setShowProgress((on) => !on)}
+      >
+        {t('progress.show')}
+      </button>
+      {showProgress && (
+        <section className="avatar-progress" aria-label={t('progress.show')}>
+          <p>
+            {t('progress.missions')}: <strong>{missionsFinished}</strong>
+          </p>
+          <p>
+            {t('progress.spotOns')}: <strong>{profile.spotOns}</strong>
+          </p>
+          <p className="avatar-progress-note">{t('progress.note')}</p>
+        </section>
+      )}
 
       <button type="button" className="primary avatar-done" onClick={onDone}>
         {t('screen.done')}

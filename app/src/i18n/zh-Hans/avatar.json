@@ -13,6 +13,12 @@
     "toFindHint": "完成一个任务就能找到，不用着急。",
     "done": "完成"
   },
+  "progress": {
+    "show": "查看我的进度",
+    "missions": "完成的任务",
+    "spotOns": "判断正确的消息",
+    "note": "这些信息只保存在你的设备上，不会发送到任何地方。"
+  },
   "item": {
     "street-lantern": "街灯"
   }

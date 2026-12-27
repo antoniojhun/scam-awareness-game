@@ -12,6 +12,7 @@ interface ResultProps extends SummaryStepProps {
 
 export default function Result({
   step,
+  session,
   messages,
   reward,
   onAction,
@@ -27,6 +28,13 @@ export default function Result({
   return (
     <section className="result">
       <StepHeading>{step.title}</StepHeading>
+      {messages.length > 0 && (
+        <p className="score">
+          {t('score')
+            .replace('{hits}', String(session.spotOns))
+            .replace('{total}', String(messages.length))}
+        </p>
+      )}
       {tricksters.length > 0 && (
         <>
           <h2>{t('lineUp')}</h2>

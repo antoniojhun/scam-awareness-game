@@ -16,7 +16,7 @@ const freeze = <T>(value: T): T => {
 };
 const initial = () => missionEngine.start(mission, null);
 const act = (session: MissionSession, action: Parameters<typeof missionEngine.act>[2]) => missionEngine.act(freeze(mission), freeze(session), freeze(action));
-const profile: Profile = { id: '3f0e7f0c-6a53-4d0c-9a53-0e6b0f3a2b11', nicknameId: 'quick-wombat', locale: 'en-AU', path: 'standard', avatar: { wornRewardIds: [] }, createdOn: '2026-12-24', missions: [], rewards: [] };
+const profile: Profile = { id: '3f0e7f0c-6a53-4d0c-9a53-0e6b0f3a2b11', nicknameId: 'quick-wombat', locale: 'en-AU', path: 'standard', avatar: { wornRewardIds: [] }, createdOn: '2026-12-24', missions: [], rewards: [], spotOns: 0 };
 freeze(mission);
 freeze(profile);
 const recordProgress = (p: Profile, m: Mission, s: MissionSession, today: string) => missionEngine.recordProgress(freeze(p), freeze(m), freeze(s), today);
@@ -96,6 +96,39 @@ describe('recordProgress', () => {
     const versioned = recordProgress(completed, newer, missionEngine.start(newer, null), '2026-12-27');
     expect(versioned.missions[0]?.missionVersion).toBe(2);
     expect(versioned.missions[0]?.completedOn).toBe('2026-12-25');
+  });
+});
+
+describe('spot-ons', () => {
+  const run = (session: MissionSession, ...actions: Parameters<typeof missionEngine.act>[2][]) =>
+    actions.reduce((current, action) => act(current, action), session);
+
+  it('counts each accepted correct call once and adds the play-through to the lifetime total at the summary', () => {
+    const afterOne = run(initial(), { type: 'decide', decision: 'scam' }, { type: 'continue' });
+    expect(afterOne).toMatchObject({ stepId: 'two', spotOns: 1 });
+    const afterTwo = run(afterOne, { type: 'decide', decision: 'safe' }, { type: 'continue' });
+    expect(afterTwo).toMatchObject({ stepId: 'story', spotOns: 2 });
+    const summary = run(afterTwo, { type: 'choose', choiceId: 'help' }, { type: 'continue' });
+    expect(summary).toMatchObject({ stepId: 'end', phase: 'summary', spotOns: 2 });
+
+    const done = recordProgress(profile, mission, summary, '2026-12-24');
+    expect(done.spotOns).toBe(2);
+    // Leaving the summary must not add them again.
+    expect(recordProgress(done, mission, act(summary, { type: 'continue' }), '2026-12-25').spotOns).toBe(2);
+    // A fresh winning replay adds its own correct calls.
+    expect(recordProgress(done, mission, summary, '2026-12-26').spotOns).toBe(4);
+  });
+
+  it('ignores a mistake, and counts a retried call only once the right answer is kept', () => {
+    expect(run(initial(), { type: 'decide', decision: 'safe' }, { type: 'continue' }).spotOns).toBe(0);
+    const keptAfterRetry = run(
+      initial(),
+      { type: 'decide', decision: 'scam' },
+      { type: 'retry' },
+      { type: 'decide', decision: 'scam' },
+      { type: 'continue' },
+    );
+    expect(keptAfterRetry.spotOns).toBe(1);
   });
 });
 

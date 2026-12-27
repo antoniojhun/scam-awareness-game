@@ -32,6 +32,7 @@ const project = (value: ProgressRecord): unknown => ({
       completedOn: mission.completedOn,
     })) : profile.missions,
     rewards: Array.isArray(profile.rewards) ? profile.rewards.map((reward) => ({ rewardId: reward.rewardId, earnedOn: reward.earnedOn })) : profile.rewards,
+    spotOns: profile.spotOns,
   })) : value.profiles,
 });
 

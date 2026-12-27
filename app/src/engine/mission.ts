@@ -2,7 +2,7 @@ import type { Mission } from '../contracts/content';
 import type { MissionEngine, MissionSession, Outcome } from '../contracts/game';
 import type { MissionProgress } from '../contracts/progress';
 
-function makeSession(mission: Mission, stepId: string): MissionSession {
+function makeSession(mission: Mission, stepId: string, spotOns = 0): MissionSession {
   const step = mission.steps.find((candidate) => candidate.id === stepId);
   return {
     missionId: mission.id,
@@ -12,6 +12,7 @@ function makeSession(mission: Mission, stepId: string): MissionSession {
     usedCheckIds: [],
     choseToCheck: false,
     paused: false,
+    spotOns,
     phase: step?.type === 'summary' ? 'summary' : 'deciding',
   };
 }
@@ -73,9 +74,11 @@ export const missionEngine: MissionEngine = {
       case 'continue': {
         if (session.phase === 'summary') return { ...session, phase: 'finished' };
         if (session.phase !== 'reacting') return session;
+        const correct = session.outcome.kind === 'spotted-scam' || session.outcome.kind === 'trusted-genuine';
+        const spotOns = session.spotOns + (correct ? 1 : 0);
         const index = mission.steps.findIndex((candidate) => candidate.id === session.stepId);
         const next = mission.steps[index + 1];
-        return next ? makeSession(mission, next.id) : { ...session, phase: 'finished' };
+        return next ? makeSession(mission, next.id, spotOns) : { ...session, phase: 'finished', spotOns };
       }
     }
   },
@@ -94,9 +97,11 @@ export const missionEngine: MissionEngine = {
     }
     const same = previous && previous.missionId === next.missionId && previous.missionVersion === next.missionVersion && previous.state === next.state && previous.resumeStepId === next.resumeStepId && previous.completedOn === next.completedOn;
     const rewardExists = !atSummary || !mission.rewardId || profile.rewards.some((reward) => reward.rewardId === mission.rewardId);
-    if (same && rewardExists) return profile;
+    // The play-through's correct calls join the lifetime total once, when the summary is first reached.
+    const spotOns = session.phase === 'summary' ? profile.spotOns + session.spotOns : profile.spotOns;
+    if (same && rewardExists && spotOns === profile.spotOns) return profile;
     const missions = previous ? profile.missions.map((entry) => entry === previous ? next : entry) : [...profile.missions, next];
     const rewards = !atSummary || !mission.rewardId || rewardExists ? profile.rewards : [...profile.rewards, { rewardId: mission.rewardId, earnedOn: today }];
-    return { ...profile, missions, rewards };
+    return { ...profile, missions, rewards, spotOns };
   },
 };

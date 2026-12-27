@@ -13,6 +13,12 @@
     "toFindHint": "Finish a mission to find it. There is no hurry.",
     "done": "Done"
   },
+  "progress": {
+    "show": "Show my progress",
+    "missions": "Missions finished",
+    "spotOns": "Messages you got right",
+    "note": "This stays on your device. Nothing is sent anywhere."
+  },
   "item": {
     "street-lantern": "Street lantern"
   }

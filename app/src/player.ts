@@ -27,5 +27,6 @@ export function newProfile(today: string, locale: Locale): Profile {
     createdOn: today,
     missions: [],
     rewards: [],
+    spotOns: 0,
   };
 }
