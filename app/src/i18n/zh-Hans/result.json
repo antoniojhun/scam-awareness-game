@@ -1,6 +1,7 @@
 {
   "lineUp": "现出原形的捣蛋鬼",
   "score": "这次 {total} 条里你答对了 {hits} 条。",
+  "scoreZero": "每个人都是从头学起的，再试一次吧！",
   "remember": "记住",
   "recapTitle": "带走这三点",
   "recapLinks": "不要点击你没有预料到的消息里的链接。",

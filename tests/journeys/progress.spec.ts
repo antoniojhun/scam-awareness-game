@@ -1,5 +1,6 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { button, playTo, start, visitors } from './play';
+import { button, goOn, playTo, start, visitorNumber, visitors, wrong } from './play';
 
 test('the result shows this play-through\'s score, and "show my progress" reveals device-only totals', async ({
   page,
@@ -38,4 +39,22 @@ test('the spot-on count survives stopping, reloading, and resuming', async ({ pa
   await expect(page.locator('.avatar-progress')).toContainText(
     `Messages you got right: ${visitors.length}`,
   );
+});
+
+test('a zero-score run is met with encouragement, not a bare "0 of N"', async ({ page }) => {
+  await start(page);
+  for (let n = 1; n <= visitors.length; n++) {
+    await visitorNumber(page, n);
+    await button(page, wrong(visitors[n - 1]!)).click(); // the wrong call on every visitor
+    await goOn(page);
+  }
+  await expect(page.locator('.result')).toBeVisible();
+
+  // The score line stays, but at zero it encourages rather than reading "0 of 8".
+  await expect(page.locator('.result .score')).toHaveText('Everyone starts somewhere — have another go!');
+  await expect(page.getByText(/You got .* right this time/)).toHaveCount(0);
+
+  // The zero-score result must itself be clean (Codex R2 asked for a full scan of this state).
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.map((item) => `${item.id}: ${item.nodes[0]?.html}`)).toEqual([]);
 });

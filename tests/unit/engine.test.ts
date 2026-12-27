@@ -149,6 +149,21 @@ describe('spot-ons', () => {
     expect(keptAfterRetry.spotOns).toBe(1);
   });
 
+  it('persists the kept correct answers, but not an un-continued one, if the player leaves part-way', () => {
+    // Answer message one correctly and move on, then answer message two but leave before continuing.
+    let session = missionEngine.start(mission, null);
+    let current = recordProgress(profile, mission, session, '2026-12-24');
+    session = act(session, { type: 'decide', decision: 'scam' }); // message one, correct
+    current = recordProgress(current, mission, session, '2026-12-24');
+    session = act(session, { type: 'continue' }); // kept → count 1, now at 'two'
+    current = recordProgress(current, mission, session, '2026-12-24');
+    session = act(session, { type: 'decide', decision: 'safe' }); // message two, correct but not yet continued
+    current = recordProgress(current, mission, session, '2026-12-24');
+    // Leaving now: the kept answer is saved; the un-continued one is not counted until 'continue'.
+    expect(current.missions[0]).toMatchObject({ state: 'started', resumeStepId: 'two', resumeSpotOns: 1 });
+    expect(missionEngine.start(mission, current.missions[0]!).spotOns).toBe(1);
+  });
+
   it('keeps the running count across a break and restores it on resume, banking nothing until the summary', () => {
     const midPlay = { ...initial(), stepId: 'two', spotOns: 1 } as MissionSession;
     const stopped = recordProgress(profile, mission, midPlay, '2026-12-24');

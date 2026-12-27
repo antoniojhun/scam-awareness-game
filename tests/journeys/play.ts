@@ -13,6 +13,7 @@ export const button = (page: Page, name: string | RegExp) => page.getByRole('but
 export const visitorNumber = (page: Page, n: number) =>
   expect(page.getByText(`Visitor ${n} of ${visitors.length}`)).toBeVisible();
 export const right = (visitor: PracticeMessage) => (visitor.truth === 'scam' ? /Dodge it/ : /Trust it/);
+export const wrong = (visitor: PracticeMessage) => (visitor.truth === 'scam' ? /Trust it/ : /Dodge it/);
 
 export async function start(page: Page) {
   await page.goto('/');

@@ -1,6 +1,7 @@
 {
   "lineUp": "The tricksters, unmasked",
   "score": "You got {hits} of {total} right this time.",
+  "scoreZero": "Everyone starts somewhere — have another go!",
   "remember": "Remember",
   "recapTitle": "Three things to take with you",
   "recapLinks": "Don't tap links in a message you weren't expecting.",

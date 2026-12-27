@@ -1,6 +1,7 @@
 {
   "lineUp": "정체가 드러난 장난꾼들",
   "score": "이번에 {total}개 중 {hits}개를 맞혔어요.",
+  "scoreZero": "누구나 처음엔 그래요. 다시 한번 해봐요!",
   "remember": "기억해요",
   "recapTitle": "기억할 세 가지",
   "recapLinks": "예상하지 못한 메시지의 링크는 누르지 마세요.",
