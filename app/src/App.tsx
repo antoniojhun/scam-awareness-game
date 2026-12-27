@@ -110,6 +110,7 @@ export default function App({ store, initial }: AppProps) {
         onLeave={showWelcome}
         onSeeAvatar={() => setView({ name: 'avatar' })}
         onPlayNext={nextId ? () => play(nextId) : undefined}
+        onPlayAgain={() => play(missionId)}
       />
     );
   } else {

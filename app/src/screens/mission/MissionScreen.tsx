@@ -20,6 +20,7 @@ interface MissionScreenProps {
   /** Used by the result view. Leaves the mission when not given. */
   readonly onSeeAvatar?: () => void;
   readonly onPlayNext?: (() => void) | undefined;
+  readonly onPlayAgain?: (() => void) | undefined;
 }
 
 export default function MissionScreen(props: MissionScreenProps) {
@@ -42,6 +43,7 @@ export default function MissionScreen(props: MissionScreenProps) {
         reward={reward}
         onSeeAvatar={props.onSeeAvatar ?? onLeave}
         {...(props.onPlayNext ? { onPlayNext: props.onPlayNext } : {})}
+        {...(props.onPlayAgain ? { onPlayAgain: props.onPlayAgain } : {})}
       />
     );
   } else if (step.type === 'story') {

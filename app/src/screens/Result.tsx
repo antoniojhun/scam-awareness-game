@@ -7,6 +7,7 @@ import './screens.css';
 interface ResultProps extends SummaryStepProps {
   readonly onSeeAvatar: () => void;
   readonly onPlayNext?: () => void;
+  readonly onPlayAgain?: () => void;
 }
 
 export default function Result({
@@ -16,6 +17,7 @@ export default function Result({
   onAction,
   onSeeAvatar,
   onPlayNext,
+  onPlayAgain,
 }: ResultProps) {
   const t = useNamespaceText('result');
   const avatar = useNamespaceText('avatar');
@@ -73,7 +75,16 @@ export default function Result({
             {t('next')}
           </button>
         )}
-        <button type="button" className={onPlayNext ? '' : 'primary'} onClick={onSeeAvatar}>
+        {onPlayAgain && (
+          <button type="button" className={onPlayNext ? '' : 'primary'} onClick={onPlayAgain}>
+            {t('playAgain')}
+          </button>
+        )}
+        <button
+          type="button"
+          className={onPlayNext || onPlayAgain ? '' : 'primary'}
+          onClick={onSeeAvatar}
+        >
           {t('avatar')}
         </button>
         <button type="button" onClick={() => onAction({ type: 'continue' })}>

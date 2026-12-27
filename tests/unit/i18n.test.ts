@@ -42,6 +42,13 @@ describe('brand and translations', () => {
     }
   });
 
+  it('offers a "play again" path in every language', async () => {
+    for (const { locale } of languages) {
+      await changeLanguage(locale);
+      expect(getNamespaceText('result', 'playAgain'), `${locale} result:playAgain`).toMatch(/\S/);
+    }
+  });
+
   it('has the same texts and blanks to fill in every language', () => {
     const texts = (locale: string, name: string) => {
       const found: Record<string, string[]> = {};
