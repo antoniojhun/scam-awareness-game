@@ -6,7 +6,7 @@
     "purpose": "Help after an online scam, a hacked account or other cyber trouble. Open all day, every day.",
     "phone": "1300 292 371",
     "url": "https://www.cyber.gov.au/contact-us",
-    "checkedOn": "2026-12-24"
+    "checkedOn": "2026-12-27"
   },
   {
     "id": "au-reportcyber",
@@ -14,15 +14,15 @@
     "name": "ReportCyber",
     "purpose": "Report online crime to police, such as lost money, stolen details or a taken-over account.",
     "url": "https://www.cyber.gov.au/submit-a-report",
-    "checkedOn": "2026-12-24"
+    "checkedOn": "2026-12-27"
   },
   {
     "id": "au-scamwatch",
     "country": "AU",
     "name": "Scamwatch",
-    "purpose": "Report a scam, even if you lost nothing. From 24 December 2026 to 4 January 2027 the online form is closed, and the page says what to do instead.",
+    "purpose": "Report a scam to the national scam service, even if you lost nothing. The report page shows the current way to report.",
     "url": "https://www.scamwatch.gov.au/report-a-scam",
-    "checkedOn": "2026-12-24"
+    "checkedOn": "2026-12-27"
   },
   {
     "id": "au-idcare",
@@ -31,7 +31,7 @@
     "purpose": "Free help after a scam, or if someone may have your personal details. Monday to Friday, 7 am to 7 pm, Australian Eastern Standard Time.",
     "phone": "1800 595 160",
     "url": "https://www.idcare.org/contact",
-    "checkedOn": "2026-12-24"
+    "checkedOn": "2026-12-27"
   },
   {
     "id": "au-kids-helpline",
@@ -40,6 +40,6 @@
     "purpose": "Free, private counselling for children and young people aged 5 to 25. Call any time, about anything.",
     "phone": "1800 55 1800",
     "url": "https://www.kidshelpline.com.au/get-help/phone-counselling/",
-    "checkedOn": "2026-12-24"
+    "checkedOn": "2026-12-27"
   }
 ]
