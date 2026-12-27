@@ -533,6 +533,16 @@
   font-weight: 700;
 }
 
+.recap-list {
+  margin: 0;
+  padding-left: 1.2em;
+  line-height: 1.5;
+}
+
+.recap-list li + li {
+  margin-top: var(--space-1);
+}
+
 .reward p {
   flex: 1 1 8rem;
 }
