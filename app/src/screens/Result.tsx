@@ -24,6 +24,9 @@ export default function Result({
   const avatar = useNamespaceText('avatar');
   const mission = useNamespaceText('mission');
   const tricksters = messages.filter((message) => message.trickster !== undefined);
+  // The line-up and the recap share one gate: both belong to a trickster round and neither
+  // fits the "I clicked it" recovery ending. Naming it once keeps the two from drifting apart.
+  const hasTricksters = tricksters.length > 0;
 
   return (
     <section className="result">
@@ -37,7 +40,7 @@ export default function Result({
             : t('scoreZero')}
         </p>
       )}
-      {tricksters.length > 0 && (
+      {hasTricksters && (
         <>
           <h2>{t('lineUp')}</h2>
           <ul className="line-up">
@@ -58,7 +61,7 @@ export default function Result({
         <h2>{t('remember')}</h2>
         <p>{step.takeaway}</p>
       </div>
-      {tricksters.length > 0 && (
+      {hasTricksters && (
         <div className="panel recap">
           <h2>{t('recapTitle')}</h2>
           <ul className="recap-list">
