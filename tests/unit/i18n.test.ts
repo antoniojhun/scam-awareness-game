@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { brand } from '../../app/src/config/brand';
 import { deviceLocale, languages } from '../../app/src/content';
-import { changeLanguage, getText } from '../../app/src/i18n';
+import { changeLanguage, getNamespaceText, getText } from '../../app/src/i18n';
 import { nicknameIdSchema } from '../../app/src/contracts/progress';
 
 afterEach(async () => {
@@ -30,6 +30,15 @@ describe('brand and translations', () => {
   it('provides a display name for every saved nickname id', () => {
     for (const nicknameId of nicknameIdSchema.options) {
       expect(getText(`nickname.${nicknameId}`)).not.toBe(`nickname.${nicknameId}`);
+    }
+  });
+
+  it('ends the mission with an actionable recap in every language', async () => {
+    for (const { locale } of languages) {
+      await changeLanguage(locale);
+      for (const key of ['recapTitle', 'recapLinks', 'recapCompany', 'recapDates']) {
+        expect(getNamespaceText('result', key), `${locale} result:${key}`).toMatch(/\S/);
+      }
     }
   });
 
