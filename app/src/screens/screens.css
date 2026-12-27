@@ -508,6 +508,13 @@
   font-size: 1.2rem;
 }
 
+.practice-note {
+  max-width: var(--measure);
+  margin: var(--space-1) auto 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
 .rule {
   font-weight: 800;
   color: var(--action);

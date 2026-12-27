@@ -45,6 +45,9 @@ export default function Welcome({
       </svg>
       <p className="tagline">{t('tagline')}</p>
       <p className="rule">{t('rule')}</p>
+      {(locale === 'ko' || locale === 'zh-Hans') && (
+        <p className="practice-note">{t('practiceNote')}</p>
+      )}
       <button type="button" className="primary big" onClick={onPlay}>
         <span aria-hidden="true">▶ </span>
         {t(canResume ? 'resume' : 'play')}
