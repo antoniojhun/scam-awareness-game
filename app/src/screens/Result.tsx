@@ -46,14 +46,16 @@ export default function Result({
         <h2>{t('remember')}</h2>
         <p>{step.takeaway}</p>
       </div>
-      <div className="panel recap">
-        <h2>{t('recapTitle')}</h2>
-        <ul className="recap-list">
-          <li>{t('recapLinks')}</li>
-          <li>{t('recapCompany')}</li>
-          <li>{t('recapDates')}</li>
-        </ul>
-      </div>
+      {tricksters.length > 0 && (
+        <div className="panel recap">
+          <h2>{t('recapTitle')}</h2>
+          <ul className="recap-list">
+            <li>{t('recapLinks')}</li>
+            <li>{t('recapCompany')}</li>
+            <li>{t('recapDates')}</li>
+          </ul>
+        </div>
+      )}
       {reward && (
         <div className="panel reward">
           <span className="reward-star" aria-hidden="true">
