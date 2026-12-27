@@ -28,7 +28,7 @@ If you want to test it with other people, there is a [playtest guide](docs/playt
 
 ## Run it yourself
 
-You need [Node.js](https://nodejs.org). I use version 22.
+You need [Node.js](https://nodejs.org), version 22 or newer. I build on Node 26 (see `.nvmrc`). The game runs in your browser, so Node is only used to build and test it.
 
 ```sh
 npm install
