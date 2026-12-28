@@ -55,7 +55,7 @@ export default function Feedback({ step, session, onAction, picture, nextIsVisit
         <div className="actions">
           <button type="button" onClick={() => onAction({ type: 'retry' })}>
             <span aria-hidden="true">↺ </span>
-            {t('again')}
+            {t(good ? 'tryAnother' : 'again')}
           </button>
           <button type="button" className="primary" onClick={() => onAction({ type: 'continue' })}>
             {t(nextIsVisitor ? 'next' : 'carryOn')}
