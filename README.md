@@ -2,7 +2,7 @@
 
 A small game for practising how to spot scam messages. Visitors knock at your door with a text or an email. Some are real, and some are tricksters in disguise. Look closer, then trust it, dodge it or check first.
 
-**[Play it in your browser](https://claude.ai/artifact/AJgpXK8AWsgtDV4GFQjNeB)**
+**[Play it in your browser](https://scam-awareness-game.pages.dev)**
 
 It is in English, 한국어 and 简体中文. Choose your language on the first screen.
 
@@ -22,7 +22,7 @@ Every message is made up, and so are the companies in them. The scams follow rea
 
 ## Help wanted
 
-This is an early version. The Korean and Chinese wording still needs a check by fluent speakers. If something sounds unnatural, looks fake or is confusing, please [open an issue](https://github.com/antoniojhun/scam-awareness-game/issues).
+This is an early version. If something sounds unnatural, looks fake or is confusing, please [open an issue](https://github.com/antoniojhun/scam-awareness-game/issues).
 
 If you want to test it with other people, there is a [playtest guide](docs/playtest-1.md).
 
