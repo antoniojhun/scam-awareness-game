@@ -24,24 +24,30 @@ cd "$(dirname "$0")/.."
 spec="${1:-tests/journeys}"
 project="${2:-desktop}"
 
-# Preflight: the runner (`playwright`) and `@playwright/test` must match, or
-# every journey loads as "0 tests". Resolve the `playwright` that
-# `@playwright/test` ACTUALLY loads (npm may nest it under
-# @playwright/test/node_modules rather than hoist it), not just a top-level
-# copy. Warn with the fix; do not auto-install (this project keeps game-anything
-# via --no-save; a blind install can drop it).
+# Preflight: the runner we exec below (./node_modules/.bin/playwright) and the
+# `@playwright/test` the specs import MUST be the same version, or every journey
+# loads as "0 tests" / "did not expect test() to be called here". Check the
+# version of the actual bin, not a copy resolved through @playwright/test — a
+# --no-save tool (game-anything) can drop a DIFFERENT top-level `playwright` whose
+# bin is what runs, while @playwright/test keeps its own nested copy, so a check
+# that only looks via @playwright/test passes while the run still fails. Warn with
+# the fix; do not auto-install (a blind install can drop game-anything).
 pwt=$(node -e "process.stdout.write(require('@playwright/test/package.json').version)" 2>/dev/null || echo missing)
-pw=$(node -e "const d=require('path').dirname(require.resolve('@playwright/test/package.json')); process.stdout.write(require(require.resolve('playwright/package.json',{paths:[d]})).version)" 2>/dev/null || echo missing)
-if [ "$pw" != "$pwt" ]; then
-  echo "✗ Playwright version mismatch: playwright@$pw vs @playwright/test@$pwt" >&2
-  echo "  Journeys will not run. See tests/README.md -> 'Playwright harness' for the fix." >&2
+pwbin=$(./node_modules/.bin/playwright --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' || echo missing)
+if [ "$pwt" = missing ] || [ "$pwbin" = missing ]; then
+  echo "✗ Playwright is not installed. See tests/README.md -> 'Playwright harness' for the re-align install (it also restores game-anything)." >&2
+  exit 1
+fi
+if [ "$pwbin" != "$pwt" ]; then
+  echo "✗ Playwright version mismatch: the runner is playwright@$pwbin but the specs' @playwright/test is $pwt" >&2
+  echo "  Journeys will load as 0 tests. See tests/README.md -> 'Playwright harness' for the re-align install." >&2
   exit 1
 fi
 
 # The single-file journey opens the built game/index.html, which git ignores, so
 # a fresh clone has none. Build it first when the run includes that spec.
 case "$spec" in
-  tests/journeys | *single-file*) npm run build:game >/dev/null ;;
+  tests/journeys | tests/journeys/ | *single-file*) npm run build:game >/dev/null ;;
 esac
 
 exec ./node_modules/.bin/playwright test "$spec" --project="$project" "${@:3}"
