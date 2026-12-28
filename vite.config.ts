@@ -11,23 +11,29 @@ function inlineGameAssets(outputDirectory: string) {
       const htmlPath = resolve(outputPath, 'index.html');
       let html = await readFile(htmlPath, 'utf8');
 
-      // The published game is one self-contained file that must never reach the network. A strict
-      // Content-Security-Policy enforces that: `connect-src 'none'` blocks every fetch/XHR/WebSocket/
+      // The published game is one self-contained file. A strict Content-Security-Policy stops it
+      // loading or sending anything off-device: `connect-src 'none'` blocks every fetch/XHR/WebSocket/
       // beacon, and no remote origin is allowed for scripts, styles, images or frames, so no outside
-      // code can run or load. 'unsafe-inline' is required because the whole app is inlined into this
-      // file (it is same-document code, not a third-party injection point). `robots noindex` keeps a
-      // playtest build out of search results. This applies ONLY to the game build, so `npm run dev`
-      // and the multi-file dist (which load scripts by URL) are untouched. Header-only directives
+      // code can run or load. (It does not stop a help link the player taps — that is an ordinary
+      // browser navigation to a government help site, which the player chooses.) Everything is inlined
+      // and there are no separate files, so `img-src data:` is all images need and fonts fall back to
+      // `default-src 'none'`. 'unsafe-inline' is required because the whole app is inlined into this
+      // file (same-document code, not a third-party injection point). `robots noindex` keeps a playtest
+      // build out of search results. This applies ONLY to the game build, so `npm run dev` and the
+      // multi-file dist (which load scripts by URL) are untouched. Header-only directives
       // (frame-ancestors, sandbox) can't live in a meta tag — a host should add those as headers too.
       const csp =
         "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; " +
-        "img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; " +
-        "form-action 'none'; object-src 'none'";
-      html = html.replace(
-        '</head>',
+        "img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'";
+      // A meta policy only governs what follows it, so place it right after the charset tag (itself
+      // kept in the first bytes) rather than at the end of <head>.
+      const metas =
         `    <meta http-equiv="Content-Security-Policy" content="${csp}" />\n` +
-          `    <meta name="robots" content="noindex" />\n  </head>`,
-      );
+        `    <meta name="robots" content="noindex" />`;
+      const charset = /(<meta[^>]*\bcharset=[^>]*>)/i;
+      html = charset.test(html)
+        ? html.replace(charset, `$1\n${metas}`)
+        : html.replace('</head>', `${metas}\n  </head>`);
 
       const scripts = [...html.matchAll(/<script\b([^>]*?)\bsrc="([^"]+)"([^>]*)><\/script>/g)];
       for (const [tag, before, src, after] of scripts) {
