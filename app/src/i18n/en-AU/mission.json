@@ -36,20 +36,23 @@
     "spotted-scam": {
       "fox": "Nice try, fox!",
       "magpie": "Nice try, magpie!",
-      "raccoon": "Nice try, raccoon!"
+      "raccoon": "Nice try, raccoon!",
+      "quokka": "Nice try, quokka!"
     },
     "trusted-genuine": "Come on in!",
     "fooled": {
       "fox": "The fox got in!",
       "magpie": "The magpie got in!",
-      "raccoon": "The raccoon got in!"
+      "raccoon": "The raccoon got in!",
+      "quokka": "The quokka got in!"
     },
     "turned-away-genuine": "That was a real visitor."
   },
   "under": {
     "fox": "Under the costume: a fox!",
     "magpie": "Under the costume: a magpie!",
-    "raccoon": "Under the costume: a raccoon!"
+    "raccoon": "Under the costume: a raccoon!",
+    "quokka": "Under the costume: a quokka!"
   },
   "real": "No disguise. This visitor was who they said.",
   "visitorSays": "The visitor",
@@ -71,7 +74,8 @@
   "animal": {
     "fox": "A fox",
     "magpie": "A magpie",
-    "raccoon": "A raccoon"
+    "raccoon": "A raccoon",
+    "quokka": "A quokka"
   },
   "visitorAlt": "A visitor dressed as {costume}",
   "unmaskedAlt": "{animal} dressed as {costume}",

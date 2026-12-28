@@ -70,6 +70,16 @@ function AnimalHead({ animal }: { readonly animal: Trickster }) {
       </g>
     );
   }
+  if (animal === 'quokka') {
+    return (
+      <g>
+        <circle cx="99" cy="72" r="11" fill="#9c6b3f" />
+        <circle cx="141" cy="72" r="11" fill="#9c6b3f" />
+        <circle cx="120" cy="92" r="32" fill="#b07d46" />
+        <path d="M104 104q16 12 32 0-5 15-16 15t-16-15z" fill="#f2e2c6" />
+      </g>
+    );
+  }
   return (
     <g>
       <circle cx="90" cy="68" r="14" fill="#9b98a8" />

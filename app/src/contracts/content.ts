@@ -51,7 +51,7 @@ export const costumeSchema = z.enum([
 ]);
 
 /** Who is under the costume. Show it only after the player's final choice. */
-export const tricksterSchema = z.enum(['fox', 'magpie', 'raccoon']);
+export const tricksterSchema = z.enum(['fox', 'magpie', 'raccoon', 'quokka']);
 
 export const checkRouteSchema = z.strictObject({
   id,

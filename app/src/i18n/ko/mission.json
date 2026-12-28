@@ -36,20 +36,23 @@
     "spotted-scam": {
       "fox": "어림없지, 여우야!",
       "magpie": "어림없지, 까치야!",
-      "raccoon": "어림없지, 너구리야!"
+      "raccoon": "어림없지, 너구리야!",
+      "quokka": "어림없지, 쿼카야!"
     },
     "trusted-genuine": "어서 들어오세요!",
     "fooled": {
       "fox": "여우가 들어왔어요!",
       "magpie": "까치가 들어왔어요!",
-      "raccoon": "너구리가 들어왔어요!"
+      "raccoon": "너구리가 들어왔어요!",
+      "quokka": "쿼카가 들어왔어요!"
     },
     "turned-away-genuine": "진짜 손님이었어요."
   },
   "under": {
     "fox": "변장을 벗겨 보니 여우였어요!",
     "magpie": "변장을 벗겨 보니 까치였어요!",
-    "raccoon": "변장을 벗겨 보니 너구리였어요!"
+    "raccoon": "변장을 벗겨 보니 너구리였어요!",
+    "quokka": "변장을 벗겨 보니 쿼카였어요!"
   },
   "real": "변장이 아니에요. 말한 그대로의 손님이었어요.",
   "visitorSays": "손님",
@@ -71,7 +74,8 @@
   "animal": {
     "fox": "여우",
     "magpie": "까치",
-    "raccoon": "너구리"
+    "raccoon": "너구리",
+    "quokka": "쿼카"
   },
   "visitorAlt": "{costume} 차림의 손님",
   "unmaskedAlt": "{costume} 차림을 한 {animal}",

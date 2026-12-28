@@ -36,20 +36,23 @@
     "spotted-scam": {
       "fox": "想骗我？没门，狐狸！",
       "magpie": "想骗我？没门，喜鹊！",
-      "raccoon": "想骗我？没门，浣熊！"
+      "raccoon": "想骗我？没门，浣熊！",
+      "quokka": "想骗我？没门，短尾矮袋鼠！"
     },
     "trusted-genuine": "快请进！",
     "fooled": {
       "fox": "狐狸溜进来了！",
       "magpie": "喜鹊溜进来了！",
-      "raccoon": "浣熊溜进来了！"
+      "raccoon": "浣熊溜进来了！",
+      "quokka": "短尾矮袋鼠溜进来了！"
     },
     "turned-away-genuine": "那是一位真正的访客。"
   },
   "under": {
     "fox": "伪装下面是一只狐狸！",
     "magpie": "伪装下面是一只喜鹊！",
-    "raccoon": "伪装下面是一只浣熊！"
+    "raccoon": "伪装下面是一只浣熊！",
+    "quokka": "伪装下面是一只短尾矮袋鼠！"
   },
   "real": "没有伪装，这位访客说的是真的。",
   "visitorSays": "访客",
@@ -71,7 +74,8 @@
   "animal": {
     "fox": "狐狸",
     "magpie": "喜鹊",
-    "raccoon": "浣熊"
+    "raccoon": "浣熊",
+    "quokka": "短尾矮袋鼠"
   },
   "visitorAlt": "打扮成{costume}的访客",
   "unmaskedAlt": "打扮成{costume}的{animal}",
