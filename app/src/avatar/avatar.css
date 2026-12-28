@@ -131,9 +131,14 @@
   opacity: 0.55;
 }
 
+.avatar-progress-toggle {
+  margin-top: var(--space-2);
+}
+
 .avatar-done {
   display: block;
   width: 100%;
+  margin-top: var(--space-3);
 }
 
 /* On a narrow screen, spacing stays small so large words get the room. */

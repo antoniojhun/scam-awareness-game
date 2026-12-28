@@ -19,7 +19,7 @@ test('the result shows this play-through\'s score, and "show my progress" reveal
   const progress = page.locator('.avatar-progress');
   await expect(progress).toContainText('Missions finished: 1');
   await expect(progress).toContainText(`Messages you got right: ${visitors.length}`);
-  await expect(progress).toContainText('Nothing is sent anywhere');
+  await expect(progress).toContainText('The game does not send it anywhere');
 });
 
 test('the spot-on count survives stopping, reloading, and resuming', async ({ page }) => {

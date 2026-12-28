@@ -1,7 +1,19 @@
+import i18next from 'i18next';
 import type { HelpContact } from '../contracts/content';
 import { useNamespaceText } from '../i18n';
 import StepHeading from './StepHeading';
 import './screens.css';
+
+/** The ISO check date shown the way the reader's language writes dates (e.g. "27 December 2026"). */
+function readableDate(iso: string): string {
+  const when = new Date(`${iso}T00:00:00`);
+  if (Number.isNaN(when.getTime())) return iso;
+  return new Intl.DateTimeFormat(i18next.language, {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(when);
+}
 
 interface HelpProps {
   readonly contacts: readonly HelpContact[];
@@ -51,7 +63,7 @@ export default function Help({ contacts, onClose }: HelpProps) {
                 </p>
               )}
               <p className="checked">
-                {t('checked')} <time dateTime={contact.checkedOn}>{contact.checkedOn}</time>
+                {t('checked')} <time dateTime={contact.checkedOn}>{readableDate(contact.checkedOn)}</time>
               </p>
             </li>
           ))}

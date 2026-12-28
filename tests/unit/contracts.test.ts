@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest';
+import { z } from 'zod';
 import {
+  helpContactSchema,
   isReviewCurrent,
   missionSchema,
   practiceMessageSchema,
   publishedMissionSchema,
 } from '../../app/src/contracts/content';
 import { progressRecordSchema } from '../../app/src/contracts/progress';
+import helpAU from '../../content/help/AU.json';
+import helpKo from '../../content/help/AU.ko.json';
+import helpZhHans from '../../content/help/AU.zh-Hans.json';
 
 const scam = {
   id: 'parcel-fee',
@@ -167,5 +172,54 @@ describe('progress contract', () => {
     const entry = { missionId: 'm', missionVersion: 1, state: 'completed', resumeStepId: 'one' };
     expect(ok(progressRecordSchema, withProfile({ missions: [{ ...entry, completedOn: '2026-12-24' }] }))).toBe(true);
     expect(ok(progressRecordSchema, withProfile({ missions: [{ ...entry, completedOn: null }] }))).toBe(false);
+  });
+});
+
+describe('help contacts across languages', () => {
+  const locales = {
+    'en-AU': z.array(helpContactSchema).parse(helpAU),
+    ko: z.array(helpContactSchema).parse(helpKo),
+    'zh-Hans': z.array(helpContactSchema).parse(helpZhHans),
+  };
+  const entries = Object.entries(locales);
+
+  it('every language file is a non-empty list of valid contacts', () => {
+    for (const [, contacts] of entries) expect(contacts.length).toBeGreaterThan(0);
+  });
+
+  // The facts (number, link, check date) must be identical in every language a
+  // contact appears in; only the name and plain-language purpose are translated.
+  // A locale may carry extra contacts (e.g. an interpreter line), so compare the
+  // ids shared by all languages.
+  it('shared contacts carry the same facts in every language', () => {
+    const shared = entries
+      .map(([, contacts]) => new Set(contacts.map((contact) => contact.id)))
+      .reduce((all, ids) => new Set([...all].filter((id) => ids.has(id))));
+    expect(shared.size).toBeGreaterThan(0);
+
+    for (const id of shared) {
+      const facts = entries.map(([locale, contacts]) => {
+        const contact = contacts.find((item) => item.id === id)!;
+        return {
+          locale,
+          country: contact.country,
+          phone: contact.phone,
+          url: contact.url,
+          checkedOn: contact.checkedOn,
+        };
+      });
+      const first = facts[0]!;
+      for (const other of facts.slice(1)) {
+        expect(
+          { country: other.country, phone: other.phone, url: other.url, checkedOn: other.checkedOn },
+          `${id} facts in ${other.locale} should match en-AU`,
+        ).toEqual({
+          country: first.country,
+          phone: first.phone,
+          url: first.url,
+          checkedOn: first.checkedOn,
+        });
+      }
+    }
   });
 });
