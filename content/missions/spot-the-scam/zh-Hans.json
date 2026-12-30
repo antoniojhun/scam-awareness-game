@@ -410,6 +410,58 @@
     },
     {
       "type": "message",
+      "id": "toll",
+      "message": {
+        "id": "toll-unpaid-text",
+        "channel": "text",
+        "truth": "scam",
+        "costume": "parking-officer",
+        "trickster": "magpie",
+        "sender": "松风高速",
+        "sentAt": "今天 11:42",
+        "body": "松风高速：系统显示您的车辆有一笔 $4.86 的未缴通行费。\n\n请立即支付余额，否则24小时后将加收 $45 滞纳金：songfeng-tollpay.example",
+        "linkText": "songfeng-tollpay.example",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "谁发来的",
+            "note": "消息上显示的名字是发信人自己设定的，所以就算显示高速公路的名字，也不代表真是高速公路发来的。"
+          },
+          {
+            "kind": "link",
+            "label": "链接通向哪里",
+            "note": "这个链接通向 songfeng-tollpay.example。高速公路自己的网站，也就是你登录账户的地方，是 songfeng-gaosu.example。"
+          },
+          {
+            "kind": "request",
+            "label": "它要你做什么",
+            "quote": "请立即支付余额",
+            "note": "它要你通过短信里的链接支付通行费。真正的高速公路会让你在它的应用或你自己输入的网址上登录，而不是从消息里直接付款。"
+          },
+          {
+            "kind": "pressure",
+            "label": "时间压力",
+            "quote": "24小时后",
+            "note": "短促的期限和额外的费用都是想催你快点。越是催你，越要停一停，换个方法查证。"
+          }
+        ],
+        "clues": [
+          "金额很小又精确得奇怪，让人觉得太琐碎而懒得细究。",
+          "链接并不通向高速公路自己的网站。",
+          "它用短促的期限和额外的费用催你。"
+        ],
+        "explanation": "真正的高速公路会让你在它的应用或你自己输入的网址上登录，绝不会让你通过短信里的链接支付通行费；这个链接不是它的网址，短促的期限只是想催你。",
+        "difficulty": "medium",
+        "pauseReaction": "你慢慢吸了一口气。访客停下敲打小刷卡机的手，换了个站姿。",
+        "reactions": {
+          "safe": "喜鹊抖落反光背心，调皮地喳喳叫。“上当啦！这条有点狡猾。”",
+          "scam": "喜鹊叼着一张亮晶晶的通行卡飞走了。“哈！去找下一个司机喽。”",
+          "check-first": "“查？好吧。打开高速公路自己的应用，或者自己输入网址。我在收费站旁边等着。”"
+        }
+      }
+    },
+    {
+      "type": "message",
       "id": "qr-parcel",
       "message": {
         "id": "qr-parcel-fee",

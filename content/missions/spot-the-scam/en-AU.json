@@ -414,6 +414,58 @@
     },
     {
       "type": "message",
+      "id": "toll",
+      "message": {
+        "id": "toll-unpaid-text",
+        "channel": "text",
+        "truth": "scam",
+        "costume": "parking-officer",
+        "trickster": "magpie",
+        "sender": "Ironbark Tollway",
+        "sentAt": "Today 11:42 am",
+        "body": "Ironbark Tollway: our records show an unpaid toll of $4.86 on your vehicle.\n\nPay the balance now, or a $45 late fee is added after 24 hours: ironbark-toll-pay.example",
+        "linkText": "ironbark-toll-pay.example",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who sent it",
+            "note": "The name a message shows is set by whoever sends it, so a tollway name here does not prove a tollway sent it."
+          },
+          {
+            "kind": "link",
+            "label": "Where the link goes",
+            "note": "This link goes to ironbark-toll-pay.example. The tollway's own site, where you log in to your account, is ironbark-tollway.example."
+          },
+          {
+            "kind": "request",
+            "label": "What it asks for",
+            "quote": "Pay the balance now",
+            "note": "It wants you to pay a toll through a link in a text. A real tollway asks you to log in through its app or the site you type yourself, not to pay from the message."
+          },
+          {
+            "kind": "pressure",
+            "label": "The timing",
+            "quote": "after 24 hours",
+            "note": "A short deadline and an added fee are there to rush you. A rush is a reason to slow down and check another way."
+          }
+        ],
+        "clues": [
+          "The amount is small and oddly exact, so it feels too minor to question.",
+          "The link does not go to the tollway's own site.",
+          "It rushes you with a short deadline and an added fee."
+        ],
+        "explanation": "A real tollway asks you to log in through its app or a site you type yourself, never to pay a toll through a link in a text; this link is not its address, and the short deadline is there to rush you.",
+        "difficulty": "medium",
+        "pauseReaction": "You take a slow breath. The visitor stops tapping at a little card machine and shuffles on the spot.",
+        "reactions": {
+          "safe": "The magpie shrugs off the hi-vis vest and gives a cheeky warble. \"Gotcha! That one is sneaky.\"",
+          "scam": "The magpie swoops off with a shiny toll tag. \"Ha! Off to the next driver.\"",
+          "check-first": "\"Check? Fair enough. Open the tollway's own app, or type its address yourself. I will wait by the gate.\""
+        }
+      }
+    },
+    {
+      "type": "message",
       "id": "qr-parcel",
       "message": {
         "id": "qr-parcel-fee",
