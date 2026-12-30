@@ -413,6 +413,162 @@
       }
     },
     {
+      "type": "message",
+      "id": "qr-parcel",
+      "message": {
+        "id": "qr-parcel-fee",
+        "channel": "qr",
+        "truth": "scam",
+        "costume": "courier",
+        "trickster": "quokka",
+        "sender": "Puddlejump Parcels",
+        "sentAt": "On a card in your letterbox",
+        "scene": "letterbox",
+        "body": "Puddlejump Parcels: your parcel is held at our depot and will be returned soon.\n\nScan the code to pay the $3.30 redelivery fee.",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who it says it is",
+            "note": "A card turned up in your letterbox with a parcel company's name and a QR code. Anyone can print a card with any name and code."
+          },
+          {
+            "kind": "link",
+            "label": "Where the code goes",
+            "note": "Point your phone at the code and it shows the address first. This one opens puddlejump-redelivery.example, not puddlejump.example, the address printed on the company's real delivery cards."
+          },
+          {
+            "kind": "request",
+            "label": "What it asks for",
+            "quote": "pay the $3.30 redelivery fee",
+            "note": "It wants a small card payment. To pay, you would type your card details into the page the code opens."
+          }
+        ],
+        "clues": [
+          "The code was on a card you were not expecting.",
+          "The code does not lead to the parcel company's own address.",
+          "It asks for your card details on the page the code opens."
+        ],
+        "explanation": "You cannot tell where a QR code leads until you scan it; this one opens a page that is not the parcel company's own address and asks for your card.",
+        "difficulty": "medium",
+        "reactions": {
+          "safe": "The quokka flicks off the courier cap and beams. \"Gotcha! That one's sneaky.\"",
+          "scam": "The quokka's little parcel card flutters to the ground. \"Aw. No snacks for me today.\"",
+          "check-first": "\"Fair enough. Open your own parcel app and check there. I'll wait here, grinning.\""
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "qr-parking",
+      "message": {
+        "id": "qr-parking-sticker",
+        "channel": "qr",
+        "truth": "scam",
+        "costume": "parking-officer",
+        "trickster": "raccoon",
+        "sender": "Mopoke City Parking",
+        "sentAt": "On a sticker on the parking meter",
+        "scene": "parking-meter",
+        "body": "Mopoke City Parking: pay for your parking here. Your session starts once payment is received.\n\nUnpaid sessions in the next 10 minutes may receive a fine.",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who it says it is",
+            "note": "A QR sticker is stuck on the parking meter with a parking name on it. A sticker can be placed over the real one, and it shows any name the person chose."
+          },
+          {
+            "kind": "link",
+            "label": "Where the code goes",
+            "note": "Point your phone at the code and it shows the address first. This sticker opens mopoke-parking-pay.example, not mopoke-city-parking.example, the address printed on the official parking signs."
+          },
+          {
+            "kind": "request",
+            "label": "What it asks for",
+            "quote": "pay for your parking here",
+            "note": "It wants a card payment through a page you reached from a sticker, not from the council's own app."
+          },
+          {
+            "kind": "pressure",
+            "label": "The timing",
+            "quote": "the next 10 minutes",
+            "note": "A threat of a fine within minutes is meant to hurry you. A rush is a reason to pause."
+          }
+        ],
+        "clues": [
+          "The code was a sticker you were not expecting on the meter.",
+          "The code does not lead to the council's own address.",
+          "It asks for a card payment and rushes you with a fine."
+        ],
+        "explanation": "A QR sticker can be stuck over the real one; this code does not lead to the council's own address and it rushes you, so pay through the council's own app or signage instead.",
+        "difficulty": "hard",
+        "pauseReaction": "You take a slow breath. The visitor stops jabbing at a little meter and fiddles with a peeling sticker.",
+        "checks": [
+          {
+            "id": "use-the-sticker-code",
+            "label": "Pay with the code on the meter",
+            "independent": false,
+            "result": "A tinny voice says: \"Welcome to Totally Real Parking. Card number, please!\" This page came from the sticker, so it cannot settle things."
+          },
+          {
+            "id": "council-own-app",
+            "label": "Open the council's own parking app",
+            "independent": true,
+            "result": "Your council app lets you pay for this bay directly. It never needed the code on the meter."
+          }
+        ],
+        "reactions": {
+          "safe": "The raccoon peels off the hi-vis vest and wiggles. \"Gotcha! That one's sneaky.\"",
+          "scam": "The raccoon's fake sticker curls up and falls off. \"Bother! I ran out of sticky tape anyway.\"",
+          "check-first": "\"Check? Oh. All right. How will you do it?\""
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "qr-parking-genuine",
+      "message": {
+        "id": "qr-parking-council",
+        "channel": "qr",
+        "truth": "genuine",
+        "costume": "parking-officer",
+        "sender": "Mopoke City Parking",
+        "sentAt": "On the parking sign",
+        "scene": "parking-sign",
+        "body": "Mopoke City Parking: pay for Bay 12 here, or in the Mopoke City Parking app.\n\n2 hours, $4.40.",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who it says it is",
+            "note": "The sign shows the council's parking name. A name alone cannot settle it, so match it against something you already have."
+          },
+          {
+            "kind": "link",
+            "label": "Where the code goes",
+            "note": "Point your phone at the code and it shows the address first. This opens mopoke-city-parking.example, the same address printed on the official sign. You can also pay in the council app instead of the code."
+          },
+          {
+            "kind": "request",
+            "label": "What it asks for",
+            "quote": "pay for Bay 12 here",
+            "note": "It asks you to pay for the bay you are parked in. You can do the same thing in the council's own app."
+          },
+          {
+            "kind": "known-fact",
+            "label": "The printed sign on the meter",
+            "note": "The sign bolted to the meter shows the same web address and names the Mopoke City Parking app. This code is printed on the sign itself, not a sticker added on top."
+          }
+        ],
+        "clues": [],
+        "explanation": "The code's address matches the one printed on the official sign and the council's own app, and you can pay through the app instead of the code.",
+        "difficulty": "hard",
+        "reactions": {
+          "safe": "The parking officer gives a friendly nod. \"All paid. The app has the rest.\"",
+          "scam": "The visitor looks puzzled and leaves a note: \"It was only me, real sign, real code.\"",
+          "check-first": "\"Of course. Check the council app yourself. I'll wait by the meter.\""
+        }
+      }
+    },
+    {
       "type": "summary",
       "id": "summary",
       "title": "You met all the visitors",

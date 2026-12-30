@@ -26,8 +26,9 @@ export const decisionSchema = z.enum(['safe', 'scam', 'check-first']);
 /**
  * A part of the message the player can look at more closely.
  *
- * Where it appears: `sender` on the sender, `link` on `linkText` in the body, `known-fact` on an
- * object beside the message, `request` and `pressure` on their `quote` in the body.
+ * Where it appears: `sender` on the sender, `link` on `linkText` in the body (or on the QR code
+ * itself when the channel is qr), `known-fact` on an object beside the message, `request` and
+ * `pressure` on their `quote` in the body.
  */
 export const spotSchema = z.strictObject({
   kind: z.enum(['sender', 'link', 'request', 'pressure', 'known-fact']),
@@ -48,10 +49,14 @@ export const costumeSchema = z.enum([
   'librarian',
   'banker',
   'support-agent',
+  'parking-officer',
 ]);
 
 /** Who is under the costume. Show it only after the player's final choice. */
 export const tricksterSchema = z.enum(['fox', 'magpie', 'raccoon', 'quokka']);
+
+/** For qr only: where the player came across the code, so the scene can picture it. */
+export const qrSceneSchema = z.enum(['letterbox', 'parking-meter', 'parking-sign']);
 
 export const checkRouteSchema = z.strictObject({
   id,
@@ -75,11 +80,13 @@ export const practiceMessageSchema = z
     address: text.optional(),
     /** Emails only, and every email needs one. */
     subject: text.optional(),
-    /** When it arrived, as a phone would show it, such as "Today 4:59 pm". */
+    /** When it arrived, as a phone would show it, such as "Today 4:59 pm". For qr, where the code was found. */
     sentAt: text,
+    /** For qr only: where the code sits, so the scene can picture it. */
+    scene: qrSceneSchema.optional(),
     /** A blank line starts a new text bubble, or a new paragraph in an email. */
     body: text,
-    /** The part of `body` drawn as a link. It never becomes a working one. */
+    /** The part of `body` drawn as a link. It never becomes a working one. Not for qr: a QR code hides its address. */
     linkText: text.optional(),
     spots: z.array(spotSchema).min(1),
     /** Short list for "look again" after a mistake on a scam. May be empty if genuine. */
@@ -120,7 +127,16 @@ export const practiceMessageSchema = z
     if ((message.pauseReaction !== undefined) !== kinds.includes('pressure')) {
       fail('pauseReaction', 'A pressure spot and a pause reaction go together.');
     }
-    if ((message.linkText !== undefined) !== kinds.includes('link')) {
+    if (message.channel === 'qr') {
+      // A QR code hides its address, so there is nothing to draw in the body; the link spot
+      // sits on the code itself and its note says where the code leads.
+      if (message.linkText !== undefined) {
+        fail('linkText', 'A QR message hides its address; put it in the link spot note, not linkText.');
+      }
+      if (!kinds.includes('link')) {
+        fail('spots', 'A QR message needs a link spot so players can check where the code leads.');
+      }
+    } else if ((message.linkText !== undefined) !== kinds.includes('link')) {
       fail('spots', 'A shown link and a link spot go together.');
     }
     if ((message.trickster !== undefined) !== (message.truth === 'scam')) {
@@ -129,6 +145,9 @@ export const practiceMessageSchema = z
     const isEmail = message.channel === 'email';
     if (isEmail !== (message.address !== undefined) || isEmail !== (message.subject !== undefined)) {
       fail('address', 'An email has an address and a subject, and nothing else does.');
+    }
+    if ((message.scene !== undefined) !== (message.channel === 'qr')) {
+      fail('scene', 'A qr message shows where its code sits, and nothing else does.');
     }
     const quoted: [number, number][] = [];
     const place = (words: string) => {
@@ -281,6 +300,7 @@ export type SummaryStep = z.infer<typeof summaryStepSchema>;
 export type Step = z.infer<typeof stepSchema>;
 export type Costume = z.infer<typeof costumeSchema>;
 export type Trickster = z.infer<typeof tricksterSchema>;
+export type QrScene = z.infer<typeof qrSceneSchema>;
 export type Mission = z.infer<typeof missionSchema>;
 export type HelpContact = z.infer<typeof helpContactSchema>;
 export type RewardItem = z.infer<typeof rewardItemSchema>;

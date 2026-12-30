@@ -69,7 +69,8 @@
     "relative": "a family member",
     "librarian": "a librarian",
     "banker": "a bank worker",
-    "support-agent": "a help desk worker"
+    "support-agent": "a help desk worker",
+    "parking-officer": "a parking officer"
   },
   "animal": {
     "fox": "A fox",

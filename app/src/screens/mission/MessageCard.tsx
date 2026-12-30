@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useId, useRef, type ReactNode } from 'react';
-import type { Spot, SpotKind } from '../../contracts/content';
+import type { QrScene, Spot, SpotKind } from '../../contracts/content';
 import type { MessageStepProps } from '../../contracts/game';
 import { useNamespaceText } from '../../i18n';
 import { reveal } from '../reveal';
@@ -12,6 +12,7 @@ export default function MessageCard({ step, session, onAction }: MessageStepProp
   const { message } = step;
   const spot = (kind: SpotKind) => message.spots.find((item) => item.kind === kind);
   const sender = spot('sender');
+  const link = spot('link');
   const knownFact = spot('known-fact');
   const pressure = spot('pressure');
   const open = session.phase === 'deciding' || session.phase === 'reacting';
@@ -96,6 +97,7 @@ export default function MessageCard({ step, session, onAction }: MessageStepProp
     .sort((a, b) => a.start - b.start);
 
   const isEmail = message.channel === 'email';
+  const isQr = message.channel === 'qr';
   let position = 0;
   const parts = message.body.split('\n\n').map((text) => {
     const start = position;
@@ -160,6 +162,29 @@ export default function MessageCard({ step, session, onAction }: MessageStepProp
               </p>
             ))}
           </div>
+        ) : isQr ? (
+          <div className="notice">
+            <p className="scanned-where">{channel}: {message.sentAt}</p>
+            <div className="notice-head">{senderShown}</div>
+            {link ? (
+              <button
+                type="button"
+                {...spotProps(link, 'qr-tap')}
+                disabled={!usable(link)}
+                onClick={() => look('link')}
+              >
+                <span className="visually-hidden">{link.label}</span>
+                <ScannedScene scene={message.scene} />
+              </button>
+            ) : (
+              <ScannedScene scene={message.scene} />
+            )}
+            {parts.map((part) => (
+              <p className="notice-text" key={part.start}>
+                {part.pieces}
+              </p>
+            ))}
+          </div>
         ) : (
           <div className="device chat">
             <div className="device-bar">
@@ -186,6 +211,7 @@ export default function MessageCard({ step, session, onAction }: MessageStepProp
         )}
         <p className="message-hint">{t('lookHint')}</p>
         {note(sender)}
+        {isQr && note(link)}
         {quoted.map((part) => (
           <Fragment key={part.item.kind}>{note(part.item)}</Fragment>
         ))}
@@ -242,4 +268,118 @@ function Contact() {
       <path d="M8 32q2-9 12-9t12 9a18 18 0 0 1-24 0z" fill="#fff" />
     </svg>
   );
+}
+
+/** The QR pattern itself (finders + modules), drawn on a 48x48 grid over a white panel. */
+function QrPattern() {
+  return (
+    <>
+      <g fill="#1b1430">
+        <rect x="6" y="6" width="12" height="12" />
+        <rect x="30" y="6" width="12" height="12" />
+        <rect x="6" y="30" width="12" height="12" />
+      </g>
+      <g fill="#fdfdfb">
+        <rect x="8" y="8" width="8" height="8" />
+        <rect x="32" y="8" width="8" height="8" />
+        <rect x="8" y="32" width="8" height="8" />
+      </g>
+      <g fill="#1b1430">
+        <rect x="10" y="10" width="4" height="4" />
+        <rect x="34" y="10" width="4" height="4" />
+        <rect x="10" y="34" width="4" height="4" />
+        <rect x="22" y="8" width="3" height="3" />
+        <rect x="24" y="13" width="3" height="3" />
+        <rect x="21" y="18" width="3" height="3" />
+        <rect x="27" y="20" width="3" height="3" />
+        <rect x="33" y="26" width="3" height="3" />
+        <rect x="39" y="22" width="3" height="3" />
+        <rect x="24" y="30" width="3" height="3" />
+        <rect x="30" y="33" width="3" height="3" />
+        <rect x="36" y="31" width="3" height="3" />
+        <rect x="39" y="37" width="3" height="3" />
+        <rect x="22" y="39" width="3" height="3" />
+        <rect x="30" y="39" width="3" height="3" />
+        <rect x="8" y="22" width="3" height="3" />
+        <rect x="13" y="25" width="3" height="3" />
+      </g>
+    </>
+  );
+}
+
+/** A plain stylised QR code, used as a fallback when no scene is set. */
+function QrGlyph() {
+  return (
+    <svg className="qr-code" viewBox="0 0 48 48" width="128" height="128" aria-hidden="true">
+      <rect width="48" height="48" rx="4" fill="#fdfdfb" />
+      <QrPattern />
+    </svg>
+  );
+}
+
+/** A QR sticker on a parking meter. */
+function MeterScene() {
+  return (
+    <svg className="qr-scene" viewBox="0 0 140 150" width="150" height="150" aria-hidden="true">
+      <rect x="52" y="142" width="36" height="8" rx="3" fill="#3b4250" />
+      <rect x="62" y="96" width="16" height="48" fill="#5b6472" />
+      <rect x="26" y="6" width="88" height="98" rx="10" fill="#2f3b57" />
+      <rect x="26" y="20" width="88" height="5" fill="#ffd23f" />
+      <rect x="46" y="34" width="48" height="48" rx="4" fill="#fdfdfb" />
+      <g transform="translate(46 34)">
+        <QrPattern />
+      </g>
+      <rect x="60" y="90" width="20" height="5" rx="2" fill="#8fa0c4" />
+    </svg>
+  );
+}
+
+/** A card with a QR, sitting in a letterbox. */
+function LetterboxScene() {
+  return (
+    <svg className="qr-scene" viewBox="0 0 140 150" width="150" height="150" aria-hidden="true">
+      <rect x="18" y="80" width="104" height="56" rx="8" fill="#6b5a3f" />
+      <rect x="18" y="80" width="104" height="12" rx="6" fill="#7d6a4a" />
+      <rect x="34" y="100" width="72" height="7" rx="3" fill="#3a2f20" />
+      <rect x="34" y="18" width="72" height="74" rx="4" fill="#fffdf5" stroke="#d9d2bd" strokeWidth="1.5" />
+      <rect x="44" y="24" width="48" height="48" rx="3" fill="#fdfdfb" />
+      <g transform="translate(44 24)">
+        <QrPattern />
+      </g>
+      <rect x="44" y="78" width="52" height="4" rx="2" fill="#d7d2c4" />
+    </svg>
+  );
+}
+
+/** A council parking sign with a QR panel. */
+function SignScene() {
+  return (
+    <svg className="qr-scene" viewBox="0 0 140 150" width="150" height="150" aria-hidden="true">
+      <rect x="52" y="144" width="36" height="6" rx="3" fill="#3b4250" />
+      <rect x="64" y="72" width="12" height="74" fill="#5b6472" />
+      <rect x="20" y="8" width="100" height="74" rx="6" fill="#2f6b4f" />
+      <rect x="28" y="20" width="22" height="26" rx="3" fill="#ffffff" />
+      <text x="39" y="40" fontSize="20" fontWeight="700" fill="#2f6b4f" textAnchor="middle" fontFamily="system-ui">
+        P
+      </text>
+      <rect x="58" y="16" width="48" height="48" rx="4" fill="#fdfdfb" />
+      <g transform="translate(58 16)">
+        <QrPattern />
+      </g>
+    </svg>
+  );
+}
+
+/** Pictures where the QR code sits, so the scene reads as a real-world object, not a message. */
+function ScannedScene({ scene }: { scene?: QrScene }) {
+  switch (scene) {
+    case 'parking-meter':
+      return <MeterScene />;
+    case 'parking-sign':
+      return <SignScene />;
+    case 'letterbox':
+      return <LetterboxScene />;
+    default:
+      return <QrGlyph />;
+  }
 }

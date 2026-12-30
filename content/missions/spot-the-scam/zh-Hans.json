@@ -409,6 +409,162 @@
       }
     },
     {
+      "type": "message",
+      "id": "qr-parcel",
+      "message": {
+        "id": "qr-parcel-fee",
+        "channel": "qr",
+        "truth": "scam",
+        "costume": "courier",
+        "trickster": "quokka",
+        "sender": "泡泡快递",
+        "sentAt": "塞在你家信箱里的卡片",
+        "scene": "letterbox",
+        "body": "泡泡快递：您的包裹存放在我们仓库，很快将被退回。\n\n请扫描二维码支付 $3.30 的重新投递费。",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "谁发来的",
+            "note": "信箱里塞着一张卡片，上面印着快递公司的名字和一个二维码。谁都能印一张写着任意名字和二维码的卡片。"
+          },
+          {
+            "kind": "link",
+            "label": "二维码通向哪里",
+            "note": "把手机对准二维码，它会先显示网址。这个二维码通向 paopao-buji.example，而不是 paopao.example——快递公司真正的投递卡上印的网址。"
+          },
+          {
+            "kind": "request",
+            "label": "它要你做什么",
+            "quote": "支付 $3.30 的重新投递费",
+            "note": "它要你用卡支付一笔小钱。要付款，你得在二维码打开的页面里输入银行卡信息。"
+          }
+        ],
+        "clues": [
+          "二维码来自一张你没有预期的卡片。",
+          "二维码并不通向快递公司自己的网址。",
+          "它要你在二维码打开的页面里输入银行卡信息。"
+        ],
+        "explanation": "二维码不扫开就看不出通向哪里；这一个打开的页面不是快递公司自己的网址，还要你的银行卡信息。",
+        "difficulty": "medium",
+        "reactions": {
+          "safe": "短尾矮袋鼠甩掉快递帽，笑开了花。“上当啦！这条有点狡猾。”",
+          "scam": "短尾矮袋鼠的小快递卡片飘落到地上。“哎呀。今天没零食吃了。”",
+          "check-first": "“好主意。打开你自己的快递应用在那儿查一查，我在这儿笑眯眯地等着。”"
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "qr-parking",
+      "message": {
+        "id": "qr-parking-sticker",
+        "channel": "qr",
+        "truth": "scam",
+        "costume": "parking-officer",
+        "trickster": "raccoon",
+        "sender": "晴川市政停车",
+        "sentAt": "贴在停车收费表上的贴纸",
+        "scene": "parking-meter",
+        "body": "晴川市政停车：请在这里支付停车费。付款到账后开始计时。\n\n10分钟内未付款可能会被罚款。",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "谁发来的",
+            "note": "停车收费表上贴着一张写着停车场名字的二维码贴纸。贴纸可以盖在真的二维码上，贴的人想写什么名字都行。"
+          },
+          {
+            "kind": "link",
+            "label": "二维码通向哪里",
+            "note": "把手机对准二维码，它会先显示网址。这张贴纸通向 qingchuan-fukuan.example，而不是 qingchuan-tingche.example——官方停车指示牌上印的网址。"
+          },
+          {
+            "kind": "request",
+            "label": "它要你做什么",
+            "quote": "请在这里支付停车费",
+            "note": "它要你在一张贴纸带你去的页面上用卡付款，而不是在市政厅自己的应用里。"
+          },
+          {
+            "kind": "pressure",
+            "label": "时间压力",
+            "quote": "10分钟内",
+            "note": "几分钟内就要罚款，是想催你快点。越是催你，越要停一停。"
+          }
+        ],
+        "clues": [
+          "二维码来自表上一张你没有预期的贴纸。",
+          "二维码并不通向市政厅自己的网址。",
+          "它要你用卡付款，还用罚款催你。"
+        ],
+        "explanation": "二维码贴纸可以盖在真的上面；这个二维码不通向市政厅自己的网址，还在催你，所以请用市政厅自己的应用或指示牌付款。",
+        "difficulty": "hard",
+        "pauseReaction": "你慢慢吸了一口气。访客停下敲打小收费表的手，摆弄起一张翘起的贴纸。",
+        "checks": [
+          {
+            "id": "use-the-sticker-code",
+            "label": "用表上贴纸的二维码付款",
+            "independent": false,
+            "result": "一个尖细的声音说：“欢迎来到‘绝对真实停车场’。请输入卡号！”这个页面来自贴纸，所以它定不了真假。"
+          },
+          {
+            "id": "council-own-app",
+            "label": "打开市政厅自己的停车应用",
+            "independent": true,
+            "result": "市政厅的应用可以直接为这个车位付款。它根本不需要表上的二维码。"
+          }
+        ],
+        "reactions": {
+          "safe": "浣熊脱下反光背心，扭了扭身子。“上当啦！这条有点狡猾。”",
+          "scam": "浣熊的假贴纸卷了起来，掉了下去。“真烦！反正胶带也用完了。”",
+          "check-first": "“查？哦。好吧。你打算怎么查？”"
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "qr-parking-genuine",
+      "message": {
+        "id": "qr-parking-council",
+        "channel": "qr",
+        "truth": "genuine",
+        "costume": "parking-officer",
+        "sender": "晴川市政停车",
+        "sentAt": "停车指示牌上的二维码",
+        "scene": "parking-sign",
+        "body": "晴川市政停车：在这里为12号车位付款，或在晴川市政停车应用里付款。\n\n2小时，$4.40。",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "谁发来的",
+            "note": "指示牌上写着市政厅停车场的名字。光凭名字定不了真假，所以要和你已经有的信息对一对。"
+          },
+          {
+            "kind": "link",
+            "label": "二维码通向哪里",
+            "note": "把手机对准二维码，它会先显示网址。这个二维码通向 qingchuan-tingche.example，和官方指示牌上印的网址一样。你也可以用市政厅的应用付款，而不用这个二维码。"
+          },
+          {
+            "kind": "request",
+            "label": "它要你做什么",
+            "quote": "在这里为12号车位付款",
+            "note": "它要你为自己停的车位付款。在市政厅自己的应用里也能做同样的事。"
+          },
+          {
+            "kind": "known-fact",
+            "label": "收费表上固定的指示牌",
+            "note": "固定在收费表上的指示牌印着同样的网址，还写着晴川市政停车应用的名字。这个二维码是直接印在指示牌上的，不是另外贴上去的贴纸。"
+          }
+        ],
+        "clues": [],
+        "explanation": "二维码的网址和官方指示牌、市政厅自己的应用上印的一致，而且你可以用应用付款，不用这个二维码。",
+        "difficulty": "hard",
+        "reactions": {
+          "safe": "停车管理员友好地点点头。“付好啦。其余的都在应用里。”",
+          "scam": "访客一脸疑惑，留下一张便条：“只是我而已——真的指示牌，真的二维码。”",
+          "check-first": "“当然可以。你自己打开市政厅的应用查一查，我在收费表旁边等着。”"
+        }
+      }
+    },
+    {
       "type": "summary",
       "id": "summary",
       "title": "所有访客都见过了",

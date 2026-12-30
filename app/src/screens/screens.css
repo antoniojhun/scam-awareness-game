@@ -661,3 +661,69 @@
 .screen button {
   padding-inline: min(var(--space-2), 3vw);
 }
+
+.qr-code {
+  display: block;
+  margin: 12px auto 4px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* QR scenarios: a physical notice you came across, not a chat. */
+.notice {
+  max-width: 22rem;
+  margin: 0 auto;
+  padding: var(--space-2) var(--pad) var(--space-3);
+  border: 1px solid #d9d2bd;
+  border-radius: 0.5rem;
+  background: #fffdf5;
+  color: #111114;
+  text-align: center;
+  box-shadow: var(--lift);
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+.scanned-where {
+  margin: 0 0 var(--space-1);
+  color: #5f5f68;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.notice-head {
+  display: flex;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.notice-text {
+  margin: 0.5rem 0 0;
+  text-align: left;
+  white-space: pre-line;
+}
+
+.qr-tap {
+  display: inline-block;
+  margin: 0.2rem 0;
+  padding: 0.3rem;
+  border: 2px dashed #b9b2a0;
+  border-radius: 0.6rem;
+  background: none;
+  cursor: pointer;
+}
+
+.qr-tap:hover,
+.qr-tap:focus-visible {
+  border-color: var(--phone-link);
+}
+
+.qr-tap[aria-expanded='true'] {
+  border-style: solid;
+  border-color: var(--phone-link);
+}
+
+.qr-scene {
+  display: block;
+  margin: 6px auto;
+}

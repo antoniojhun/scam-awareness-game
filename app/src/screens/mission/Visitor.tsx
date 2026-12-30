@@ -18,6 +18,7 @@ const coats: Record<Costume, string> = {
   librarian: '#4f7a46',
   banker: '#3f4f86',
   'support-agent': '#8a6a1f',
+  'parking-officer': '#2f3b57',
 };
 
 /** A paper-cut visitor on the doorstep. */
@@ -224,6 +225,24 @@ function outfit(costume: Costume): { hat?: ReactNode; worn: ReactNode } {
             <rect x="147" y="82" width="14" height="24" rx="7" fill="#ffc857" />
             <path d="M86 104q4 22 28 18" fill="none" stroke="#2b2140" strokeWidth="3" />
             <path d="M102 146h36v24h-36z" fill="#fff8ec" />
+          </>
+        ),
+      };
+    case 'parking-officer':
+      return {
+        hat: (
+          <>
+            <path d="M96 66q0-26 24-26t24 26z" fill="#2f3b57" />
+            <path d="M82 64h76v8H82z" fill="#2f3b57" />
+            <path d="M84 65h72v3H84z" fill="#ffd23f" />
+            <rect x="114" y="46" width="12" height="9" fill="#ffd23f" />
+          </>
+        ),
+        worn: (
+          <>
+            <path d="M98 146h44v34H98z" fill="#ffd23f" />
+            <path d="M116 146h8v34h-8z" fill="#2f3b57" />
+            <path d="M98 160h44v4H98z" fill="#eef0f4" />
           </>
         ),
       };

@@ -69,7 +69,8 @@
     "relative": "가족",
     "librarian": "사서",
     "banker": "은행 직원",
-    "support-agent": "고객센터 직원"
+    "support-agent": "고객센터 직원",
+    "parking-officer": "주차 단속원"
   },
   "animal": {
     "fox": "여우",
