@@ -2,6 +2,7 @@ import { readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
 
 function inlineGameAssets(outputDirectory: string) {
   return {
@@ -66,7 +67,46 @@ export default defineConfig(({ mode }) => {
     root: 'app',
     // Missions live beside the app, not inside it.
     server: { fs: { allow: ['..'] } },
-    plugins: [react(), ...(mode === 'game' ? [inlineGameAssets(outputDirectory)] : [])],
+    plugins: [
+      react(),
+      // The game build stays a single self-contained offline file (strict CSP, no network):
+      // it gets the asset inliner, never a service worker. The hosted build gets the PWA.
+      ...(mode === 'game'
+        ? [inlineGameAssets(outputDirectory)]
+        : [
+            VitePWA({
+              registerType: 'autoUpdate',
+              injectRegister: 'auto',
+              includeAssets: ['icon.svg'],
+              manifest: {
+                name: 'Nice Try, Mate',
+                short_name: 'Nice Try',
+                description: 'A free game for spotting scams. Stop, look, and check another way.',
+                lang: 'en-AU',
+                theme_color: '#f5f7fb',
+                background_color: '#3a2c5f',
+                display: 'standalone',
+                start_url: '/',
+                scope: '/',
+                icons: [
+                  { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+                  { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+                  {
+                    src: 'pwa-maskable-512x512.png',
+                    sizes: '512x512',
+                    type: 'image/png',
+                    purpose: 'maskable',
+                  },
+                ],
+              },
+              // Everything (app shell, missions, all locales) is bundled at build time, so
+              // precaching the build output gives full offline. No runtime caching needed.
+              workbox: {
+                globPatterns: ['**/*.{js,css,html,ico,png,svg}'],
+              },
+            }),
+          ]),
+    ],
     build: {
       outDir: outputDirectory,
       emptyOutDir: true,
