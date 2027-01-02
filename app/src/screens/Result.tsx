@@ -6,6 +6,7 @@ import './screens.css';
 
 interface ResultProps extends SummaryStepProps {
   readonly onSeeAvatar: () => void;
+  readonly onHelp: () => void;
   readonly onPlayNext?: () => void;
   readonly onPlayAgain?: () => void;
 }
@@ -17,6 +18,7 @@ export default function Result({
   reward,
   onAction,
   onSeeAvatar,
+  onHelp,
   onPlayNext,
   onPlayAgain,
 }: ResultProps) {
@@ -24,8 +26,8 @@ export default function Result({
   const avatar = useNamespaceText('avatar');
   const mission = useNamespaceText('mission');
   const tricksters = messages.filter((message) => message.trickster !== undefined);
-  // The line-up and the recap share one gate: both belong to a trickster round and neither
-  // fits the "I clicked it" recovery ending. Naming it once keeps the two from drifting apart.
+  // The line-up, signs, recap and help panel share one gate: all belong to a trickster round and
+  // none fits the "I clicked it" recovery ending. Naming it once keeps them from drifting apart.
   const hasTricksters = tricksters.length > 0;
 
   return (
@@ -62,6 +64,17 @@ export default function Result({
         <p>{step.takeaway}</p>
       </div>
       {hasTricksters && (
+        <div className="panel flags">
+          <h2>{t('flagsTitle')}</h2>
+          <ul className="recap-list">
+            <li>{t('flagRush')}</li>
+            <li>{t('flagSecret')}</li>
+            <li>{t('flagPayment')}</li>
+            <li>{t('flagPromise')}</li>
+          </ul>
+        </div>
+      )}
+      {hasTricksters && (
         <div className="panel recap">
           <h2>{t('recapTitle')}</h2>
           <ul className="recap-list">
@@ -69,6 +82,21 @@ export default function Result({
             <li>{t('recapCompany')}</li>
             <li>{t('recapDates')}</li>
           </ul>
+        </div>
+      )}
+      {hasTricksters && (
+        <div className="panel caught">
+          <h2>{t('caughtTitle')}</h2>
+          <p>{t('caughtIntro')}</p>
+          <ol className="recap-list">
+            <li>{t('caughtStop')}</li>
+            <li>{t('caughtBank')}</li>
+            <li>{t('caughtIdcare')}</li>
+            <li>{t('caughtReport')}</li>
+          </ol>
+          <button type="button" onClick={onHelp}>
+            {t('caughtCta')}
+          </button>
         </div>
       )}
       {reward && (

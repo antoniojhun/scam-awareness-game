@@ -129,6 +129,7 @@ export default function App({ store, initial }: AppProps) {
         reward={rewards.find((item) => item.id === mission.rewardId) ?? null}
         onAction={act}
         onLeave={showWelcome}
+        onHelp={() => setHelpOpen(true)}
         onSeeAvatar={() => setView({ name: 'avatar' })}
         onPlayNext={nextId ? () => play(nextId) : undefined}
         onPlayAgain={() => play(missionId)}

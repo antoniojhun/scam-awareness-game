@@ -1,11 +1,12 @@
 {
-  "link": "For educators",
-  "heading": "About this game",
-  "what": "Nice Try, Mate is a free game for spotting scams. Visitors come to your door, some real and some tricksters in disguise, and you decide whether to trust them. It builds one habit: stop, look, and check another way.",
-  "who": "Anyone from about 8 to 80 can play. The words are plain, the buttons are large, and one round takes about five minutes.",
-  "noData": "It asks for no login and collects no data. Nothing you do is tracked, stored online, or sent anywhere. It runs in a web browser and keeps working offline once it has loaded.",
-  "howToRun": "To run it in a session: open the link on a phone, tablet, or computer, choose a language, and play a round together. Afterwards, talk about what gave each trickster away.",
-  "realHelp": "This game is practice, not real help. If someone has been scammed or needs real support, the \u201cGet real help\u201d page lists real people to contact.",
-  "realHelpCta": "Go to real help",
-  "close": "Close"
+  "link": "선생님과 모임을 위한 안내",
+  "heading": "이 게임은요",
+  "why": "호주에서 개인정보 유출 소식이 잇따랐어요. 그래서 누구나 재미있게 사기를 알아차리는 연습을 할 수 있도록 이 게임을 만들었어요.",
+  "how": "손님이 메시지를 들고 문을 두드리면, 진짜 손님인지 변장한 사기꾼인지 알아맞혀 보세요. 한 판에 5분쯤 걸려요.",
+  "habit": "이 습관만 기억하세요. 멈추고, 살펴보고, 다른 방법으로 확인하기.",
+  "noData": "무료이고, 로그인도 없고, 개인정보도 수집하지 않아요. 진행 상황은 내 기기에만 저장돼요.",
+  "group": "여럿이 함께한다면 한 판을 같이 해 본 뒤, 무엇을 보고 사기꾼인 줄 알았는지 이야기해 보세요.",
+  "realHelp": "이 게임은 연습이에요. 사기를 당한 것 같다면 도움을 받을 수 있어요.",
+  "realHelpCta": "실제 도움받기",
+  "close": "닫기"
 }

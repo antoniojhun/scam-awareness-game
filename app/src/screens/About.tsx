@@ -21,10 +21,11 @@ export default function About({ onClose, onRealHelp }: AboutProps) {
     <main className="screen about">
       {close}
       <StepHeading>{t('heading')}</StepHeading>
-      <p>{t('what')}</p>
-      <p>{t('who')}</p>
+      <p>{t('why')}</p>
+      <p>{t('how')}</p>
+      <p>{t('habit')}</p>
       <p>{t('noData')}</p>
-      <p>{t('howToRun')}</p>
+      <p>{t('group')}</p>
       <p>{t('realHelp')}</p>
       <div className="about-actions">
         <button type="button" className="primary" onClick={onRealHelp}>

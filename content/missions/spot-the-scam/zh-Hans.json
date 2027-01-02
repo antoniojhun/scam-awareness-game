@@ -617,6 +617,73 @@
       }
     },
     {
+      "type": "message",
+      "id": "investment",
+      "message": {
+        "id": "investment-group-chat",
+        "channel": "social",
+        "truth": "scam",
+        "costume": "banker",
+        "trickster": "quokka",
+        "sender": "云雀湾投资群 小西老师",
+        "sentAt": "今天 19:42",
+        "body": "欢迎加入云雀湾投资群！我是小西老师，带大家一起赚钱。上个月群里的学员平均赚了30%\n\n稳赚不赔，没有风险。先用虚拟货币投 $250，我来帮你开户\n\n今天只剩5个名额，现在就私信我",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "谁发来的",
+            "note": "一个你不认识的人把你拉进了这个群。公司名字和亲切的头像，谁都可以随便选。"
+          },
+          {
+            "kind": "request",
+            "label": "它要你做什么",
+            "quote": "先用虚拟货币投 $250",
+            "note": "它要你用虚拟货币付钱。虚拟货币一旦转出去，就很难要回来。"
+          },
+          {
+            "kind": "pressure",
+            "label": "时间压力",
+            "quote": "今天只剩5个名额",
+            "note": "它说不快点就会错过机会。越是催你，越要停一停。"
+          }
+        ],
+        "clues": [
+          "它保证赚大钱，还说没有风险。诚实的投资不会这样保证。",
+          "它要你用虚拟货币付钱。",
+          "它说名额快没了，催你快点。",
+          "你没有要求加入这个群。"
+        ],
+        "explanation": "所有投资都有风险，所以保证赚大钱就是最明显的线索。",
+        "difficulty": "medium",
+        "pauseReaction": "你慢慢吸了一口气。访客正掰着手指数名额，数乱了，只好从头再数。",
+        "checks": [
+          {
+            "id": "ask-the-group",
+            "label": "问问群里的其他人",
+            "independent": false,
+            "result": "几个尖尖的声音一起回答：“我们都很有钱，而且都是真人！”他们可能和发消息的人是一伙的，所以没法用来查证。"
+          },
+          {
+            "id": "investor-alert-list",
+            "label": "在政府的投资警示名单里查这个名字",
+            "independent": true,
+            "result": "你自己找到了这份名单，这个群的名字就在上面。新的骗局可能还没列进去，所以查不到名字也不代表安全。"
+          },
+          {
+            "id": "licensed-adviser",
+            "label": "问一位你自己找的持牌理财顾问",
+            "independent": true,
+            "result": "顾问查不到这个群的牌照，还说没有人能保证赚大钱又没有风险。"
+          }
+        ],
+        "reactions": {
+          "safe": "短尾矮袋鼠把领带抛向空中，在原地蹦蹦跳跳。“上当啦！这条是有点狡猾。”",
+          "scam": "短尾矮袋鼠的金币原来是巧克力做的。“真是的！本来就快化了。”",
+          "check-first": "“查一查？哦，好吧。你打算怎么查？”"
+        }
+      }
+    },
+    {
       "type": "summary",
       "id": "summary",
       "title": "所有访客都见过了",
@@ -654,6 +721,26 @@
       "title": "ACCC Targeting Scams 2022: Trend 7 – Unpaid road toll impersonation scam (LINKT case study)",
       "url": "https://www.accc.gov.au/system/files/Targeting+scams+2022.pdf",
       "readOn": "2026-12-30"
+    },
+    {
+      "title": "法治日报：广东公安揭秘虚假网络投资诈骗（“稳赚不赔”话术）",
+      "url": "https://m.gmw.cn/2026-07/07/content_1304523696.htm",
+      "readOn": "2027-01-02"
+    },
+    {
+      "title": "Scamwatch: Investment scams",
+      "url": "https://www.scamwatch.gov.au/types-of-scams/investment-scams",
+      "readOn": "2027-01-02"
+    },
+    {
+      "title": "Scamwatch: Investment scams hiding in plain sight (fake group chats)",
+      "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-investment-scams-hiding-in-plain-sight",
+      "readOn": "2027-01-02"
+    },
+    {
+      "title": "Scamwatch: Fake crypto trading platforms",
+      "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-fake-crypto-trading-platforms",
+      "readOn": "2027-01-02"
     }
   ],
   "reviewer": null,

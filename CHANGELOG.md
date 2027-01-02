@@ -2,6 +2,19 @@
 
 Notable changes to Nice Try, Mate. This project follows [semantic versioning](https://semver.org).
 
+## [Unreleased]
+
+### Added
+
+- A thirteenth visitor in Spot the scam: an investment group chat that promises big returns with no risk.
+- The end of the mission now lists signs many scams share.
+- The end of the mission now says what to do if it happens to you, with a button that opens real help.
+
+### Changed
+
+- The About page is shorter and now reads in Korean and Chinese.
+- The characters in disguise are now called scammers, the everyday word, in every language.
+
 ## [0.2.0] — 2027-01-02
 
 First public beta, live at <https://nicetrymate.org>.

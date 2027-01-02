@@ -621,6 +621,73 @@
       }
     },
     {
+      "type": "message",
+      "id": "investment",
+      "message": {
+        "id": "investment-group-chat",
+        "channel": "social",
+        "truth": "scam",
+        "costume": "banker",
+        "trickster": "quokka",
+        "sender": "Theo, Bilbybrook Investing",
+        "sentAt": "Today 7:42 pm",
+        "body": "Welcome to the Bilbybrook Investing group! I'm Theo, your trading coach. Our members made 30% last month\n\nReturns are guaranteed, so there is no risk. Start with $250 in crypto and I'll set up your account\n\nOnly 5 places left today. Message me now to save yours",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who sent it",
+            "note": "Someone you don't know added you to this group. Anyone can choose a business name and a friendly photo."
+          },
+          {
+            "kind": "request",
+            "label": "What it asks for",
+            "quote": "Start with $250 in crypto",
+            "note": "It wants you to pay in crypto. Once you send crypto, it is very hard to get back."
+          },
+          {
+            "kind": "pressure",
+            "label": "The timing",
+            "quote": "Only 5 places left today",
+            "note": "It says you will miss out unless you hurry. A rush is a reason to pause."
+          }
+        ],
+        "clues": [
+          "It promises big returns with no risk. No honest investment can promise that.",
+          "It asks you to pay in crypto.",
+          "It hurries you by saying places are running out.",
+          "You did not ask to join the group."
+        ],
+        "explanation": "Every investment has some risk, so a promise of big, guaranteed returns is the main clue.",
+        "difficulty": "medium",
+        "pauseReaction": "You take a slow breath. The visitor stops counting places on its fingers, loses track and starts again.",
+        "checks": [
+          {
+            "id": "ask-the-group",
+            "label": "Ask the other people in the group",
+            "independent": false,
+            "result": "Squeaky voices answer all at once: \"We are all very rich and very real!\" They could be working with whoever sent the message, so they cannot settle things."
+          },
+          {
+            "id": "investor-alert-list",
+            "label": "Look up the name on the government's investor alert list",
+            "independent": true,
+            "result": "You find the list yourself, and this group's name is on it. New scams may not be listed yet, so a missing name would not prove it was safe."
+          },
+          {
+            "id": "licensed-adviser",
+            "label": "Ask a licensed financial adviser you found yourself",
+            "independent": true,
+            "result": "The adviser finds no licence for this group, and says nobody can promise big returns with no risk."
+          }
+        ],
+        "reactions": {
+          "safe": "The quokka flings the neat tie in the air and bounces on the spot. \"Gotcha! That one is sneaky.\"",
+          "scam": "The quokka's gold coins turn out to be chocolate. \"Bother! And they were starting to melt.\"",
+          "check-first": "\"Check? Oh. All right. How will you do it?\""
+        }
+      }
+    },
+    {
       "type": "summary",
       "id": "summary",
       "title": "You met all the visitors",
@@ -703,6 +770,21 @@
       "title": "ACCC Targeting Scams 2022: Trend 7 – Unpaid road toll impersonation scam (LINKT case study)",
       "url": "https://www.accc.gov.au/system/files/Targeting+scams+2022.pdf",
       "readOn": "2026-12-30"
+    },
+    {
+      "title": "Scamwatch: Investment scams",
+      "url": "https://www.scamwatch.gov.au/types-of-scams/investment-scams",
+      "readOn": "2027-01-02"
+    },
+    {
+      "title": "Scamwatch: Investment scams hiding in plain sight (fake group chats)",
+      "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-investment-scams-hiding-in-plain-sight",
+      "readOn": "2027-01-02"
+    },
+    {
+      "title": "Scamwatch: Fake crypto trading platforms",
+      "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-fake-crypto-trading-platforms",
+      "readOn": "2027-01-02"
     }
   ],
   "reviewer": null,

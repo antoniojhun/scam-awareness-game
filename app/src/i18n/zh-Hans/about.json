@@ -1,11 +1,12 @@
 {
-  "link": "For educators",
-  "heading": "About this game",
-  "what": "Nice Try, Mate is a free game for spotting scams. Visitors come to your door, some real and some tricksters in disguise, and you decide whether to trust them. It builds one habit: stop, look, and check another way.",
-  "who": "Anyone from about 8 to 80 can play. The words are plain, the buttons are large, and one round takes about five minutes.",
-  "noData": "It asks for no login and collects no data. Nothing you do is tracked, stored online, or sent anywhere. It runs in a web browser and keeps working offline once it has loaded.",
-  "howToRun": "To run it in a session: open the link on a phone, tablet, or computer, choose a language, and play a round together. Afterwards, talk about what gave each trickster away.",
-  "realHelp": "This game is practice, not real help. If someone has been scammed or needs real support, the \u201cGet real help\u201d page lists real people to contact.",
-  "realHelpCta": "Go to real help",
-  "close": "Close"
+  "link": "给老师和活动组织者",
+  "heading": "关于这个游戏",
+  "why": "澳洲接连发生数据泄露，所以我们做了这个小游戏，让大家轻松练习识别骗局。",
+  "how": "访客会带着消息来敲门，你来分辨哪些是真正的访客，哪些是乔装成访客的骗子。一轮大约五分钟。",
+  "habit": "记住一个习惯：停一停，看一看，换个方法查证。",
+  "noData": "免费玩，不用登录，也不会收集你的个人信息。进度只保存在你自己的设备上。",
+  "group": "和大家一起玩？先玩一轮，再聊聊每个骗子是怎么露馅的。",
+  "realHelp": "这只是练习。如果你觉得自己被骗了，可以找人帮忙。",
+  "realHelpCta": "获取真实帮助",
+  "close": "关闭"
 }

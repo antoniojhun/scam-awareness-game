@@ -1,6 +1,6 @@
 # Nice Try, Mate
 
-A small game for practising how to spot scam messages. Visitors knock at your door with a text or an email. Some are real, and some are tricksters in disguise. Look closer, then trust it, dodge it or check first.
+A small game for practising how to spot scam messages. Visitors knock at your door with a text or an email. Some are real, and some are scammers in disguise. Look closer, then trust it, dodge it or check first.
 
 **[Play it in your browser](https://nicetrymate.org)**
 
@@ -12,10 +12,10 @@ I started this after the recent data breaches in Australia. I wanted something f
 
 ## What's in it
 
-- **Spot the scam**: twelve visitors, some genuine and some not.
+- **Spot the scam**: thirteen visitors, some genuine and some not.
 - **I clicked it**: what to do if you have already tapped a link or shared your details.
 - **Get real help**: Australian services you can contact.
-- **About / for educators**: what the game is, who it's for, and how to run it in a session. Handy for teachers, libraries and community groups, with a link on the first screen.
+- **About / for educators**: why we made it, how it plays, and a tip for playing with a group. Handy for teachers, libraries and community groups, with a link on the first screen.
 
 There is no login. Your progress stays on your device, and the game doesn't collect your information. You can add it to your home screen, and it keeps working offline once it has loaded.
 

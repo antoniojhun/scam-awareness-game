@@ -17,6 +17,7 @@ interface MissionScreenProps {
   readonly reward: RewardItem | null;
   readonly onAction: (action: MissionAction) => void;
   readonly onLeave: () => void;
+  readonly onHelp: () => void;
   /** Used by the result view. Leaves the mission when not given. */
   readonly onSeeAvatar?: () => void;
   readonly onPlayNext?: (() => void) | undefined;
@@ -41,6 +42,7 @@ export default function MissionScreen(props: MissionScreenProps) {
         onAction={onAction}
         messages={messageSteps.map((item) => item.message)}
         reward={reward}
+        onHelp={props.onHelp}
         onSeeAvatar={props.onSeeAvatar ?? onLeave}
         {...(props.onPlayNext ? { onPlayNext: props.onPlayNext } : {})}
         {...(props.onPlayAgain ? { onPlayAgain: props.onPlayAgain } : {})}

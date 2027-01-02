@@ -42,6 +42,28 @@ describe('brand and translations', () => {
     }
   });
 
+  it('shows the shared signs and what to do after being caught in every language', async () => {
+    for (const { locale } of languages) {
+      await changeLanguage(locale);
+      for (const key of [
+        'flagsTitle',
+        'flagRush',
+        'flagSecret',
+        'flagPayment',
+        'flagPromise',
+        'caughtTitle',
+        'caughtIntro',
+        'caughtStop',
+        'caughtBank',
+        'caughtIdcare',
+        'caughtReport',
+        'caughtCta',
+      ]) {
+        expect(getNamespaceText('result', key), `${locale} result:${key}`).toMatch(/\S/);
+      }
+    }
+  });
+
   it('offers a "play again" path in every language', async () => {
     for (const { locale } of languages) {
       await changeLanguage(locale);
@@ -55,16 +77,30 @@ describe('brand and translations', () => {
       for (const key of [
         'link',
         'heading',
-        'what',
-        'who',
+        'why',
+        'how',
+        'habit',
         'noData',
-        'howToRun',
+        'group',
         'realHelp',
         'realHelpCta',
         'close',
       ]) {
         expect(getNamespaceText('about', key), `${locale} about:${key}`).toMatch(/\S/);
       }
+    }
+  });
+
+  it('tells the About story in its own words in Korean and Chinese', async () => {
+    const keys = ['why', 'how', 'habit', 'noData', 'group', 'realHelp'];
+    const read = () => keys.map((key) => getNamespaceText('about', key));
+    await changeLanguage('en-AU');
+    const english = read();
+    for (const locale of ['ko', 'zh-Hans'] as const) {
+      await changeLanguage(locale);
+      read().forEach((text, index) => {
+        expect(text, `${locale} about:${keys[index]}`).not.toBe(english[index]);
+      });
     }
   });
 
