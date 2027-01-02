@@ -17,6 +17,7 @@ Notable changes to Nice Try, Mate. This project follows [semantic versioning](ht
 - A round now has eight visitors instead of all of them. Playing again brings different ones.
 - The About page is shorter and plainer, reads in Korean and Chinese, and its link now says "About this game", because it is for everyone.
 - The characters in disguise are now called scammers, the everyday word, in every language.
+- Tips and messages use plainer, more everyday wording in every language.
 
 ### Fixed
 

@@ -113,7 +113,7 @@
             "kind": "pressure",
             "label": "The timing",
             "quote": "expire at midnight tonight",
-            "note": "It gives you only a few hours. A rush is a reason to pause and check."
+            "note": "It gives you only a few hours. Don't rush. Stop and think first."
           },
           {
             "kind": "request",
@@ -178,7 +178,7 @@
           "It asks for money.",
           "When you call the old saved number, your child says they did not send it."
         ],
-        "explanation": "Calling the number you already had reaches your child, who did not send this message.",
+        "explanation": "Call the number you already had and your child answers. They did not send this message. Someone was posing as them.",
         "difficulty": "medium",
         "checks": [
           {
@@ -291,7 +291,7 @@
           "Your own bank app shows no such payment.",
           "The phone marked the sender as Unverified."
         ],
-        "explanation": "The link is not the bank's own address and your bank app shows no such payment, so a bank's name in a message proves nothing.",
+        "explanation": "The link is not the bank's own address, and your bank app shows no such payment. Scammers often pose as banks, so a bank's name in a message proves nothing.",
         "difficulty": "hard",
         "checks": [
           {
@@ -403,7 +403,7 @@
           "They contacted you first.",
           "They want a sign-in code meant only for you."
         ],
-        "explanation": "Never pass on a sign-in code, whoever asks: end the chat and contact the service yourself.",
+        "explanation": "Never share a sign-in code, whoever asks. End the chat and contact the service yourself.",
         "difficulty": "medium",
         "reactions": {
           "safe": "The fox pulls off the headset and does a twirl. \"Gotcha! That one is sneaky.\"",
@@ -429,7 +429,7 @@
           {
             "kind": "sender",
             "label": "Who sent it",
-            "note": "The name a message shows is set by whoever sends it, so a tollway name here does not prove a tollway sent it."
+            "note": "Whoever sends a message can choose the name you see. Scammers often pose as a tollway, so a name alone cannot settle it."
           },
           {
             "kind": "link",
@@ -446,15 +446,15 @@
             "kind": "pressure",
             "label": "The timing",
             "quote": "after 24 hours",
-            "note": "A short deadline and an added fee are there to rush you. A rush is a reason to slow down and check another way."
+            "note": "The short deadline and extra fee are there to hurry you. Don't rush. Check another way first."
           }
         ],
         "clues": [
-          "The amount is small and oddly exact, so it feels too minor to question.",
+          "The amount is so small that you might pay without checking.",
           "The link does not go to the tollway's own site.",
           "It rushes you with a short deadline and an added fee."
         ],
-        "explanation": "A real tollway asks you to log in through its app or a site you type yourself, never to pay a toll through a link in a text; this link is not its address, and the short deadline is there to rush you.",
+        "explanation": "The link is not the tollway's own address, and the short deadline is there to hurry you. Open the tollway's own app, or type its address yourself.",
         "difficulty": "medium",
         "pauseReaction": "You take a slow breath. The visitor stops tapping at a little card machine and shuffles on the spot.",
         "reactions": {
@@ -543,7 +543,7 @@
             "kind": "pressure",
             "label": "The timing",
             "quote": "the next 10 minutes",
-            "note": "A threat of a fine within minutes is meant to hurry you. A rush is a reason to pause."
+            "note": "The threat of a fine within minutes is there to hurry you. Don't rush. Stop and think first."
           }
         ],
         "clues": [
@@ -648,7 +648,7 @@
             "kind": "pressure",
             "label": "The timing",
             "quote": "Only 5 places left today",
-            "note": "It says you will miss out unless you hurry. A rush is a reason to pause."
+            "note": "It says you will miss out unless you hurry. Don't rush. Stop and think first."
           }
         ],
         "clues": [
@@ -703,7 +703,7 @@
           {
             "kind": "sender",
             "label": "Who sent it",
-            "note": "You never applied for a job with them. Anyone can use a recruiter's name and a friendly photo."
+            "note": "You never applied for a job with them. Anyone can pose as a recruiter, with a name and a friendly photo."
           },
           {
             "kind": "request",

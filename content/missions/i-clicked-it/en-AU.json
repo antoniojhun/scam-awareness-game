@@ -8,7 +8,7 @@
     {
       "type": "story",
       "id": "card",
-      "situation": "You tapped a link in a message and typed in your card number. Now you think the message was a trick. It can happen to anyone. What will you do first?",
+      "situation": "You tapped a link in a message and typed in your card number. Now you think it was a scam. Anyone can be caught out. What will you do first?",
       "choices": [
         {
           "id": "call-bank-card",
@@ -50,7 +50,7 @@
         {
           "id": "use-message-link",
           "label": "Use a reset link sent in another surprise message",
-          "effect": "That link could lead to another trick page. Open the app or site yourself instead.",
+          "effect": "That link could lead to another fake page. Open the app or site yourself instead.",
           "helpful": false
         }
       ]
@@ -75,7 +75,7 @@
         {
           "id": "pay-stranger",
           "label": "Pay a stranger who says they can get your money back",
-          "effect": "This can be a second trick that takes more money. Ask your bank or a trusted support service instead.",
+          "effect": "This can be a second scam that takes more money. Ask your bank or a trusted support service instead.",
           "helpful": false
         }
       ]
