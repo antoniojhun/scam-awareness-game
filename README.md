@@ -15,8 +15,9 @@ I started this after the recent data breaches in Australia. I wanted something f
 - **Spot the scam**: eight visitors, some genuine and some not.
 - **I clicked it**: what to do if you have already tapped a link or shared your details.
 - **Get real help**: Australian services you can contact.
+- **About / for educators**: what the game is, who it's for and how to run it in a session — handy for teachers, libraries and community groups. There's a link to it on the first screen.
 
-There is no login. Your progress stays on your device, and the game doesn't collect your information.
+There is no login. Your progress stays on your device, and the game doesn't collect your information. You can add it to your home screen, and it keeps working offline once it has loaded.
 
 Every message is made up, and so are the companies in them. The scams follow real ones reported in Australia, Korea and China.
 
