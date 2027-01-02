@@ -2,7 +2,7 @@
 
 Notable changes to Nice Try, Mate. This project follows [semantic versioning](https://semver.org).
 
-## [Unreleased]
+## [0.3.0] — 2027-01-02
 
 ### Added
 
@@ -43,4 +43,5 @@ First public beta, live at <https://nicetrymate.org>.
 
 - A strict Content-Security-Policy on the hosted build. Still no login, and still no data collected.
 
+[0.3.0]: https://github.com/antoniojhun/scam-awareness-game/releases/tag/v0.3.0
 [0.2.0]: https://github.com/antoniojhun/scam-awareness-game/releases/tag/v0.2.0
