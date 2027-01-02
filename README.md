@@ -8,7 +8,7 @@ It is in English, 한국어 and 简体中文. Choose your language on the first 
 
 ## Why I made it
 
-I started this after the recent data breaches in Australia. I wanted something fun that people of all ages can use to practise spotting scams.
+I started this after the recent data breaches in Australia. I wished my family and friends could be a step ahead of the game, so they don't get scammed. I wanted something fun that people of all ages can use to practise spotting scams.
 
 ## What's in it
 

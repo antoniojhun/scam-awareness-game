@@ -8,6 +8,10 @@ Notable changes to Nice Try, Mate. This project follows [semantic versioning](ht
 
 - Two new scams in Spot the scam: a phone call that copies a family member's voice, and a fake compensation payment. In Chinese, the second one is a fake car-recall payment.
 
+### Changed
+
+- The About page now opens with why the game exists: so family and friends stay a step ahead of scammers.
+
 ## [0.3.0] — 2027-01-02
 
 ### Added
