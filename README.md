@@ -12,7 +12,7 @@ I started this after the recent data breaches in Australia. I wanted something f
 
 ## What's in it
 
-- **Spot the scam**: eight visitors each round, some genuine and some not. Play again to meet different ones. There are nineteen in all.
+- **Spot the scam**: eight visitors each round, some genuine and some not. Play again to meet different ones. There are twenty-one in all.
 - **I clicked it**: what to do if you have already tapped a link or shared your details.
 - **Get real help**: Australian services you can contact.
 - **About this game**: why we made it, how it plays, and a tip for playing with a group. The link is on the first screen.

@@ -1,6 +1,6 @@
 {
   "id": "spot-the-scam",
-  "version": 3,
+  "version": 4,
   "topic": "text",
   "locale": "zh-Hans",
   "title": "识破诈骗短信",
@@ -993,6 +993,131 @@
       }
     },
     {
+      "type": "message",
+      "id": "breach-payout",
+      "message": {
+        "id": "breach-payout-message",
+        "channel": "text",
+        "truth": "scam",
+        "costume": "support-agent",
+        "trickster": "quokka",
+        "sender": "159****5083",
+        "sentAt": "今天 11:50",
+        "body": "【豆笋汽车】尊敬的车主，您的车辆因安全气囊隐患需要召回，可领取补偿金2800元。请填写身份证号和银行卡号登记，今晚24点前有效，逾期取消质保：dousun-zhaohui.example",
+        "linkText": "dousun-zhaohui.example",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "谁发来的",
+            "note": "自称豆笋汽车，用的却是一个陌生的手机号。公司的名字谁都能写。部分号码我们遮住了。"
+          },
+          {
+            "kind": "request",
+            "label": "它要你做什么",
+            "quote": "填写身份证号和银行卡号",
+            "note": "别人拿到这些信息，就可能冒充你。"
+          },
+          {
+            "kind": "link",
+            "label": "链接通向哪里",
+            "note": "这个链接通向 dousun-zhaohui.example。购车合同上印的网址是 dousun.example。"
+          },
+          {
+            "kind": "pressure",
+            "label": "关于时间",
+            "quote": "今晚24点前有效",
+            "note": "它只给你几个小时，想让你来不及多想。"
+          },
+          {
+            "kind": "known-fact",
+            "label": "你自己的车主应用",
+            "note": "你自己打开应用。召回是真的，可是上面写着：“请到4S店免费检修，没有补偿金。”"
+          }
+        ],
+        "clues": [
+          "突然说要给你一笔钱。",
+          "要你填身份证号和银行卡号。",
+          "链接和购车合同上的网址不一样。",
+          "它在催你。"
+        ],
+        "explanation": "召回是真的，补偿金是假的。骗子会利用真消息来骗人，所以要自己打开官方应用核实。",
+        "difficulty": "medium",
+        "pauseReaction": "你慢慢吸了一口气。客服悄悄把“今晚24点”改成了“过几天”。",
+        "reactions": {
+          "safe": "短尾矮袋鼠从一张大支票后面蹦出来。“上当啦！这张是我自己画的。”",
+          "scam": "大支票对折下来，盖住了短尾矮袋鼠的头。“哎呀，这张我画得最好！”",
+          "check-first": "“哦？好吧。打开你自己的车主应用看看，我在这儿等。”"
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "family-voice",
+      "message": {
+        "id": "family-voice-call",
+        "channel": "call",
+        "truth": "scam",
+        "costume": "relative",
+        "trickster": "raccoon",
+        "sender": "137****6025",
+        "sentAt": "今天 17:35",
+        "body": "奶奶，是我呀！我骑车撞到人了，我没事，可手机摔坏了，这是借别人的电话\n\n人家要我赔八千块。您先帮我转到这个账户，行吗？\n\n您快点转，千万别告诉我爸妈",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "谁打来的",
+            "note": "声音和你孙子一模一样，可是这个号码你不认识。骗子只要几秒钟的录音，就能用AI模仿一个人的声音，所以光听声音不能确定。部分号码我们遮住了。"
+          },
+          {
+            "kind": "request",
+            "label": "它要你做什么",
+            "quote": "您先帮我转到这个账户，行吗？",
+            "note": "对方要你把钱转到一个陌生账户。"
+          },
+          {
+            "kind": "pressure",
+            "label": "又催又要保密",
+            "quote": "您快点转，千万别告诉我爸妈",
+            "note": "对方想让你先转钱，来不及找人核实。"
+          }
+        ],
+        "clues": [
+          "来自一个陌生号码。",
+          "要你马上转钱。",
+          "不让你告诉家里人。",
+          "声音像，不等于就是本人。AI可以模仿声音。"
+        ],
+        "explanation": "突然打电话来要钱，还要你保密，这就是最明显的线索。先挂断，再拨打孙子原来的号码。",
+        "difficulty": "hard",
+        "pauseReaction": "你慢慢吸了一口气。电话里又说了一遍“奶奶，是我呀”，和刚才一模一样。",
+        "checks": [
+          {
+            "id": "ask-the-voice",
+            "label": "问一句“真的是你吗？”",
+            "independent": false,
+            "result": "“当然是我呀，奶奶！”声音很像，可是声音能模仿，所以没法用来核实。"
+          },
+          {
+            "id": "ask-code-word",
+            "label": "问家里约好的暗号",
+            "independent": true,
+            "result": "对方半天没说话。“呃……是‘恭喜发财’吗？”这不是你们事先约好的暗号。暗号也有帮助，但挂断后拨打原来的号码更安全。"
+          },
+          {
+            "id": "call-saved-number",
+            "label": "挂断，再拨打孙子原来的号码",
+            "independent": true,
+            "result": "孙子用平时的手机接了电话：“撞人？没有啊，奶奶，我在公交车上呢。”"
+          }
+        ],
+        "reactions": {
+          "safe": "浣熊鞠了一躬。“我还会学门铃声呢！上当啦！”",
+          "scam": "浣熊咳了几声，变回了自己的声音。“真是的！我练了整整一个星期。”",
+          "check-first": "“查一查？哦，好吧。你打算怎么查？”"
+        }
+      }
+    },
+    {
       "type": "summary",
       "id": "summary",
       "title": "这一轮的访客都见过了",
@@ -1064,6 +1189,21 @@
     {
       "title": "Scamwatch: Business email compromise scams",
       "url": "https://www.scamwatch.gov.au/types-of-scams/business-email-compromise-scams",
+      "readOn": "2027-01-02"
+    },
+    {
+      "title": "扬子晚报：“冒充孙子”诈骗翻新（AI模仿声音，真实话术）",
+      "url": "https://news.qq.com/rain/a/20260421A03NEJ00",
+      "readOn": "2027-01-02"
+    },
+    {
+      "title": "宁夏法治报：虚假“车辆召回”补偿诈骗（警方提醒）",
+      "url": "https://nxzfw.gov.cn/zfxt/yasf/202611/t20261130_1180382.html",
+      "readOn": "2027-01-02"
+    },
+    {
+      "title": "Scamwatch: How scammers use technology and AI",
+      "url": "https://www.scamwatch.gov.au/stop-check-protect/help-to-spot-and-avoid-scams/how-scammers-use-technology-and-ai",
       "readOn": "2027-01-02"
     }
   ],

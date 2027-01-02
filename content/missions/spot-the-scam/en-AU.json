@@ -1,6 +1,6 @@
 {
   "id": "spot-the-scam",
-  "version": 3,
+  "version": 4,
   "topic": "text",
   "locale": "en-AU",
   "title": "Spot the scam",
@@ -997,6 +997,133 @@
       }
     },
     {
+      "type": "message",
+      "id": "breach-payout",
+      "message": {
+        "id": "breach-payout-message",
+        "channel": "email",
+        "truth": "scam",
+        "costume": "support-agent",
+        "trickster": "quokka",
+        "sender": "Kettlesong Customer Care",
+        "address": "claims@kettlesong-payout.example",
+        "subject": "Data breach: claim your compensation",
+        "sentAt": "Today 11:50 am",
+        "body": "Dear customer,\n\nWe are sorry that your personal information was exposed in our recent data breach. You are eligible for $450 in compensation.\n\nTo get paid, confirm your date of birth and bank details here: kettlesong-payout.example\n\nClaims close at midnight tonight.\n\nKettlesong Customer Care",
+        "linkText": "kettlesong-payout.example",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who sent it",
+            "note": "The name is right, but the address is not the one on your internet bill. Anyone can use a company's name."
+          },
+          {
+            "kind": "request",
+            "label": "What it asks for",
+            "quote": "confirm your date of birth and bank details",
+            "note": "Someone with these details could pretend to be you."
+          },
+          {
+            "kind": "link",
+            "label": "Where the link goes",
+            "note": "The link goes to kettlesong-payout.example. The website on your bill is kettlesong.example."
+          },
+          {
+            "kind": "pressure",
+            "label": "The timing",
+            "quote": "Claims close at midnight tonight",
+            "note": "It gives you a few hours, so you will rush."
+          },
+          {
+            "kind": "known-fact",
+            "label": "Kettlesong's own website",
+            "note": "You type in the address from your bill. The data breach is real, but the page says: \"We are not offering payments. Watch out for scams.\""
+          }
+        ],
+        "clues": [
+          "It offers money you didn't ask for.",
+          "It asks for your date of birth and bank details.",
+          "The link is not the website on your bill.",
+          "It hurries you."
+        ],
+        "explanation": "The data breach is real, but the payment is not. Scammers use real news to catch you out, so check on the company's own website.",
+        "difficulty": "medium",
+        "pauseReaction": "You take a slow breath. The visitor quietly changes \"midnight\" to \"soon\".",
+        "reactions": {
+          "safe": "The quokka bounces out from behind a giant cheque. \"Gotcha! I drew this one myself.\"",
+          "scam": "The quokka's giant cheque folds in half and lands on its head. \"Bother! That was my good cheque.\"",
+          "check-first": "\"Oh. All right. Go to the website on your bill. I'll wait.\""
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "family-voice",
+      "message": {
+        "id": "family-voice-call",
+        "channel": "call",
+        "truth": "scam",
+        "costume": "relative",
+        "trickster": "magpie",
+        "sender": "0491 570 156",
+        "sentAt": "Today 5:35 pm",
+        "body": "Mum, it's me. I've hit someone's car. I'm okay, but my phone is smashed, so I'm using a friend's\n\nThe other driver wants $900 for the damage. Can you transfer it to this account?\n\nPlease send it now, and don't tell Dad",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who is calling",
+            "note": "It sounds just like your child, but you don't know the number. Scammers can use AI to copy a voice from a few seconds of recording, so the voice cannot settle it."
+          },
+          {
+            "kind": "request",
+            "label": "What they ask for",
+            "quote": "Can you transfer it to this account?",
+            "note": "They want you to send money to an account you don't know."
+          },
+          {
+            "kind": "pressure",
+            "label": "The hurry and the secret",
+            "quote": "Please send it now, and don't tell Dad",
+            "note": "They want you to pay before you talk to anyone who could check."
+          }
+        ],
+        "clues": [
+          "The call came from a number you don't know.",
+          "They need money right now.",
+          "They ask you to keep it secret.",
+          "A familiar voice is not proof. AI can copy it."
+        ],
+        "explanation": "A sudden call for money, with a secret to keep, is the main clue. Hang up, then call your child on the number you already have.",
+        "difficulty": "hard",
+        "pauseReaction": "You take a slow breath. The voice says \"Mum, it's me\" again, in exactly the same way.",
+        "checks": [
+          {
+            "id": "ask-the-voice",
+            "label": "Ask \"Is it really you?\"",
+            "independent": false,
+            "result": "\"Of course it's me, Mum!\" It sounds just right, but a voice can be copied, so this cannot settle it."
+          },
+          {
+            "id": "ask-code-word",
+            "label": "Ask for your family code word",
+            "independent": true,
+            "result": "There is a long silence. \"Um... is it 'please'?\" That is not your word. A code word helps, but calling back is the safest check."
+          },
+          {
+            "id": "call-saved-number",
+            "label": "Hang up and call your child's usual number",
+            "independent": true,
+            "result": "Your child answers on their usual phone. \"What crash? I'm on the bus, Mum.\""
+          }
+        ],
+        "reactions": {
+          "safe": "The magpie takes a bow. \"I do a great doorbell too. Gotcha!\"",
+          "scam": "The magpie coughs and squawks in its own voice. \"Bother! I practised that all week.\"",
+          "check-first": "\"Check? Oh. All right. How will you do it?\""
+        }
+      }
+    },
+    {
       "type": "summary",
       "id": "summary",
       "title": "That's everyone for now",
@@ -1108,6 +1235,21 @@
     {
       "title": "Scamwatch: Business email compromise scams",
       "url": "https://www.scamwatch.gov.au/types-of-scams/business-email-compromise-scams",
+      "readOn": "2027-01-02"
+    },
+    {
+      "title": "Scamwatch: How scammers use technology and AI",
+      "url": "https://www.scamwatch.gov.au/stop-check-protect/help-to-spot-and-avoid-scams/how-scammers-use-technology-and-ai",
+      "readOn": "2027-01-02"
+    },
+    {
+      "title": "Westpac: AI-driven scam surge (family code word)",
+      "url": "https://www.westpac.com.au/about-westpac/media/media-releases/2026/2-april/",
+      "readOn": "2027-01-02"
+    },
+    {
+      "title": "7NEWS: Optus data breach scams (fake compensation email, quoting Scamwatch)",
+      "url": "https://7news.com.au/technology/optus/cyber-criminals-using-optus-hack-to-target-anxious-australian-customers-with-new-scams-c-8371154",
       "readOn": "2027-01-02"
     }
   ],

@@ -2,6 +2,12 @@
 
 Notable changes to Nice Try, Mate. This project follows [semantic versioning](https://semver.org).
 
+## [Unreleased]
+
+### Added
+
+- Two new scams in Spot the scam: a phone call that copies a family member's voice, and a fake compensation payment. In Chinese, the second one is a fake car-recall payment.
+
 ## [0.3.0] — 2027-01-02
 
 ### Added

@@ -1,6 +1,6 @@
 {
   "id": "spot-the-scam",
-  "version": 3,
+  "version": 4,
   "topic": "text",
   "locale": "ko",
   "title": "사기 문자 찾기",
@@ -995,6 +995,131 @@
       }
     },
     {
+      "type": "message",
+      "id": "breach-payout",
+      "message": {
+        "id": "breach-payout-message",
+        "channel": "text",
+        "truth": "scam",
+        "costume": "support-agent",
+        "trickster": "quokka",
+        "sender": "010-****-5083",
+        "sentAt": "오늘 오전 11:50",
+        "body": "[Web발신]\n[누리온인터넷] 개인정보 유출 피해보상 안내\n고객님은 보상금 30만원 지급 대상자입니다\n주민번호·계좌번호 입력 후 당일 입금\n오늘 자정 신청 마감\nnurion-bosang.example",
+        "linkText": "nurion-bosang.example",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "누가 보냈나요",
+            "note": "누리온인터넷이라고 하지만 저장되지 않은 휴대전화 번호로 왔어요. 회사 이름은 누구나 쓸 수 있어요. 번호 일부는 저희가 가렸어요."
+          },
+          {
+            "kind": "request",
+            "label": "무엇을 해 달라고 하나요",
+            "quote": "주민번호·계좌번호 입력",
+            "note": "이 정보를 알면 다른 사람이 나인 척할 수 있어요."
+          },
+          {
+            "kind": "link",
+            "label": "링크가 가는 곳",
+            "note": "이 링크는 nurion-bosang.example로 가요. 요금 고지서에 적힌 주소는 nurion.example이에요."
+          },
+          {
+            "kind": "pressure",
+            "label": "시간을 말하는 부분",
+            "quote": "오늘 자정 신청 마감",
+            "note": "몇 시간밖에 안 남았다고 해서 서두르게 해요."
+          },
+          {
+            "kind": "known-fact",
+            "label": "누리온인터넷 공식 홈페이지",
+            "note": "고지서에 적힌 주소로 직접 들어가 보니, 개인정보 유출은 진짜 있었어요. 하지만 \"보상금은 지급하지 않습니다. 사칭 문자에 주의하세요.\"라고 적혀 있어요."
+          }
+        ],
+        "clues": [
+          "신청한 적 없는 돈을 준다고 해요.",
+          "주민번호와 계좌번호를 달라고 해요.",
+          "링크가 고지서에 적힌 주소와 달라요.",
+          "서두르게 해요."
+        ],
+        "explanation": "개인정보 유출은 진짜지만 보상금은 가짜예요. 사기꾼은 진짜 뉴스를 이용해 속이니, 공식 홈페이지에서 직접 확인하세요.",
+        "difficulty": "medium",
+        "pauseReaction": "천천히 숨을 한 번 쉬어요. 상담원이 '오늘 자정'을 슬쩍 지우고 '조만간'이라고 고쳐 써요.",
+        "reactions": {
+          "safe": "쿼카가 커다란 가짜 수표 뒤에서 폴짝 나와요. \"걸렸지? 이거 내가 직접 그린 거야!\"",
+          "scam": "커다란 가짜 수표가 반으로 접히면서 쿼카 머리를 덮어요. \"앗, 제일 잘 그린 건데!\"",
+          "check-first": "\"아, 네. 고지서에 적힌 홈페이지에서 확인해 보세요. 기다릴게요.\""
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "family-voice",
+      "message": {
+        "id": "family-voice-call",
+        "channel": "call",
+        "truth": "scam",
+        "costume": "relative",
+        "trickster": "raccoon",
+        "sender": "010-****-6025",
+        "sentAt": "오늘 오후 5:35",
+        "body": "엄마, 나야. 나 접촉사고 냈어. 다친 데는 없는데 폰이 깨져서 친구 폰으로 전화하는 거야\n\n상대방이 합의금으로 300만 원을 달래. 지금 부르는 계좌로 보내 줘\n\n빨리 좀 보내 줘. 아빠한테는 말하지 말고",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "누가 전화했나요",
+            "note": "우리 아이 목소리와 똑같지만 모르는 번호예요. 사기꾼은 몇 초짜리 녹음만 있어도 AI로 목소리를 따라 할 수 있어서, 목소리만으로는 알 수 없어요. 번호 일부는 저희가 가렸어요."
+          },
+          {
+            "kind": "request",
+            "label": "무엇을 해 달라고 하나요",
+            "quote": "지금 부르는 계좌로 보내 줘",
+            "note": "모르는 계좌로 돈을 보내 달라고 해요."
+          },
+          {
+            "kind": "pressure",
+            "label": "재촉과 비밀",
+            "quote": "빨리 좀 보내 줘. 아빠한테는 말하지 말고",
+            "note": "다른 사람에게 확인하기 전에 돈을 보내게 하려는 거예요."
+          }
+        ],
+        "clues": [
+          "모르는 번호로 전화가 왔어요.",
+          "지금 당장 돈을 보내 달라고 해요.",
+          "다른 가족에게 말하지 말라고 해요.",
+          "목소리가 같아도 증거는 아니에요. AI가 따라 할 수 있어요."
+        ],
+        "explanation": "갑자기 전화해서 돈을 보내라고 하고, 비밀로 하라는 것이 가장 큰 단서예요. 일단 끊고, 원래 저장된 번호로 아이에게 전화하세요.",
+        "difficulty": "hard",
+        "pauseReaction": "천천히 숨을 한 번 쉬어요. 전화 속 목소리가 아까와 똑같이 \"엄마, 나야\"라고 또 말해요.",
+        "checks": [
+          {
+            "id": "ask-the-voice",
+            "label": "\"진짜 너 맞아?\" 하고 물어보기",
+            "independent": false,
+            "result": "\"당연히 나지, 엄마!\" 목소리는 똑같아요. 하지만 목소리는 따라 할 수 있어서, 이걸로는 알 수 없어요."
+          },
+          {
+            "id": "ask-code-word",
+            "label": "우리 가족 암호 물어보기",
+            "independent": true,
+            "result": "한참 말이 없어요. \"어... '사랑해'?\" 가족끼리 정한 암호가 아니에요. 암호도 도움이 되지만, 저장된 번호로 다시 전화하는 게 더 안전해요."
+          },
+          {
+            "id": "call-saved-number",
+            "label": "일단 끊고, 원래 저장된 번호로 아이에게 전화하기",
+            "independent": true,
+            "result": "아이가 쓰던 전화로 받아요. \"사고? 무슨 사고? 나 지금 버스 안이야.\""
+          }
+        ],
+        "reactions": {
+          "safe": "너구리가 꾸벅 인사해요. \"나 초인종 소리도 잘 내! 걸렸지?\"",
+          "scam": "너구리가 콜록거리다 원래 목소리로 돌아와요. \"에잇! 일주일이나 연습했는데.\"",
+          "check-first": "\"확인이요? 아, 네. 어떻게 하실 건가요?\""
+        }
+      }
+    },
+    {
       "type": "summary",
       "id": "summary",
       "title": "오늘 손님은 여기까지예요",
@@ -1061,6 +1186,26 @@
     {
       "title": "Scamwatch: Business email compromise scams",
       "url": "https://www.scamwatch.gov.au/types-of-scams/business-email-compromise-scams",
+      "readOn": "2027-01-02"
+    },
+    {
+      "title": "금융감독원: 울면서 '엄마' 부르는 아이 목소리, 알고 보니 AI 보이스피싱 (소비자경보)",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?menuNo=200218&nttId=209831",
+      "readOn": "2027-01-02"
+    },
+    {
+      "title": "금융위원회: 보이스피싱 피해예방 10계명 (가족도 AI 조작 의심)",
+      "url": "https://www.fsc.go.kr/no010101/86250",
+      "readOn": "2027-01-02"
+    },
+    {
+      "title": "한국인터넷진흥원: 개인정보 유출 “피해보상” 사칭 피싱 주의",
+      "url": "https://www.kisa.or.kr/402/form?lang_type=KO&page=&postSeq=2563",
+      "readOn": "2027-01-02"
+    },
+    {
+      "title": "Scamwatch: How scammers use technology and AI",
+      "url": "https://www.scamwatch.gov.au/stop-check-protect/help-to-spot-and-avoid-scams/how-scammers-use-technology-and-ai",
       "readOn": "2027-01-02"
     }
   ],
