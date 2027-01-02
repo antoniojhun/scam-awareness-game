@@ -75,7 +75,7 @@ describe('playSound', () => {
     // A fresh copy, because the real one keeps its audio context between sounds.
     vi.resetModules();
     const fresh = await import('../../app/src/sound');
-    for (const [kind, count] of [['right', 3], ['wrong', 1], ['tip', 1]] as const) {
+    for (const [kind, count] of [['right', 2], ['wrong', 1], ['tip', 1]] as const) {
       tones.length = 0;
       levels.length = 0;
       fresh.playSound(kind);

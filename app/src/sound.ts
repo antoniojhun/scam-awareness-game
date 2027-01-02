@@ -31,11 +31,10 @@ interface Note {
 }
 
 const notes: Record<Sound, readonly Note[]> = {
-  // One warm, low chord. Close enough together to be heard as a single sound, not as ringing.
+  // Two quick, bright notes going up. Short, so they never ring on.
   right: [
-    { pitch: 262, at: 0, length: 0.3, volume: 0.06 },
-    { pitch: 330, at: 0.03, length: 0.3, volume: 0.06 },
-    { pitch: 392, at: 0.06, length: 0.3, volume: 0.06 },
+    { pitch: 659, at: 0, length: 0.12, volume: 0.07 },
+    { pitch: 1047, at: 0.09, length: 0.28, volume: 0.07 },
   ],
   // One gentle falling note: kind, never a buzzer.
   wrong: [{ pitch: 220, at: 0, length: 0.25, volume: 0.09 }],
