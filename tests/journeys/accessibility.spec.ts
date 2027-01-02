@@ -76,7 +76,7 @@ test('the mission can be finished with the Tab and Enter keys alone', async ({ p
     await tabTo(page, page.locator('.spot').first());
     await page.keyboard.press('Enter');
     await expect(page.locator('.spot-note')).toBeFocused();
-    const words = page.locator('.device [role="button"]').first();
+    const words = page.locator(':is(.device, .notice) [role="button"]').first();
     await tabTo(page, words);
     await page.keyboard.press(index % 2 ? 'Enter' : 'Space');
     await expect(words).toHaveAttribute('aria-expanded', 'true');

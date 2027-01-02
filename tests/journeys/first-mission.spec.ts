@@ -23,13 +23,13 @@ test('explains every mistake kindly and offers another look', async ({ page }) =
   );
 });
 
-test('a correct choice offers another choice, not "look again"', async ({ page }) => {
+test('a correct choice offers no retry, only the way on', async ({ page }) => {
   await start(page);
   await button(page, right(visitors[0]!)).click();
   const feedback = page.locator('.feedback');
   await expect(feedback.locator('.panel.good')).toBeVisible();
-  await expect(button(page, /Try another choice/)).toBeVisible();
-  await expect(feedback).not.toContainText('Look again');
+  await expect(button(page, /Try another choice|Look again/)).toHaveCount(0);
+  await expect(button(page, /Next visitor/)).toBeVisible();
 });
 
 test('nothing in a message opens, navigates or leaves the game', async ({ page, context, baseURL }) => {

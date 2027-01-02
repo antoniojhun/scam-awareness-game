@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import type { Mission } from '../../app/src/contracts/content';
-import { goOn, playTo, start } from './play';
+import { goOn, playTo, start, visitors } from './play';
 
 const load = (id: string, locale: string) =>
   JSON.parse(readFileSync(`content/missions/${id}/${locale}.json`, 'utf8')) as Mission;
@@ -23,13 +23,13 @@ for (const [locale, name] of [['ko', '한국어'], ['zh-Hans', '简体中文']] 
 
     const primary = page.locator('.actions .primary');
     const noEnglish = async () => {
-      const text = (await page.locator('main').innerText()).replace(/\S+\.example/g, '');
+      const text = (await page.locator('main').innerText()).replace(/\S+\.example|\b(?:IDCARE|Scamwatch)\b/g, '');
       expect(text.match(/[A-Za-z]{4,}/g) ?? []).toEqual([]);
     };
     for (const [index, step] of load('spot-the-scam', locale).steps.entries()) {
       if (step.type !== 'message') continue;
       await expect(page.locator('.spot-sender')).toContainText(step.message.sender);
-      await page.locator('.device [role="button"]').first().click();
+      await page.locator(':is(.device, .notice) [role="button"]').first().click();
       await expect(page.locator('.spot-note')).toBeVisible();
       await noEnglish();
       if (index === 0) await expectTidy(page);
@@ -71,11 +71,11 @@ test('changing language keeps the player at the same visitor, and is remembered'
   await page.getByRole('button', { name: '한국어' }).click();
   await page.reload();
   await page.getByRole('button', { name: '이어서 하기' }).click();
-  await expect(page.getByText('손님 8명 중 3번째')).toBeVisible();
+  await expect(page.getByText(`손님 ${visitors.length}명 중 3번째`)).toBeVisible();
   await page.getByRole('button', { name: '그만하기' }).click();
   await page.getByRole('button', { name: 'English' }).click();
   await page.getByRole('button', { name: 'Keep playing' }).click();
-  await expect(page.getByText('Visitor 3 of 8')).toBeVisible();
+  await expect(page.getByText(`Visitor 3 of ${visitors.length}`)).toBeVisible();
   await page.getByRole('button', { name: /Dodge it/ }).click();
   await goOn(page);
 });
