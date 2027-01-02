@@ -49,6 +49,26 @@ describe('brand and translations', () => {
     }
   });
 
+  it('explains the game for players and institutions in every language', async () => {
+    for (const { locale } of languages) {
+      await changeLanguage(locale);
+      for (const key of [
+        'link',
+        'heading',
+        'forEducators',
+        'what',
+        'who',
+        'noData',
+        'howToRun',
+        'realHelp',
+        'realHelpCta',
+        'close',
+      ]) {
+        expect(getNamespaceText('about', key), `${locale} about:${key}`).toMatch(/\S/);
+      }
+    }
+  });
+
   it('has the same texts and blanks to fill in every language', () => {
     const texts = (locale: string, name: string) => {
       const found: Record<string, string[]> = {};

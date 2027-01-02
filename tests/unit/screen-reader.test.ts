@@ -17,6 +17,7 @@ import type { MissionSession } from '../../app/src/contracts/game';
 import MessageCard from '../../app/src/screens/mission/MessageCard';
 import Decision from '../../app/src/screens/mission/Decision';
 import Help from '../../app/src/screens/Help';
+import About from '../../app/src/screens/About';
 import missionJson from '../../content/missions/spot-the-scam/en-AU.json';
 import helpJson from '../../content/help/AU.json';
 
@@ -113,7 +114,7 @@ describe('what a screen reader announces', () => {
   });
 
   test('the help screen reads its heading, every contact, and a plain Close button', async () => {
-    const container = await render(createElement(Help, { contacts, onClose: noop }));
+    const container = await render(createElement(Help, { contacts, onClose: noop, onAbout: noop }));
     const spoken = await spokenText(container);
 
     expect(spoken).toContain(getNamespaceText('help', 'heading'));
@@ -121,6 +122,17 @@ describe('what a screen reader announces', () => {
     for (const contact of contacts) {
       expect(spoken).toContain(contact.name);
     }
+    // The ✕ glyph on the Close button is decorative and must not be spoken.
+    expect(spoken).not.toContain('✕');
+  });
+
+  test('the about screen reads its heading, the real-help action, and a plain Close button', async () => {
+    const container = await render(createElement(About, { onClose: noop, onRealHelp: noop }));
+    const spoken = await spokenText(container);
+
+    expect(spoken).toContain(getNamespaceText('about', 'heading'));
+    expect(spoken).toContain(getNamespaceText('about', 'realHelpCta'));
+    expect(spoken).toContain(getNamespaceText('about', 'close'));
     // The ✕ glyph on the Close button is decorative and must not be spoken.
     expect(spoken).not.toContain('✕');
   });

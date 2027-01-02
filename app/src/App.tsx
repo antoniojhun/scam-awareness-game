@@ -16,6 +16,7 @@ import type { Profile } from './contracts/progress';
 import { missionEngine } from './engine/mission';
 import { changeLanguage, useText } from './i18n';
 import { localDate, newProfile } from './player';
+import About from './screens/About';
 import Help from './screens/Help';
 import HelpButton from './screens/HelpButton';
 import Welcome from './screens/Welcome';
@@ -38,6 +39,7 @@ export default function App({ store, initial }: AppProps) {
   const [dismissed, setDismissed] = useState<readonly string[]>([]);
   const [view, setView] = useState<View>({ name: 'welcome' });
   const [helpOpen, setHelpOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
 
   const profile = record.profiles.find((item) => item.id === record.activeProfileId) ?? null;
   // Until the first play there is no profile to keep the choice in.
@@ -84,7 +86,26 @@ export default function App({ store, initial }: AppProps) {
 
   let screen;
   if (helpOpen) {
-    screen = <Help contacts={getHelpContacts(locale)} onClose={() => setHelpOpen(false)} />;
+    screen = (
+      <Help
+        contacts={getHelpContacts(locale)}
+        onClose={() => setHelpOpen(false)}
+        onAbout={() => {
+          setHelpOpen(false);
+          setAboutOpen(true);
+        }}
+      />
+    );
+  } else if (aboutOpen) {
+    screen = (
+      <About
+        onClose={() => setAboutOpen(false)}
+        onRealHelp={() => {
+          setAboutOpen(false);
+          setHelpOpen(true);
+        }}
+      />
+    );
   } else if (view.name === 'avatar' && profile) {
     screen = (
       <AvatarScreen profile={profile} rewards={rewards} onChange={saveProfile} onDone={showWelcome} />
@@ -123,6 +144,7 @@ export default function App({ store, initial }: AppProps) {
         onLanguage={chooseLanguage}
         canResume={partWay !== undefined}
         onPlay={() => play(partWay ?? unfinished ?? missionOrder[0])}
+        onAbout={() => setAboutOpen(true)}
       />
     );
   }
@@ -131,7 +153,7 @@ export default function App({ store, initial }: AppProps) {
 
   return (
     <>
-      {!helpOpen && (
+      {!helpOpen && !aboutOpen && (
         <header className="app-bar">
           {view.name === 'welcome' && profile && (
             <button type="button" onClick={() => setView({ name: 'avatar' })}>

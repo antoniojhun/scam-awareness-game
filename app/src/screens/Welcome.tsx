@@ -10,6 +10,7 @@ interface WelcomeProps {
   readonly onLanguage: (locale: Locale) => void;
   readonly canResume: boolean;
   readonly onPlay: () => void;
+  readonly onAbout: () => void;
 }
 
 export default function Welcome({
@@ -19,8 +20,10 @@ export default function Welcome({
   onLanguage,
   canResume,
   onPlay,
+  onAbout,
 }: WelcomeProps) {
   const t = useNamespaceText('welcome');
+  const tAbout = useNamespaceText('about');
   return (
     <main className="screen welcome">
       <StepHeading>{productName}</StepHeading>
@@ -65,6 +68,9 @@ export default function Welcome({
           </button>
         ))}
       </div>
+      <button type="button" className="about-link" onClick={onAbout}>
+        {tAbout('link')}
+      </button>
     </main>
   );
 }

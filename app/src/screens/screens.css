@@ -650,6 +650,16 @@
   line-height: 1.6rem;
 }
 
+/* Unobtrusive "For educators" entry to the About screen, shown on Welcome and Help. */
+.screen button.about-link {
+  margin-top: var(--space-2);
+  border: none;
+  background: none;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  font-size: 0.9em;
+}
+
 .screen h2 {
   font-size: min(1.5em, max(1.1rem, 8vw));
 }

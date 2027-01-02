@@ -18,11 +18,13 @@ function readableDate(iso: string): string {
 interface HelpProps {
   readonly contacts: readonly HelpContact[];
   readonly onClose: () => void;
+  readonly onAbout: () => void;
 }
 
 /** Real help. Plain on purpose, so nobody takes it for part of the game. */
-export default function Help({ contacts, onClose }: HelpProps) {
+export default function Help({ contacts, onClose, onAbout }: HelpProps) {
   const t = useNamespaceText('help');
+  const tAbout = useNamespaceText('about');
   const close = (
     <button type="button" onClick={onClose}>
       <span aria-hidden="true">✕ </span>
@@ -69,6 +71,9 @@ export default function Help({ contacts, onClose }: HelpProps) {
           ))}
         </ul>
       )}
+      <button type="button" className="about-link" onClick={onAbout}>
+        {tAbout('link')}
+      </button>
       {close}
     </main>
   );
