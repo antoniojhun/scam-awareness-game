@@ -55,7 +55,6 @@ describe('brand and translations', () => {
       for (const key of [
         'link',
         'heading',
-        'forEducators',
         'what',
         'who',
         'noData',
