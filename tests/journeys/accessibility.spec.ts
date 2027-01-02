@@ -1,24 +1,28 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { button, goOn, inspectAll, playTo, right, start, tabTo, visitorNumber, visitors } from './play';
+import { button, findVisitor, goOn, inspectAll, playTo, right, seedRound, start, tabTo, visitorNumber, visitors } from './play';
 
 async function scan(page: Page) {
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.map((item) => `${item.id}: ${item.nodes[0]?.html}`)).toEqual([]);
 }
 
+/** A visitor with ways to check, after at least one other. */
+const checked = findVisitor((visitor) => Boolean(visitor.checks), 2);
+
 /** Runs `look` on each kind of screen. */
 async function everyScreen(page: Page, look: () => Promise<void>) {
+  const { list, number } = checked;
   await look();
   await button(page, 'Play').click();
-  await playTo(page, 3);
+  await playTo(page, number - 1, 1, list);
   await inspectAll(page);
   await look();
   await button(page, /Dodge it/).click();
   await look();
   await goOn(page);
   await button(page, /Check first/).click();
-  for (const check of visitors[3]!.checks ?? []) await button(page, check.label).click();
+  for (const check of checked.visitor.checks ?? []) await button(page, check.label).click();
   await look();
   await button(page, /Back to my choice/).click();
   await button(page, /Trust it/).click();
@@ -27,7 +31,7 @@ async function everyScreen(page: Page, look: () => Promise<void>) {
   await look();
   await button(page, 'Close help').first().click();
   await goOn(page);
-  await playTo(page, undefined, 5);
+  await playTo(page, undefined, number + 1, list);
   await look();
   await button(page, 'See my character').click();
   await button(page, 'Show my progress').click();
@@ -42,12 +46,14 @@ async function everyScreen(page: Page, look: () => Promise<void>) {
 test('axe finds no problems on any screen', async ({ page }) => {
   // Colours are measured part-way through a fade otherwise.
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await seedRound(page, checked.round);
   await page.goto('/');
   await everyScreen(page, () => scan(page));
 });
 
 test('every screen fits 320px at 200% text, with targets of at least 44px', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
+  await seedRound(page, checked.round);
   await page.goto('/');
   await page.addStyleTag({ content: ':root { font-size: 225% !important; }' });
   await everyScreen(page, async () => {

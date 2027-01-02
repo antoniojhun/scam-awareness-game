@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { button, goOn, inspectAll, playTo, right, start, visitorNumber, visitors } from './play';
+import { button, findVisitor, goOn, inspectAll, playTo, right, seedRound, start, visitorNumber, visitors } from './play';
 
 const KEY = 'security-awareness-progress';
 
@@ -84,12 +84,15 @@ test('help opens from every screen and returns to the same place', async ({ page
     await expect(page.locator('a[href^="tel:"]').first()).toBeVisible();
     await button(page, 'Close help').first().click();
   };
+  // A visitor with ways to check, whichever round has one.
+  const { round, list, number } = findVisitor((visitor) => Boolean(visitor.checks));
+  await seedRound(page, round);
   await page.goto('/');
   await help();
   await button(page, 'Play').click();
-  await playTo(page, 4);
+  await playTo(page, number, 1, list);
   await help();
-  await visitorNumber(page, 4);
+  await visitorNumber(page, number);
   await button(page, /Check first/).click();
   await help();
   await expect(page.locator('.checking')).toBeVisible();
@@ -98,7 +101,7 @@ test('help opens from every screen and returns to the same place', async ({ page
   await help();
   await expect(page.locator('.feedback')).toBeVisible();
   await goOn(page);
-  await playTo(page, undefined, 5);
+  await playTo(page, undefined, number + 1, list);
   await help();
   await button(page, 'See my character').click();
   await help();

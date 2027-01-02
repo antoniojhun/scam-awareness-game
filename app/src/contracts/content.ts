@@ -50,6 +50,8 @@ export const costumeSchema = z.enum([
   'banker',
   'support-agent',
   'parking-officer',
+  'tradie',
+  'recruiter',
 ]);
 
 /** Who is under the costume. Show it only after the player's final choice. */

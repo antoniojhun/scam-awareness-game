@@ -16,7 +16,7 @@ const freeze = <T>(value: T): T => {
 };
 const initial = () => missionEngine.start(mission, null);
 const act = (session: MissionSession, action: Parameters<typeof missionEngine.act>[2]) => missionEngine.act(freeze(mission), freeze(session), freeze(action));
-const profile: Profile = { id: '3f0e7f0c-6a53-4d0c-9a53-0e6b0f3a2b11', nicknameId: 'quick-wombat', locale: 'en-AU', path: 'standard', avatar: { wornRewardIds: [] }, createdOn: '2026-12-24', missions: [], rewards: [], spotOns: 0 };
+const profile: Profile = { id: '3f0e7f0c-6a53-4d0c-9a53-0e6b0f3a2b11', nicknameId: 'quick-wombat', locale: 'en-AU', path: 'standard', avatar: { wornRewardIds: [] }, createdOn: '2026-12-24', missions: [], rewards: [], spotOns: 0, sound: true };
 freeze(mission);
 freeze(profile);
 const recordProgress = (p: Profile, m: Mission, s: MissionSession, today: string) => missionEngine.recordProgress(freeze(p), freeze(m), freeze(s), today);
@@ -24,9 +24,9 @@ const recordProgress = (p: Profile, m: Mission, s: MissionSession, today: string
 describe('mission engine actions', () => {
   it('starts fresh, resumes a matching saved step, and resets on a version change', () => {
     expect(initial()).toMatchObject({ stepId: 'one', phase: 'deciding' });
-    expect(missionEngine.start(mission, freeze({ missionId: mission.id, missionVersion: 1, state: 'started', resumeStepId: 'story', resumeSpotOns: 0, completedOn: null })).stepId).toBe('story');
-    expect(missionEngine.start(mission, freeze({ missionId: mission.id, missionVersion: 2, state: 'started', resumeStepId: 'story', resumeSpotOns: 0, completedOn: null })).stepId).toBe('one');
-    expect(missionEngine.start(mission, freeze({ missionId: mission.id, missionVersion: 1, state: 'started', resumeStepId: 'missing', resumeSpotOns: 0, completedOn: null })).stepId).toBe('one');
+    expect(missionEngine.start(mission, freeze({ missionId: mission.id, missionVersion: 1, state: 'started', resumeStepId: 'story', resumeSpotOns: 0, round: 0, completedOn: null })).stepId).toBe('story');
+    expect(missionEngine.start(mission, freeze({ missionId: mission.id, missionVersion: 2, state: 'started', resumeStepId: 'story', resumeSpotOns: 0, round: 0, completedOn: null })).stepId).toBe('one');
+    expect(missionEngine.start(mission, freeze({ missionId: mission.id, missionVersion: 1, state: 'started', resumeStepId: 'missing', resumeSpotOns: 0, round: 0, completedOn: null })).stepId).toBe('one');
   });
 
   it('covers every action row and returns the same object when an action cannot apply', () => {
@@ -177,6 +177,36 @@ describe('spot-ons', () => {
   });
 });
 
+describe('rounds', () => {
+  const summary = { ...missionEngine.start(mission, null), stepId: 'end', phase: 'summary' } as MissionSession;
+
+  it('starts at round 0, keeps it during play, and moves on once at the summary', () => {
+    const started = recordProgress(profile, mission, initial(), '2026-12-24');
+    expect(started.missions[0]?.round).toBe(0);
+    const midPlay = recordProgress(started, mission, { ...initial(), stepId: 'two' }, '2026-12-24');
+    expect(midPlay.missions[0]?.round).toBe(0);
+    const done = recordProgress(midPlay, mission, summary, '2026-12-24');
+    expect(done.missions[0]?.round).toBe(1);
+    expect(recordProgress(done, mission, summary, '2026-12-25')).toBe(done);
+    expect(recordProgress(done, mission, act(summary, { type: 'continue' }), '2026-12-25')).toBe(done);
+  });
+
+  it('keeps the next round through a replay and moves on again at its summary', () => {
+    const first = recordProgress(recordProgress(profile, mission, initial(), '2026-12-24'), mission, summary, '2026-12-24');
+    const replaying = recordProgress(first, mission, initial(), '2026-12-25');
+    expect(replaying.missions[0]).toMatchObject({ state: 'completed', round: 1 });
+    expect(recordProgress(replaying, mission, summary, '2026-12-25').missions[0]?.round).toBe(2);
+    const newer = { ...mission, version: 2 } as Mission;
+    expect(recordProgress(replaying, newer, missionEngine.start(newer, null), '2026-12-26').missions[0]?.round).toBe(1);
+  });
+
+  it('never restores more right answers than there are visitors before the resumed step', () => {
+    // A save from before rounds can hold a count from a much longer play-through.
+    const saved = { missionId: mission.id, missionVersion: 1, state: 'started', resumeStepId: 'two', resumeSpotOns: 9, round: 0, completedOn: null } as const;
+    expect(missionEngine.start(mission, saved).spotOns).toBe(1);
+  });
+});
+
 describe('after the summary', () => {
   const saved = (p: Profile) => p.missions[0]!;
   const summary = { ...missionEngine.start(mission, null), stepId: 'end', phase: 'summary' } as MissionSession;
@@ -192,7 +222,11 @@ describe('after the summary', () => {
     const completed = recordProgress(profile, mission, summary, '2026-12-24');
     const replaying = recordProgress(completed, mission, { ...initial(), stepId: 'two' }, '2026-12-25');
     expect(saved(replaying)).toMatchObject({ state: 'completed', resumeStepId: 'two' });
-    expect(recordProgress(replaying, mission, summary, '2026-12-26')).toEqual(completed);
+    // Only the round moves on.
+    expect(recordProgress(replaying, mission, summary, '2026-12-26')).toEqual({
+      ...completed,
+      missions: [{ ...saved(completed), round: 1 }],
+    });
   });
 
   it('ignores a session from another mission or version', () => {

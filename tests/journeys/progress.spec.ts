@@ -24,13 +24,14 @@ test('the result shows this play-through\'s score, and "show my progress" reveal
 
 test('the spot-on count survives stopping, reloading, and resuming', async ({ page }) => {
   await start(page);
-  await playTo(page, 5); // answer the first four correctly, stopping with visitor 5 at the door
+  const half = Math.ceil(visitors.length / 2) + 1;
+  await playTo(page, half); // answer about half correctly, stopping with the next one at the door
   await button(page, 'Stop for now').click();
   await page.reload(); // the saved running count must survive a reload (through the real store)
   await button(page, 'Keep playing').click();
-  await playTo(page, undefined, 5); // finish the rest correctly → all eight correct across the break
+  await playTo(page, undefined, half); // finish the rest correctly → all correct across the break
 
-  // Without the saved running count this would read "4 of 8"; the whole play-through must count.
+  // Without the saved running count only the second half would show; the whole play-through must count.
   await expect(
     page.getByText(`You got ${visitors.length} of ${visitors.length} right this time.`),
   ).toBeVisible();
@@ -50,7 +51,7 @@ test('a zero-score run is met with encouragement, not a bare "0 of N"', async ({
   }
   await expect(page.locator('.result')).toBeVisible();
 
-  // The score line stays, but at zero it encourages rather than reading "0 of 8".
+  // The score line stays, but at zero it encourages rather than reading "0 of N".
   await expect(page.locator('.result .score')).toHaveText('Everyone starts somewhere — have another go!');
   await expect(page.getByText(/You got .* right this time/)).toHaveCount(0);
 

@@ -26,6 +26,8 @@ Devices (Playwright projects): `phone`, `phone-safari`, `tablet`, `desktop`.
 - `tests/journeys/` — Playwright plays the real app in a browser.
   `play.ts` holds the shared helpers (`start`, `playTo`, `right`, …) and loads
   the English mission from `content/missions/spot-the-scam/en-AU.json`.
+  `visitors` is the first round; for a particular visitor use `findVisitor` and
+  `seedRound`, so a journey does not break when content is added.
 
 ## Replaying with different inputs
 

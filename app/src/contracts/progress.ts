@@ -31,6 +31,8 @@ export const missionProgressSchema = z
     resumeStepId: idSchema.nullable(),
     /** The running correct-call count of a play-through in progress, so a break does not lose it. A total, never individual answers; 0 and cleared once banked at the summary. */
     resumeSpotOns: z.int().nonnegative().default(0),
+    /** Which round of visitors is being played, or comes next. A number, never what was seen. */
+    round: z.int().nonnegative().default(0),
     completedOn: z.iso.date().nullable(),
   })
   .superRefine((progress, ctx) => {
@@ -61,6 +63,8 @@ export const profileSchema = z
     rewards: z.array(earnedRewardSchema),
     /** A device-only tally of correct message calls. Defaults so saves from before it loads unchanged. */
     spotOns: z.int().nonnegative().default(0),
+    /** Whether the game makes its short sounds. Defaults on, so older saves load unchanged. */
+    sound: z.boolean().default(true),
   })
   .superRefine((profile, ctx) => {
     const earned = profile.rewards.map((reward) => reward.rewardId);

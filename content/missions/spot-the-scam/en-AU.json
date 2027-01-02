@@ -1,6 +1,6 @@
 {
   "id": "spot-the-scam",
-  "version": 2,
+  "version": 3,
   "topic": "text",
   "locale": "en-AU",
   "title": "Spot the scam",
@@ -688,9 +688,318 @@
       }
     },
     {
+      "type": "message",
+      "id": "job-offer",
+      "message": {
+        "id": "easy-job-offer",
+        "channel": "social",
+        "truth": "scam",
+        "costume": "recruiter",
+        "trickster": "magpie",
+        "sender": "Mia, Bandicoot Lane Recruiting",
+        "sentAt": "Today 11:05 am",
+        "body": "Hi! I'm Mia from Bandicoot Lane Recruiting. We have an easy job you can do from home. Earn $350 a day for 1 hour of rating products\n\nNo interview or experience needed. Just add $100 to your work account to unlock your first tasks. You'll get it back with your pay\n\nWe only have 3 spots left, so reply now",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who sent it",
+            "note": "You never applied for a job with them. Anyone can use a recruiter's name and a friendly photo."
+          },
+          {
+            "kind": "request",
+            "label": "What it asks for",
+            "quote": "add $100 to your work account",
+            "note": "You would pay money before you can start the tasks."
+          },
+          {
+            "kind": "pressure",
+            "label": "The timing",
+            "quote": "only have 3 spots left",
+            "note": "It says the spots are nearly gone. You can still take time to check."
+          }
+        ],
+        "clues": [
+          "You have to pay before you get paid.",
+          "The pay is very high for very little work.",
+          "There is no interview.",
+          "The message came out of the blue."
+        ],
+        "explanation": "They want your money before you can earn any. That is the main clue.",
+        "difficulty": "easy",
+        "pauseReaction": "You take a slow breath. The visitor counts the spots again and gets a different number.",
+        "checks": [
+          {
+            "id": "ask-mia",
+            "label": "Ask Mia if the job is real",
+            "independent": false,
+            "result": "\"So real!\" says Mia, with six thumbs up. The answer comes from the same person, so it cannot settle things."
+          },
+          {
+            "id": "call-recruiter",
+            "label": "Call the recruiter on a number you find yourself",
+            "independent": true,
+            "result": "The recruiter says nobody called Mia works there, and they never ask people to pay."
+          }
+        ],
+        "reactions": {
+          "safe": "The magpie tucks a shiny coin under its wing. \"My favourite kind of job!\"",
+          "scam": "The magpie's briefcase pops open. It is full of bottle tops. \"Bother! Those are my savings.\"",
+          "check-first": "\"Check? Oh. All right. How will you do it?\""
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "invoice-genuine",
+      "message": {
+        "id": "tap-invoice",
+        "channel": "email",
+        "truth": "genuine",
+        "costume": "tradie",
+        "sender": "Crooked Gumnut Plumbing",
+        "address": "accounts@crooked-gumnut-plumbing.example",
+        "subject": "Invoice 2046",
+        "sentAt": "Yesterday 4:30 pm",
+        "body": "Hi,\n\nThanks for having us out to fix your kitchen tap. Your invoice for $180 is due in 14 days.\n\nPlease use the bank details on the paper copy we gave you. If anything looks different, call us before you pay.\n\nCrooked Gumnut Plumbing",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who sent it",
+            "note": "This is the address printed on your paper invoice. An address alone cannot settle it."
+          },
+          {
+            "kind": "request",
+            "label": "What it asks for",
+            "quote": "use the bank details on the paper copy",
+            "note": "It points you to details you already have. Nothing has changed."
+          },
+          {
+            "kind": "known-fact",
+            "label": "Your paper invoice for the tap",
+            "note": "Same job, same $180 and the same email address."
+          }
+        ],
+        "clues": [],
+        "explanation": "The job, the price and the email address all match the paper invoice you already have, and you pay using the details on that paper.",
+        "difficulty": "medium",
+        "reactions": {
+          "safe": "The plumber tips their cap. \"Cheers! Enjoy the quiet tap.\"",
+          "scam": "The plumber looks puzzled and leaves a note: \"It was only me! The tap is still fixed.\"",
+          "check-first": "\"Of course. Take your time, I'll wait.\""
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "remote-access",
+      "message": {
+        "id": "screen-sharing-call",
+        "channel": "call",
+        "truth": "scam",
+        "costume": "support-agent",
+        "trickster": "fox",
+        "sender": "(02) 5550 4821",
+        "sentAt": "Today 10:20 am",
+        "body": "Hello, this is Daniel from Kettlesong Internet. Your computer has a virus and hackers are using your connection\n\nI can fix it now. Please download a screen-sharing app and read me the code it shows\n\nDon't hang up, or we'll have to cut off your internet today",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who is calling",
+            "note": "You don't know this number. Callers can also make a real company's number show up, so the number cannot settle it."
+          },
+          {
+            "kind": "request",
+            "label": "What they ask for",
+            "quote": "download a screen-sharing app",
+            "note": "This would let the caller see and control your computer, including your bank account if you log in."
+          },
+          {
+            "kind": "pressure",
+            "label": "The timing",
+            "quote": "Don't hang up",
+            "note": "They want to keep you on the phone so you can't check. You can always hang up."
+          }
+        ],
+        "clues": [
+          "You did not ask for help. They called you.",
+          "They want to get into your computer.",
+          "They scare you, then hurry you.",
+          "They don't want you to hang up."
+        ],
+        "explanation": "An unexpected caller who wants to get into your computer is the main clue. Hang up, then call the company on a number you find yourself.",
+        "difficulty": "medium",
+        "pauseReaction": "You take a slow breath. The caller runs out of things to say and starts humming hold music.",
+        "checks": [
+          {
+            "id": "ask-the-caller",
+            "label": "Ask the caller to prove it",
+            "independent": false,
+            "result": "He reads out a long staff number. Anyone can make up a number, so this cannot settle it."
+          },
+          {
+            "id": "call-bill-number",
+            "label": "Hang up and call the number on your internet bill",
+            "independent": true,
+            "result": "Kettlesong has no record of a call to you, and no problem with your internet."
+          },
+          {
+            "id": "ask-someone",
+            "label": "Hang up and ask someone you trust",
+            "independent": true,
+            "result": "They say: \"Good call! You never asked anyone to fix your computer.\""
+          }
+        ],
+        "reactions": {
+          "safe": "The fox spins around in your desk chair. \"Ooh, comfy! Gotcha.\"",
+          "scam": "The fox's headset is two biscuits on a string. \"Bother! I was about to eat those.\"",
+          "check-first": "\"Check? Oh. All right. How will you do it?\""
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "invoice-changed",
+      "message": {
+        "id": "hot-water-invoice",
+        "channel": "email",
+        "truth": "scam",
+        "costume": "tradie",
+        "trickster": "raccoon",
+        "sender": "Crooked Gumnut Plumbing",
+        "address": "accounts@crooked-gumnut-plumbing-pay.example",
+        "subject": "Invoice 2047: new bank details",
+        "sentAt": "Today 2:15 pm",
+        "body": "Hi,\n\nThanks for having us out to fix your hot water. Your invoice for $640 is due on Friday.\n\nWe have changed banks, so please pay into our new account. The details are on the attached invoice.\n\nPlease don't use the old details, as that account is now closed.\n\nCrooked Gumnut Plumbing",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who sent it",
+            "note": "The address ends in crooked-gumnut-plumbing-pay.example. Sometimes scammers get into a real email account, so even a perfect address cannot settle it."
+          },
+          {
+            "kind": "request",
+            "label": "What it asks for",
+            "quote": "please pay into our new account",
+            "note": "The job and the price are right. Only the bank details are new."
+          },
+          {
+            "kind": "known-fact",
+            "label": "Your paper invoice for the hot water",
+            "note": "It is for the same $640, but it shows different bank details and an email address without \"-pay\". It also has a phone number."
+          }
+        ],
+        "clues": [
+          "The bank details changed after the job.",
+          "The news came only by email.",
+          "The address is slightly different from the one on your paper invoice."
+        ],
+        "explanation": "The bank details suddenly changed. Always call to check new bank details before you pay, on a number you already have.",
+        "difficulty": "hard",
+        "checks": [
+          {
+            "id": "reply-to-email",
+            "label": "Reply to the email",
+            "independent": false,
+            "result": "\"Yes, all correct!\" comes straight back. The reply goes to whoever sent the email, so it cannot settle things."
+          },
+          {
+            "id": "call-paper-number",
+            "label": "Call the number on your paper invoice",
+            "independent": true,
+            "result": "The plumber says: \"We haven't changed banks. Please don't pay that one!\""
+          }
+        ],
+        "reactions": {
+          "safe": "The raccoon waves a very small spanner. \"Gotcha! I can't even fix a tap.\"",
+          "scam": "The raccoon's toolbox is full of sandwiches. \"Bother! Want one?\"",
+          "check-first": "\"Check? Oh. All right. How will you do it?\""
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "technician-booking",
+      "message": {
+        "id": "internet-technician",
+        "channel": "text",
+        "truth": "genuine",
+        "costume": "support-agent",
+        "sender": "Kettlesong",
+        "sentAt": "Today 9:10 am",
+        "body": "Kettlesong Internet: your technician visit is booked for Thursday, 8 am to 12 pm. To change the time, log in to your account the way you usually do.",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who sent it",
+            "note": "The top of the message says Kettlesong. A name alone cannot settle it."
+          },
+          {
+            "kind": "request",
+            "label": "What it asks for",
+            "quote": "log in to your account the way you usually do",
+            "note": "There is no link to tap, and it doesn't ask for money or a code."
+          },
+          {
+            "kind": "known-fact",
+            "label": "Your calendar",
+            "note": "You booked this visit yourself last week: Thursday morning."
+          }
+        ],
+        "clues": [],
+        "explanation": "It matches the visit you booked, and it sends you to your own account instead of a link.",
+        "difficulty": "medium",
+        "reactions": {
+          "safe": "The visitor ticks a clipboard. \"Lovely. See you Thursday.\"",
+          "scam": "The visitor looks puzzled and leaves a note: \"But you booked me!\"",
+          "check-first": "\"Of course. Take your time, I'll wait.\""
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "job-interview",
+      "message": {
+        "id": "bakery-interview",
+        "channel": "email",
+        "truth": "genuine",
+        "costume": "recruiter",
+        "sender": "Snoozy Emu Bakery",
+        "address": "jobs@snoozy-emu-bakery.example",
+        "subject": "Your interview on Wednesday",
+        "sentAt": "Today 1:40 pm",
+        "body": "Hello,\n\nThank you for applying for our weekend counter job. We would like to meet you at the bakery on Wednesday at 3 pm.\n\nWe will go through the pay and hours with you on the day. Please reply to tell us if you can come.\n\nSnoozy Emu Bakery",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "Who sent it",
+            "note": "This is the address from the job ad in the bakery window. An address alone cannot settle it."
+          },
+          {
+            "kind": "request",
+            "label": "What it asks for",
+            "quote": "reply to tell us if you can come",
+            "note": "It only asks if you can come. It doesn't ask for money or your bank details."
+          },
+          {
+            "kind": "known-fact",
+            "label": "Your job application",
+            "note": "You handed in your form at the bakery counter on Saturday, for the same weekend job."
+          }
+        ],
+        "clues": [],
+        "explanation": "You applied for this job yourself, there is a real interview, and nobody asks you to pay.",
+        "difficulty": "hard",
+        "reactions": {
+          "safe": "The baker hands you a warm bun. \"See you Wednesday!\"",
+          "scam": "The baker looks puzzled and leaves a note, and a bun: \"We really did like your form.\"",
+          "check-first": "\"Of course. Take your time, I'll wait.\""
+        }
+      }
+    },
+    {
       "type": "summary",
       "id": "summary",
-      "title": "You met all the visitors",
+      "title": "That's everyone for now",
       "takeaway": "Stop. Look. Check another way."
     }
   ],
@@ -784,6 +1093,21 @@
     {
       "title": "Scamwatch: Fake crypto trading platforms",
       "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-fake-crypto-trading-platforms",
+      "readOn": "2027-01-02"
+    },
+    {
+      "title": "Scamwatch: Hang up on remote access scammers",
+      "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-hang-up-on-remote-access-scammers",
+      "readOn": "2027-01-02"
+    },
+    {
+      "title": "Scamwatch: Jobs and employment scams",
+      "url": "https://www.scamwatch.gov.au/types-of-scams/jobs-and-employment-scams",
+      "readOn": "2027-01-02"
+    },
+    {
+      "title": "Scamwatch: Business email compromise scams",
+      "url": "https://www.scamwatch.gov.au/types-of-scams/business-email-compromise-scams",
       "readOn": "2027-01-02"
     }
   ],

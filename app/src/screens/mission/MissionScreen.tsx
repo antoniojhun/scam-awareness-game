@@ -18,6 +18,8 @@ interface MissionScreenProps {
   readonly onAction: (action: MissionAction) => void;
   readonly onLeave: () => void;
   readonly onHelp: () => void;
+  readonly sound: boolean;
+  readonly onSound: () => void;
   /** Used by the result view. Leaves the mission when not given. */
   readonly onSeeAvatar?: () => void;
   readonly onPlayNext?: (() => void) | undefined;
@@ -70,6 +72,10 @@ export default function MissionScreen(props: MissionScreenProps) {
         <button type="button" className="quiet" onClick={onLeave}>
           <span aria-hidden="true">← </span>
           {t('leave')}
+        </button>
+        <button type="button" className="sound-toggle" aria-pressed={props.sound} onClick={props.onSound}>
+          <span aria-hidden="true">{props.sound ? '🔊 ' : '🔇 '}</span>
+          {t('sound')}
         </button>
       </div>
       {view}

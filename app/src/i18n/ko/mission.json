@@ -1,5 +1,6 @@
 {
   "leave": "그만하기",
+  "sound": "소리",
   "progress": "손님 {total}명 중 {n}번째",
   "knock": "똑똑똑!",
   "gone": "이 부분은 지금 보여 드릴 수 없어요.",
@@ -70,7 +71,9 @@
     "librarian": "사서",
     "banker": "은행 직원",
     "support-agent": "고객센터 직원",
-    "parking-officer": "주차 단속원"
+    "parking-officer": "주차 단속원",
+    "tradie": "수리 기사",
+    "recruiter": "채용 담당자"
   },
   "animal": {
     "fox": "여우",

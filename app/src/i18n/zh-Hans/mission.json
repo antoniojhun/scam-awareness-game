@@ -1,5 +1,6 @@
 {
   "leave": "先不玩了",
+  "sound": "声音",
   "progress": "第 {n} 位访客，共 {total} 位",
   "knock": "咚咚咚！",
   "gone": "游戏的这一部分无法显示。",
@@ -70,7 +71,9 @@
     "librarian": "图书管理员",
     "banker": "银行职员",
     "support-agent": "客服人员",
-    "parking-officer": "停车管理员"
+    "parking-officer": "停车管理员",
+    "tradie": "维修师傅",
+    "recruiter": "招聘人员"
   },
   "animal": {
     "fox": "狐狸",

@@ -1,6 +1,6 @@
 {
   "id": "spot-the-scam",
-  "version": 2,
+  "version": 3,
   "topic": "text",
   "locale": "zh-Hans",
   "title": "识破诈骗短信",
@@ -684,9 +684,318 @@
       }
     },
     {
+      "type": "message",
+      "id": "job-offer",
+      "message": {
+        "id": "easy-job-offer",
+        "channel": "social",
+        "truth": "scam",
+        "costume": "recruiter",
+        "trickster": "magpie",
+        "sender": "松果路招聘 小米老师",
+        "sentAt": "今天 11:05",
+        "body": "您好！我是松果路招聘的小米老师。现在招在家兼职，每天给商品打分1小时，日结 $350\n\n不用面试，不需要经验。先往工作账户充值 $100，就能解锁第一批任务，本金和工资一起返还\n\n只剩3个名额，请尽快回复",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "谁发来的",
+            "note": "你没有应聘过这家公司。招聘人员的名字和亲切的头像，谁都可以用。"
+          },
+          {
+            "kind": "request",
+            "label": "它要你做什么",
+            "quote": "先往工作账户充值 $100",
+            "note": "还没开始做任务，就要你先拿出自己的钱。"
+          },
+          {
+            "kind": "pressure",
+            "label": "时间压力",
+            "quote": "只剩3个名额",
+            "note": "它说名额快没了。你还是可以慢慢查证。"
+          }
+        ],
+        "clues": [
+          "还没赚到钱，就要先付钱。",
+          "活儿很少，钱却给得特别多。",
+          "没有面试。",
+          "这条消息来得莫名其妙。"
+        ],
+        "explanation": "还没让你赚到钱，就先要你的钱，这就是最明显的线索。",
+        "difficulty": "easy",
+        "pauseReaction": "你慢慢吸了一口气。访客又数了一遍名额，结果和刚才不一样。",
+        "checks": [
+          {
+            "id": "ask-mia",
+            "label": "问小米老师这份工作是不是真的",
+            "independent": false,
+            "result": "“当然是真的！”小米老师发来六个大拇指。回答你的还是同一个人，所以没法用来查证。"
+          },
+          {
+            "id": "call-recruiter",
+            "label": "用自己找到的号码打给招聘公司",
+            "independent": true,
+            "result": "招聘公司说没有这位小米老师，他们也从不让应聘的人交钱。"
+          }
+        ],
+        "reactions": {
+          "safe": "喜鹊把一枚亮闪闪的硬币塞到翅膀下面。“我最喜欢这种工作啦！”",
+          "scam": "喜鹊的公文包弹开了，里面全是瓶盖。“真是的！那可是我的全部家当。”",
+          "check-first": "“查一查？哦，好吧。你打算怎么查？”"
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "invoice-genuine",
+      "message": {
+        "id": "tap-invoice",
+        "channel": "email",
+        "truth": "genuine",
+        "costume": "tradie",
+        "sender": "小橡果水电维修",
+        "address": "accounts@xiaoxiangguo-repair.example",
+        "subject": "账单 2046",
+        "sentAt": "昨天 16:30",
+        "body": "您好：\n\n感谢您找我们维修厨房水龙头。本次费用为 $180，请在14天内付款。\n\n请按我们留给您的纸质账单上的账户付款。如果发现有不一样的地方，请先打电话给我们，再付款。\n\n小橡果水电维修",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "谁发来的",
+            "note": "这和纸质账单上印的邮箱地址一样。光看地址不能确定。"
+          },
+          {
+            "kind": "request",
+            "label": "它要你做什么",
+            "quote": "按我们留给您的纸质账单上的账户付款",
+            "note": "它让你用手上已有的账户信息，什么都没有变。"
+          },
+          {
+            "kind": "known-fact",
+            "label": "修水龙头的纸质账单",
+            "note": "同一次维修，同样是 $180，邮箱地址也一样。"
+          }
+        ],
+        "clues": [],
+        "explanation": "维修内容、金额和邮箱地址都和你手上的纸质账单一样，付款也是按那张纸上的账户。",
+        "difficulty": "medium",
+        "reactions": {
+          "safe": "维修师傅抬了抬帽子。“谢谢！水龙头再也不会滴答响了。”",
+          "scam": "维修师傅一脸疑惑，留下一张纸条：“真的是我呀！水龙头还是修好了的。”",
+          "check-first": "“当然可以。慢慢查，我在这儿等。”"
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "remote-access",
+      "message": {
+        "id": "screen-sharing-call",
+        "channel": "call",
+        "truth": "scam",
+        "costume": "support-agent",
+        "trickster": "fox",
+        "sender": "158****4821",
+        "sentAt": "今天 10:20",
+        "body": "您好，我是青柚宽带技术部的小陈。您的电脑中病毒了，黑客正在用您的网络\n\n我现在就帮您处理。请您下载一个屏幕共享软件，把上面显示的号码念给我\n\n千万别挂电话，不然今天就要给您断网了",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "谁打来的",
+            "note": "你不认识这个号码。来电号码也能伪装成真公司的，所以光看号码不能确定。部分号码我们遮住了。"
+          },
+          {
+            "kind": "request",
+            "label": "它要你做什么",
+            "quote": "下载一个屏幕共享软件",
+            "note": "装了这个软件，对方就能看到并操作你的电脑。你一登录，连银行账户也会被看到。"
+          },
+          {
+            "kind": "pressure",
+            "label": "时间压力",
+            "quote": "千万别挂电话",
+            "note": "对方不让你挂电话，是怕你去查证。你随时都可以挂断。"
+          }
+        ],
+        "clues": [
+          "你没有找人帮忙，是对方先打来的。",
+          "对方想进入你的电脑。",
+          "先吓唬你，再催你快点。",
+          "不让你挂电话。"
+        ],
+        "explanation": "突然打来电话，还想进入你的电脑，这就是最明显的线索。先挂断，再用自己找到的号码联系那家公司。",
+        "difficulty": "medium",
+        "pauseReaction": "你慢慢吸了一口气。对方没话说了，自己哼起了等待音乐。",
+        "checks": [
+          {
+            "id": "ask-the-caller",
+            "label": "让对方证明自己的身份",
+            "independent": false,
+            "result": "对方念了一长串工号。工号谁都能编，所以没法用来查证。"
+          },
+          {
+            "id": "call-bill-number",
+            "label": "挂断，再拨打宽带账单上的电话",
+            "independent": true,
+            "result": "青柚宽带说没有给你打过电话，你的网络也没有问题。"
+          },
+          {
+            "id": "ask-someone",
+            "label": "挂断，再问一个你信任的人",
+            "independent": true,
+            "result": "对方说：“挂得好！你又没找人修电脑。”"
+          }
+        ],
+        "reactions": {
+          "safe": "狐狸坐在你的椅子上转圈圈。“哇，真舒服！上当啦！”",
+          "scam": "狐狸的耳机原来是用绳子串起来的两块饼干。“真是的！我正准备吃呢。”",
+          "check-first": "“查一查？哦，好吧。你打算怎么查？”"
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "invoice-changed",
+      "message": {
+        "id": "hot-water-invoice",
+        "channel": "email",
+        "truth": "scam",
+        "costume": "tradie",
+        "trickster": "raccoon",
+        "sender": "小橡果水电维修",
+        "address": "accounts@xiaoxiangguo-repair-pay.example",
+        "subject": "账单 2047：收款账户变更",
+        "sentAt": "今天 14:15",
+        "body": "您好：\n\n感谢您找我们维修热水器。本次费用为 $640，请在周五前付款。\n\n我们换了银行，请把钱转到新账户，账号见附件中的账单。\n\n旧账户已经注销，请不要再使用。\n\n小橡果水电维修",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "谁发来的",
+            "note": "地址的结尾是 xiaoxiangguo-repair-pay.example。骗子有时会进入真正的邮箱账号，所以就算地址一模一样，也不能确定。"
+          },
+          {
+            "kind": "request",
+            "label": "它要你做什么",
+            "quote": "请把钱转到新账户",
+            "note": "维修内容和金额都对，只有收款账户是新的。"
+          },
+          {
+            "kind": "known-fact",
+            "label": "修热水器的纸质账单",
+            "note": "金额同样是 $640，但账户不一样，邮箱地址里也没有“-pay”。上面还有电话号码。"
+          }
+        ],
+        "clues": [
+          "修完以后，收款账户变了。",
+          "换账户的事只在邮件里说了。",
+          "邮箱地址和纸质账单上的有一点不一样。"
+        ],
+        "explanation": "收款账户突然变了。往新账户付款之前，一定要先用你手上已有的号码打电话问清楚。",
+        "difficulty": "hard",
+        "checks": [
+          {
+            "id": "reply-to-email",
+            "label": "回复这封邮件",
+            "independent": false,
+            "result": "对方马上回：“对，没错！”回复会发给写这封邮件的人，所以没法用来查证。"
+          },
+          {
+            "id": "call-paper-number",
+            "label": "拨打纸质账单上的电话",
+            "independent": true,
+            "result": "维修师傅说：“我们没有换银行。千万别往那个账户付钱！”"
+          }
+        ],
+        "reactions": {
+          "safe": "浣熊挥着一把小小的扳手。“上当啦！我连水龙头都不会修。”",
+          "scam": "浣熊的工具箱里装满了三明治。“真是的！要来一个吗？”",
+          "check-first": "“查一查？哦，好吧。你打算怎么查？”"
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "technician-booking",
+      "message": {
+        "id": "internet-technician",
+        "channel": "text",
+        "truth": "genuine",
+        "costume": "support-agent",
+        "sender": "106****2275",
+        "sentAt": "今天 9:10",
+        "body": "【青柚宽带】您预约的上门服务时间为周四8:00至12:00。如需改时间，请像平时一样登录青柚宽带应用办理。",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "谁发来的",
+            "note": "很多单位用106开头的号码群发短信。光看号码不能确定。部分号码我们遮住了。"
+          },
+          {
+            "kind": "request",
+            "label": "它要你做什么",
+            "quote": "像平时一样登录青柚宽带应用",
+            "note": "没有要你点的链接，也没有向你要钱或验证码。"
+          },
+          {
+            "kind": "known-fact",
+            "label": "你的日历",
+            "note": "上周你自己预约的，就是周四上午。"
+          }
+        ],
+        "clues": [],
+        "explanation": "和你自己预约的时间一样，而且它让你去用自己的应用，不是点链接。",
+        "difficulty": "medium",
+        "reactions": {
+          "safe": "访客在表格上打了个勾。“好的，周四见。”",
+          "scam": "访客一脸疑惑，留下一张纸条：“可是你预约了我呀！”",
+          "check-first": "“当然可以。慢慢查，我在这儿等。”"
+        }
+      }
+    },
+    {
+      "type": "message",
+      "id": "job-interview",
+      "message": {
+        "id": "bakery-interview",
+        "channel": "email",
+        "truth": "genuine",
+        "costume": "recruiter",
+        "sender": "瞌睡鸸鹋面包店",
+        "address": "jobs@sleepy-emu-bakery.example",
+        "subject": "周三面试通知",
+        "sentAt": "今天 13:40",
+        "body": "您好：\n\n感谢您应聘我们周末的店员工作。想请您周三下午3点来店里面试。\n\n工资和上班时间，当天会跟您详细说明。能否前来，请回复告诉我们。\n\n瞌睡鸸鹋面包店",
+        "spots": [
+          {
+            "kind": "sender",
+            "label": "谁发来的",
+            "note": "这和面包店橱窗招聘启事上的邮箱地址一样。光看地址不能确定。"
+          },
+          {
+            "kind": "request",
+            "label": "它要你做什么",
+            "quote": "能否前来，请回复告诉我们",
+            "note": "它只问你能不能来，没有向你要钱，也没有要银行账号。"
+          },
+          {
+            "kind": "known-fact",
+            "label": "你交的申请表",
+            "note": "周六你亲自到面包店柜台交了申请表，应聘的就是这份周末工作。"
+          }
+        ],
+        "clues": [],
+        "explanation": "这份工作是你自己应聘的，有真正的面试，也没有人要你付钱。",
+        "difficulty": "hard",
+        "reactions": {
+          "safe": "面包师递给你一个热乎乎的小面包。“周三见！”",
+          "scam": "面包师一脸疑惑，留下一张纸条和一个小面包：“我们真的很喜欢你的申请表。”",
+          "check-first": "“当然可以。慢慢查，我在这儿等。”"
+        }
+      }
+    },
+    {
       "type": "summary",
       "id": "summary",
-      "title": "所有访客都见过了",
+      "title": "这一轮的访客都见过了",
       "takeaway": "停一停，看一看，换个方法查证。"
     }
   ],
@@ -740,6 +1049,21 @@
     {
       "title": "Scamwatch: Fake crypto trading platforms",
       "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-fake-crypto-trading-platforms",
+      "readOn": "2027-01-02"
+    },
+    {
+      "title": "Scamwatch: Hang up on remote access scammers",
+      "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-hang-up-on-remote-access-scammers",
+      "readOn": "2027-01-02"
+    },
+    {
+      "title": "Scamwatch: Jobs and employment scams",
+      "url": "https://www.scamwatch.gov.au/types-of-scams/jobs-and-employment-scams",
+      "readOn": "2027-01-02"
+    },
+    {
+      "title": "Scamwatch: Business email compromise scams",
+      "url": "https://www.scamwatch.gov.au/types-of-scams/business-email-compromise-scams",
       "readOn": "2027-01-02"
     }
   ],

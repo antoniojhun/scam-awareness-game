@@ -38,6 +38,10 @@
   gap: var(--space-1);
 }
 
+.sound-toggle {
+  margin-left: auto;
+}
+
 .progress {
   margin: var(--space-1) 0 0;
   text-align: center;
@@ -141,6 +145,8 @@
   border-radius: 0.5rem;
   background: var(--lamp);
   font-weight: 800;
+  /* One short word: never split it when a phone uses large text. */
+  white-space: nowrap;
 }
 
 .device {
@@ -258,6 +264,52 @@
 
 .mail-text {
   margin: 0 var(--pad) 0.8rem;
+  white-space: pre-line;
+}
+
+/* A phone call: the caller up top, then what they say, written out. */
+.call-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--pad);
+  background: var(--dusk-deep);
+  color: var(--action-ink);
+  text-align: center;
+}
+
+.call-head .contact-photo {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.screen .call-head button.spot-sender {
+  color: var(--action-ink);
+}
+
+.screen .call-head button.spot-sender[aria-expanded='true'] {
+  background: var(--lamp);
+  color: var(--ink);
+}
+
+.call-head :focus-visible {
+  outline-color: var(--lamp);
+}
+
+.call-head .sent-at {
+  margin: 0;
+  color: inherit;
+}
+
+.call-words {
+  padding: var(--space-1) 0;
+}
+
+.call-words p {
+  margin: var(--space-1) var(--pad);
+  padding-left: var(--space-1);
+  border-left: 3px solid var(--line);
   white-space: pre-line;
 }
 

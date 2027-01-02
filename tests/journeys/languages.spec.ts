@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import type { Mission } from '../../app/src/contracts/content';
+import { roundOf } from '../../app/src/engine/round';
 import { goOn, playTo, start, visitors } from './play';
 
 const load = (id: string, locale: string) =>
@@ -26,7 +27,7 @@ for (const [locale, name] of [['ko', '한국어'], ['zh-Hans', '简体中文']] 
       const text = (await page.locator('main').innerText()).replace(/\S+\.example|\b(?:IDCARE|Scamwatch)\b/g, '');
       expect(text.match(/[A-Za-z]{4,}/g) ?? []).toEqual([]);
     };
-    for (const [index, step] of load('spot-the-scam', locale).steps.entries()) {
+    for (const [index, step] of roundOf(load('spot-the-scam', locale), 0).steps.entries()) {
       if (step.type !== 'message') continue;
       await expect(page.locator('.spot-sender')).toContainText(step.message.sender);
       await page.locator(':is(.device, .notice) [role="button"]').first().click();

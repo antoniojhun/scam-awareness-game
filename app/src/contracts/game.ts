@@ -89,6 +89,7 @@ export interface MissionEngine {
    *   stays completed.
    * - At the summary: marks the mission complete, clears `resumeStepId`, and adds
    *   `mission.rewardId` if it was not already earned.
+   * - Keeps `round` during play, and adds 1 once when a play-through reaches the summary.
    * - A replay keeps the first `completedOn` and `earnedOn`.
    * - Returns the same profile object when nothing changed.
    *

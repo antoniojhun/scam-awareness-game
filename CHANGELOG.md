@@ -6,14 +6,21 @@ Notable changes to Nice Try, Mate. This project follows [semantic versioning](ht
 
 ### Added
 
-- A thirteenth visitor in Spot the scam: an investment group chat that promises big returns with no risk.
+- Seven new visitors in Spot the scam. Four are scams: an investment group chat, a caller who wants to get into your computer, a job you have to pay for, and an invoice with changed bank details. Three are genuine: a technician booking, a plumber's invoice and a job interview.
+- Phone calls now look like a call instead of a chat.
+- Soft sounds when you answer or find a tip, with a button to turn them off.
 - The end of the mission now lists signs many scams share.
 - The end of the mission now says what to do if it happens to you, with a button that opens real help.
 
 ### Changed
 
-- The About page is shorter, reads in Korean and Chinese, and its link now says "About this game", because it is for everyone.
+- A round now has eight visitors instead of all of them. Playing again brings different ones.
+- The About page is shorter and plainer, reads in Korean and Chinese, and its link now says "About this game", because it is for everyone.
 - The characters in disguise are now called scammers, the everyday word, in every language.
+
+### Fixed
+
+- The "Practice" label no longer splits in two when a phone uses large text.
 
 ## [0.2.0] — 2027-01-02
 

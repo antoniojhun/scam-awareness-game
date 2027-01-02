@@ -98,6 +98,7 @@ export default function MessageCard({ step, session, onAction }: MessageStepProp
 
   const isEmail = message.channel === 'email';
   const isQr = message.channel === 'qr';
+  const isCall = message.channel === 'call';
   let position = 0;
   const parts = message.body.split('\n\n').map((text) => {
     const start = position;
@@ -184,6 +185,24 @@ export default function MessageCard({ step, session, onAction }: MessageStepProp
                 {part.pieces}
               </p>
             ))}
+          </div>
+        ) : isCall ? (
+          // A picture of a call, not a way to answer one: no reply box, back arrow or call buttons.
+          <div className="device call">
+            <div className="call-head">
+              <Contact />
+              {senderShown}
+              <p className="sent-at">
+                {channel}
+                <br />
+                {message.sentAt}
+              </p>
+            </div>
+            <div className="call-words">
+              {parts.map((part) => (
+                <p key={part.start}>{part.pieces}</p>
+              ))}
+            </div>
           </div>
         ) : (
           <div className="device chat">

@@ -1,5 +1,6 @@
 {
   "leave": "Stop for now",
+  "sound": "Sound",
   "progress": "Visitor {n} of {total}",
   "knock": "Knock, knock!",
   "gone": "This part of the game cannot be shown.",
@@ -70,7 +71,9 @@
     "librarian": "a librarian",
     "banker": "a bank worker",
     "support-agent": "a help desk worker",
-    "parking-officer": "a parking officer"
+    "parking-officer": "a parking officer",
+    "tradie": "a tradie",
+    "recruiter": "a recruiter"
   },
   "animal": {
     "fox": "A fox",

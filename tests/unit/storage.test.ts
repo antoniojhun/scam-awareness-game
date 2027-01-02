@@ -15,7 +15,7 @@ class MemoryStorage implements Storage {
   setItem(key: string, value: string) { if (this.failSet) throw new Error('full'); this.values.set(key, String(value)); }
   raw(key: string) { return this.values.get(key); }
 }
-const profile: Profile = { id: '3f0e7f0c-6a53-4d0c-9a53-0e6b0f3a2b11', nicknameId: 'quick-wombat', locale: 'en-AU', path: 'standard', avatar: { wornRewardIds: [] }, createdOn: '2026-12-24', missions: [], rewards: [], spotOns: 3 };
+const profile: Profile = { id: '3f0e7f0c-6a53-4d0c-9a53-0e6b0f3a2b11', nicknameId: 'quick-wombat', locale: 'en-AU', path: 'standard', avatar: { wornRewardIds: [] }, createdOn: '2026-12-24', missions: [], rewards: [], spotOns: 3, sound: true };
 const record: ProgressRecord = { schemaVersion: 1, activeProfileId: profile.id, profiles: [profile] };
 const empty: ProgressRecord = { schemaVersion: 1, activeProfileId: null, profiles: [] };
 const fresh = () => new MemoryStorage();
@@ -93,6 +93,20 @@ describe('device progress store', () => {
     const loaded = createDeviceStore(storage).load();
     expect(loaded.notices).toEqual([]);
     expect(loaded.record.profiles[0]?.spotOns).toBe(0);
+  });
+
+  it('loads saves from before rounds and sound, and keeps both once saved', () => {
+    const storage = fresh();
+    const mission = { missionId: 'spot-the-scam', missionVersion: 1, state: 'started', resumeStepId: 'parcel', resumeSpotOns: 0, completedOn: null } as const;
+    const older: Record<string, unknown> = { ...profile, missions: [mission] };
+    delete older.sound;
+    storage.setItem(DEVICE_STORAGE_KEY, JSON.stringify({ ...record, profiles: [older] }));
+    const store = createDeviceStore(storage);
+    const loaded = store.load();
+    expect(loaded.notices).toEqual([]);
+    expect(loaded.record.profiles[0]).toMatchObject({ sound: true, missions: [{ ...mission, round: 0 }] });
+    store.save({ ...record, profiles: [{ ...profile, sound: false, missions: [{ ...mission, round: 2 }] }] });
+    expect(createDeviceStore(storage).load().record.profiles[0]).toMatchObject({ sound: false, missions: [{ round: 2 }] });
   });
 
   it('never overwrites unreadable data it could not copy, even on later saves', () => {

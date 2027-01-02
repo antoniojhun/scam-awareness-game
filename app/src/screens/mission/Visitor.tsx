@@ -19,6 +19,8 @@ const coats: Record<Costume, string> = {
   banker: '#3f4f86',
   'support-agent': '#8a6a1f',
   'parking-officer': '#2f3b57',
+  tradie: '#5c6470',
+  recruiter: '#a33b3b',
 };
 
 /** A paper-cut visitor on the doorstep. */
@@ -243,6 +245,42 @@ function outfit(costume: Costume): { hat?: ReactNode; worn: ReactNode } {
             <path d="M98 146h44v34H98z" fill="#ffd23f" />
             <path d="M116 146h8v34h-8z" fill="#2f3b57" />
             <path d="M98 160h44v4H98z" fill="#eef0f4" />
+          </>
+        ),
+      };
+    case 'tradie':
+      return {
+        // A round hard hat, an orange hi-vis vest and a tool belt.
+        hat: (
+          <>
+            <path d="M92 68q0-32 28-32t28 32z" fill="#f4f1e8" />
+            <path d="M84 66h72v7H84z" fill="#f4f1e8" />
+            <path d="M115 36h10v30h-10z" fill="#cfc9b8" />
+          </>
+        ),
+        worn: (
+          <>
+            <path d="M90 136l18-12 12 22 12-22 18 12 4 44H86z" fill="#f2761b" />
+            <path d="M88 154h64v6H88z" fill="#eef0f4" />
+            <path d="M84 172h72v10H84z" fill="#6b4423" />
+            <path d="M94 176h14v16H94zM134 176h10v18h-10z" fill="#8a5a30" />
+          </>
+        ),
+      };
+    case 'recruiter':
+      return {
+        // Neat side-parted hair, glasses, a lanyard and a clipboard.
+        hat: <path d="M89 86q-4-38 31-38t31 38q-8-20-22-24-14 12-40 24z" fill="#2b2140" />,
+        worn: (
+          <>
+            <path d="M99 84h18v12H99zM123 84h18v12h-18zM117 88h6" fill="none" stroke="#2b2140" strokeWidth="2.5" />
+            <path d="M104 122l16 34 16-34" fill="none" stroke="#7fd0e0" strokeWidth="4" />
+            <path d="M112 152h16v14h-16z" fill="#fff8ec" />
+            <g transform="rotate(-8 152 164)">
+              <path d="M136 144h32v42h-32z" fill="#d9a066" />
+              <path d="M140 150h24v32h-24z" fill="#fff8ec" />
+              <path d="M146 141h12v7h-12zM144 158h16v3h-16zM144 166h16v3h-16zM144 174h10v3h-10z" fill="#57496f" />
+            </g>
           </>
         ),
       };

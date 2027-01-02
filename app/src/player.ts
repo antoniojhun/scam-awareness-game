@@ -28,5 +28,6 @@ export function newProfile(today: string, locale: Locale): Profile {
     missions: [],
     rewards: [],
     spotOns: 0,
+    sound: true,
   };
 }

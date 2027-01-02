@@ -14,8 +14,10 @@ import type { Locale } from './contracts/content';
 import type { MissionAction, MissionSession, ProgressStore, StoreResult } from './contracts/game';
 import type { Profile } from './contracts/progress';
 import { missionEngine } from './engine/mission';
+import { roundOf } from './engine/round';
 import { changeLanguage, useText } from './i18n';
 import { localDate, newProfile } from './player';
+import { playSound, soundFor } from './sound';
 import About from './screens/About';
 import Help from './screens/Help';
 import HelpButton from './screens/HelpButton';
@@ -25,7 +27,8 @@ import MissionScreen from './screens/mission/MissionScreen';
 type View =
   | { name: 'welcome' }
   | { name: 'avatar' }
-  | { name: 'mission'; missionId: MissionId; session: MissionSession };
+  /** `round` is held here, so the summary keeps its visitors after the saved number goes up. */
+  | { name: 'mission'; missionId: MissionId; round: number; session: MissionSession };
 
 interface AppProps {
   readonly store: ProgressStore;
@@ -71,10 +74,11 @@ export default function App({ store, initial }: AppProps) {
 
   const play = (missionId: MissionId) => {
     const player = profile ?? newProfile(localDate(), locale);
-    const mission = getMission(missionId, player.locale);
+    const round = progressOf(missionId)?.round ?? 0;
+    const mission = roundOf(getMission(missionId, player.locale), round);
     const session = missionEngine.start(mission, progressOf(missionId));
     saveProfile(missionEngine.recordProgress(player, mission, session, localDate()));
-    setView({ name: 'mission', missionId, session });
+    setView({ name: 'mission', missionId, round, session });
   };
 
   const chooseLanguage = (next: Locale) => {
@@ -111,15 +115,18 @@ export default function App({ store, initial }: AppProps) {
       <AvatarScreen profile={profile} rewards={rewards} onChange={saveProfile} onDone={showWelcome} />
     );
   } else if (view.name === 'mission' && profile) {
-    const { missionId, session } = view;
-    const mission = getMission(missionId, profile.locale);
+    const { missionId, round, session } = view;
+    const mission = roundOf(getMission(missionId, profile.locale), round);
     const nextId = missionOrder[missionOrder.indexOf(missionId) + 1];
     const act = (action: MissionAction) => {
       const next = missionEngine.act(mission, session, action);
       if (next === session) return;
+      // Played here, inside the player's tap, which browsers need before they allow sound.
+      const sound = profile.sound ? soundFor(session, next) : null;
+      if (sound) playSound(sound);
       saveProfile(missionEngine.recordProgress(profile, mission, next, localDate()));
       if (next.phase === 'finished') showWelcome();
-      else setView({ name: 'mission', missionId, session: next });
+      else setView({ name: 'mission', missionId, round, session: next });
     };
     screen = (
       <MissionScreen
@@ -129,6 +136,8 @@ export default function App({ store, initial }: AppProps) {
         reward={rewards.find((item) => item.id === mission.rewardId) ?? null}
         onAction={act}
         onLeave={showWelcome}
+        sound={profile.sound}
+        onSound={() => saveProfile({ ...profile, sound: !profile.sound })}
         onHelp={() => setHelpOpen(true)}
         onSeeAvatar={() => setView({ name: 'avatar' })}
         onPlayNext={nextId ? () => play(nextId) : undefined}
