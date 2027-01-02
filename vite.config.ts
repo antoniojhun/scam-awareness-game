@@ -61,6 +61,21 @@ function inlineGameAssets(outputDirectory: string) {
   };
 }
 
+// Only the hosted multi-file build gets these head tags: a canonical URL so the custom domain
+// (nicetrymate.org) wins over the *.pages.dev copy in search, and an apple-touch-icon for iOS
+// "Add to Home Screen". The single-file game build is noindex and file-less, so it skips them.
+function hostedHeadTags() {
+  return {
+    name: 'hosted-head-tags',
+    transformIndexHtml() {
+      return [
+        { tag: 'link', attrs: { rel: 'canonical', href: 'https://nicetrymate.org/' }, injectTo: 'head' as const },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }, injectTo: 'head' as const },
+      ];
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const outputDirectory = mode === 'game' ? '../game' : '../dist';
   return {
@@ -74,6 +89,7 @@ export default defineConfig(({ mode }) => {
       ...(mode === 'game'
         ? [inlineGameAssets(outputDirectory)]
         : [
+            hostedHeadTags(),
             VitePWA({
               registerType: 'autoUpdate',
               injectRegister: 'auto',
