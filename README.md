@@ -15,7 +15,7 @@ I started this after the recent data breaches in Australia. I wanted something f
 - **Spot the scam**: thirteen visitors, some genuine and some not.
 - **I clicked it**: what to do if you have already tapped a link or shared your details.
 - **Get real help**: Australian services you can contact.
-- **About / for educators**: why we made it, how it plays, and a tip for playing with a group. Handy for teachers, libraries and community groups, with a link on the first screen.
+- **About this game**: why we made it, how it plays, and a tip for playing with a group. The link is on the first screen.
 
 There is no login. Your progress stays on your device, and the game doesn't collect your information. You can add it to your home screen, and it keeps working offline once it has loaded.
 

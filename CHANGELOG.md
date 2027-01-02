@@ -12,7 +12,7 @@ Notable changes to Nice Try, Mate. This project follows [semantic versioning](ht
 
 ### Changed
 
-- The About page is shorter and now reads in Korean and Chinese.
+- The About page is shorter, reads in Korean and Chinese, and its link now says "About this game", because it is for everyone.
 - The characters in disguise are now called scammers, the everyday word, in every language.
 
 ## [0.2.0] — 2027-01-02
